@@ -750,7 +750,7 @@ export default function AdminDashboard({
 
         {/* 1. USER INSPECTION DETAIL MODAL */}
         {selectedUser && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary/60 backdrop-blur-xs p-4">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm p-4">
             <div className="modal-content w-full max-w-lg border border-border bg-card p-8 rounded-[10px] shadow-2xl space-y-6 relative text-xs">
               <button
                 type="button"
@@ -886,7 +886,7 @@ export default function AdminDashboard({
 
         {/* 2. RENTAL ORDER INSPECTION MODAL */}
         {selectedRental && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary/60 backdrop-blur-xs p-4">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm p-4">
             <div className="modal-content w-full max-w-xl border border-border bg-card p-8 rounded-[10px] shadow-2xl space-y-6 relative text-xs">
               <button
                 type="button"
@@ -988,7 +988,7 @@ export default function AdminDashboard({
 
         {/* 3. GEAR ASSET INSPECTION MODAL */}
         {selectedGear && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary/60 backdrop-blur-xs p-4">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm p-4">
             <div className="modal-content w-full max-w-xl border border-border bg-card p-8 rounded-[10px] shadow-2xl space-y-6 relative text-xs">
               <button
                 type="button"
