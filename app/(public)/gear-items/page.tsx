@@ -76,32 +76,26 @@ export default async function GearItemsPage({
   }
 
   return (
-    <div className="min-h-screen w-full bg-background text-foreground font-mono selection:bg-primary selection:text-primary-foreground">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+    <div className="min-h-screen w-full bg-background text-foreground selection:bg-lime selection:text-forest">
+      <div className="mx-auto max-w-6xl space-y-8 px-4 py-12 sm:px-6 lg:px-8">
 
         {/* Header Title Section */}
-        <div className="space-y-3 border-b border-border pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-muted border border-border text-xs font-mono uppercase tracking-wider text-muted-foreground">
-              <Sparkles className="h-3.5 w-3.5 text-primary" />
-              Inventory Directory
+        <div className="flex flex-col justify-between gap-5 border-b border-border pb-8 md:flex-row md:items-end">
+          <div className="space-y-4">
+            <div className="inline-flex items-center gap-2 rounded-full bg-fog px-3.5 py-1.5 text-xs font-semibold text-forest">
+              <Sparkles className="h-3.5 w-3.5" />
+              Inventory directory
             </div>
 
-            <h1 className="text-4xl sm:text-5xl font-serif font-light tracking-tight text-foreground">
-              Available Gear Items
+            <h1 className="text-4xl leading-[0.98] sm:text-5xl">
+              Available gear items
             </h1>
           </div>
 
-          <div className="bg-card border border-border px-3 py-2 shadow-2xs flex items-center gap-2 text-xs">
+          <div className="flex w-fit items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-xs font-medium text-muted-foreground">
             <Package className="h-3.5 w-3.5 text-primary" />
-
-            <span className="uppercase text-muted-foreground">
-              Found:{" "}
-              <strong className="text-foreground">
-                {filteredItems.length}
-              </strong>{" "}
-              items
-            </span>
+            <strong className="text-foreground">{filteredItems.length}</strong>
+            items listed
           </div>
         </div>
 
@@ -112,24 +106,24 @@ export default async function GearItemsPage({
 
         {/* Active Filter Badges */}
         {(searchQuery || statusFilter !== "ALL") && (
-          <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground pt-1 flex-wrap">
-            <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
-              Active:
+          <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-muted-foreground">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.12em]">
+              Active
             </span>
 
             {searchQuery && (
               <Badge
                 variant="outline"
-                className="rounded-none text-[10px] border-border bg-card"
+                className="bg-card text-[10px] font-medium"
               >
-                Keyword: "{searchQuery}"
+                Keyword: &ldquo;{searchQuery}&rdquo;
               </Badge>
             )}
 
             {statusFilter !== "ALL" && (
               <Badge
                 variant="outline"
-                className="rounded-none text-[10px] border-border bg-card"
+                className="bg-card text-[10px] font-medium"
               >
                 Status: {statusFilter}
               </Badge>
@@ -137,7 +131,7 @@ export default async function GearItemsPage({
 
             <Link
               href="/gear-items"
-              className="text-[11px] underline text-muted-foreground ml-2"
+              className="ml-1 text-[11px] font-medium text-forest underline underline-offset-4 dark:text-lime"
             >
               Clear filters
             </Link>
@@ -159,26 +153,21 @@ export default async function GearItemsPage({
             ))}
           </div>
         ) : (
-          <div className="bg-card border border-border p-16 text-center space-y-4">
-            <Package className="h-12 w-12 text-muted-foreground mx-auto" />
+          <div className="space-y-4 rounded-[10px] border border-border bg-card p-16 text-center">
+            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-fog">
+              <Package className="h-6 w-6 text-forest dark:text-lime" />
+            </span>
 
-            <h3 className="text-lg font-serif font-bold text-foreground">
-              No equipment found
-            </h3>
+            <h3 className="text-lg text-foreground">No equipment found</h3>
 
-            <p className="text-xs text-muted-foreground font-mono max-w-sm mx-auto">
-              We couldn&apos;t find any items matching your search.
-              Try adjusting your search.
+            <p className="mx-auto max-w-sm text-sm leading-relaxed text-muted-foreground">
+              We couldn&apos;t find any items matching your search. Try
+              adjusting your keywords or filters.
             </p>
 
             <div className="pt-2">
-              <Button
-                asChild
-                className="rounded-none bg-primary text-primary-foreground hover:bg-primary/90 text-xs uppercase font-mono"
-              >
-                <Link href="/gear-items">
-                  Reset All Filters
-                </Link>
+              <Button asChild className="h-10 px-5 text-sm font-semibold">
+                <Link href="/gear-items">Reset all filters</Link>
               </Button>
             </div>
           </div>

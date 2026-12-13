@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2, Upload, User as UserIcon, Shield, Mail, Sparkles, CheckCircle2 } from "lucide-react";
+import { Loader2, Upload, Shield, Mail, Sparkles, CheckCircle2 } from "lucide-react";
 import { updateProfile } from "@/services/auth.service";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -45,10 +45,12 @@ export default function ProfilePageClient({ user }: ProfilePageClientProps) {
 
   if (!user) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center bg-background font-mono">
-        <div className="text-center space-y-3 p-8 border border-border bg-card">
-          <h2 className="text-xl font-serif font-light text-foreground">Access Restricted</h2>
-          <p className="text-xs text-muted-foreground">Please authenticate to inspect your profile ledger.</p>
+      <div className="flex min-h-[50vh] items-center justify-center bg-background">
+        <div className="space-y-3 rounded-[10px] border border-border bg-card p-8 text-center">
+          <h2 className="text-xl text-foreground">Access restricted</h2>
+          <p className="text-sm text-muted-foreground">
+            Please authenticate to view your profile.
+          </p>
         </div>
       </div>
     );
@@ -104,7 +106,7 @@ export default function ProfilePageClient({ user }: ProfilePageClientProps) {
           throw new Error(result.message || "Failed to update profile.");
         }
 
-        setSuccessMessage("Profile parameters updated successfully.");
+        setSuccessMessage("Profile updated successfully.");
         router.refresh();
       } catch (err: any) {
         setErrorMessage(err.message || "An unexpected error occurred.");
@@ -113,51 +115,49 @@ export default function ProfilePageClient({ user }: ProfilePageClientProps) {
   };
 
   const getInitials = (name: string) => {
-    return name
-      ?.split(" ")
-      .map((n) => n[0])
-      .join("")
-      .toUpperCase() || "U";
+    return (
+      name
+        ?.split(" ")
+        .map((n) => n[0])
+        .join("")
+        .toUpperCase() || "U"
+    );
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground font-mono py-12 px-4 sm:px-6 lg:px-8 selection:bg-primary selection:text-primary-foreground">
-      <div className="max-w-4xl mx-auto space-y-8">
-        
+    <div className="min-h-screen bg-background px-4 py-12 text-foreground selection:bg-lime selection:text-forest sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-4xl space-y-8">
         {/* Header Section */}
-        <div className="border-b border-border pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-muted border border-border text-xs uppercase tracking-wider text-muted-foreground">
-              <Sparkles className="h-3.5 w-3.5 text-primary" />
-              Account Administration
+        <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 md:flex-row md:items-end">
+          <div className="space-y-4">
+            <div className="inline-flex items-center gap-2 rounded-full bg-fog px-3.5 py-1.5 text-xs font-semibold text-forest">
+              <Sparkles className="h-3.5 w-3.5" />
+              Account administration
             </div>
-            <h1 className="text-4xl font-serif font-light tracking-tight text-foreground">
-              User Profile & Settings
-            </h1>
+            <h1 className="text-4xl leading-[1.02] text-foreground">User profile &amp; settings</h1>
           </div>
         </div>
 
         {/* Feedback Banners */}
         {errorMessage && (
-          <div className="p-4 bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2 rounded-none">
-            <span className="font-bold">Error:</span> {errorMessage}
+          <div className="flex items-center gap-2 rounded-[10px] border border-destructive/25 bg-destructive/10 p-4 text-sm text-destructive">
+            <span className="font-semibold">Error:</span> {errorMessage}
           </div>
         )}
 
         {successMessage && (
-          <div className="p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2 rounded-none">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+          <div className="flex items-center gap-2 rounded-[10px] border border-forest/15 bg-linen p-4 text-sm text-forest">
+            <CheckCircle2 className="h-4 w-4 shrink-0" />
             <span>{successMessage}</span>
           </div>
         )}
 
         {/* Main Grid: Identity Overview vs Edit Form */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-          
+        <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-12">
           {/* Left Column: Identity Card */}
-          <div className="md:col-span-4 bg-card border border-border p-6 space-y-6 shadow-xs rounded-none">
-            <div className="flex flex-col items-center text-center space-y-4">
-              <div className="relative h-28 w-28 border border-border overflow-hidden rounded-none bg-muted flex items-center justify-center">
+          <div className="space-y-6 rounded-[10px] border border-border bg-card p-6 shadow-xs md:col-span-4">
+            <div className="flex flex-col items-center space-y-4 text-center">
+              <div className="relative flex h-28 w-28 items-center justify-center overflow-hidden rounded-[10px] bg-fog">
                 {previewProfilePhoto ? (
                   <img
                     src={previewProfilePhoto}
@@ -165,26 +165,26 @@ export default function ProfilePageClient({ user }: ProfilePageClientProps) {
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <span className="text-2xl font-bold text-muted-foreground font-mono">
+                  <span className="text-2xl font-extrabold text-forest dark:text-lime">
                     {getInitials(user.name)}
                   </span>
                 )}
               </div>
 
-              <div className="space-y-1 w-full">
-                <h2 className="text-lg font-bold text-foreground tracking-tight truncate">
+              <div className="w-full space-y-1">
+                <h2 className="truncate text-lg font-bold tracking-tight text-foreground">
                   {user.name}
                 </h2>
-                <div className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground truncate">
+                <div className="flex items-center justify-center gap-1.5 truncate text-xs text-muted-foreground">
                   <Mail className="h-3.5 w-3.5 shrink-0" />
                   <span>{user.email}</span>
                 </div>
               </div>
 
-              <div className="w-full pt-4 border-t border-border flex items-center justify-between text-xs">
-                <span className="text-muted-foreground uppercase tracking-wider">Access Role</span>
-                <span className="inline-flex items-center gap-1 font-bold text-foreground bg-muted px-2.5 py-1 border border-border">
-                  <Shield className="h-3 w-3 text-primary" />
+              <div className="flex w-full items-center justify-between border-t border-border pt-4 text-xs">
+                <span className="text-muted-foreground">Access role</span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-fog px-3 py-1 font-semibold text-forest">
+                  <Shield className="h-3 w-3" />
                   {user.role}
                 </span>
               </div>
@@ -192,24 +192,21 @@ export default function ProfilePageClient({ user }: ProfilePageClientProps) {
           </div>
 
           {/* Right Column: Editing Form */}
-          <div className="md:col-span-8 bg-card border border-border p-6 sm:p-8 space-y-6 shadow-xs rounded-none">
+          <div className="space-y-6 rounded-[10px] border border-border bg-card p-6 shadow-xs md:col-span-8 sm:p-8">
             <div className="border-b border-border pb-4">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
-                Edit Credentials & Bio
-              </h3>
-              <p className="text-xs text-muted-foreground font-sans mt-1">
+              <h3 className="text-base font-semibold text-foreground">Edit credentials &amp; bio</h3>
+              <p className="mt-1 text-sm text-muted-foreground">
                 Update your display name, public biography, or upload a custom avatar.
               </p>
             </div>
 
             <div className="space-y-5">
-              
               {/* Avatar Upload */}
               <div className="space-y-2">
-                <label className="block text-xs font-bold uppercase text-muted-foreground tracking-wider">
-                  Profile Photograph
+                <label className="block text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
+                  Profile photograph
                 </label>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <input
                     type="file"
                     accept="image/*"
@@ -219,11 +216,11 @@ export default function ProfilePageClient({ user }: ProfilePageClientProps) {
                   />
                   <label
                     htmlFor="profilePhotoUpload"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium border border-border bg-muted text-foreground hover:bg-accent/10 cursor-pointer rounded-none transition-colors"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border bg-fog px-4 py-2.5 text-xs font-semibold text-forest transition-colors hover:bg-linen"
                   >
-                    <Upload className="h-3.5 w-3.5 text-primary" /> Choose File
+                    <Upload className="h-3.5 w-3.5" /> Choose file
                   </label>
-                  <span className="text-xs text-muted-foreground truncate max-w-[240px]">
+                  <span className="max-w-[240px] truncate text-xs text-muted-foreground">
                     {selectedFile ? selectedFile.name : "No new file chosen"}
                   </span>
                 </div>
@@ -231,12 +228,12 @@ export default function ProfilePageClient({ user }: ProfilePageClientProps) {
 
               {/* Name Field */}
               <div className="space-y-2">
-                <label className="block text-xs font-bold uppercase text-muted-foreground tracking-wider">
-                  Full Name
+                <label className="block text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
+                  Full name
                 </label>
                 <Input
                   type="text"
-                  className="w-full h-10 rounded-none border-border bg-muted text-xs font-mono text-foreground focus-visible:ring-primary"
+                  className="h-11 w-full rounded-lg border-border bg-card text-sm text-foreground focus-visible:ring-primary"
                   value={editedName}
                   onChange={(e) => setEditedName(e.target.value)}
                 />
@@ -244,36 +241,32 @@ export default function ProfilePageClient({ user }: ProfilePageClientProps) {
 
               {/* Bio Field */}
               <div className="space-y-2">
-                <label className="block text-xs font-bold uppercase text-muted-foreground tracking-wider">
-                  Professional Biography / Bio
+                <label className="block text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
+                  Professional biography
                 </label>
                 <textarea
-                  className="w-full rounded-none border border-border bg-muted px-3 py-2 text-xs font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-primary resize-none"
+                  className="w-full resize-none rounded-lg border border-border bg-card px-3 py-2.5 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                   rows={4}
                   placeholder="Share a brief overview of your expertise or equipment interests..."
                   value={editedBio}
                   onChange={(e) => setEditedBio(e.target.value)}
                 />
               </div>
-
             </div>
 
             {/* Action Bar */}
-            <div className="pt-4 border-t border-border flex items-center justify-end gap-3">
+            <div className="flex items-center justify-end gap-3 border-t border-border pt-4">
               <Button
-                className="rounded-none bg-primary text-primary-foreground hover:bg-primary/90 text-xs uppercase font-semibold h-11 px-8 shadow-xs"
+                className="h-11 px-8 text-sm font-semibold"
                 onClick={handleSave}
                 disabled={isPending}
               >
-                {isPending && <Loader2 className="h-3.5 w-3.5 animate-spin mr-2" />}
-                Save Changes
+                {isPending && <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />}
+                Save changes
               </Button>
             </div>
-
           </div>
-
         </div>
-
       </div>
     </div>
   );

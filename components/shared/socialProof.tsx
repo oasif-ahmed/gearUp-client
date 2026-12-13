@@ -27,7 +27,7 @@ const defaultStories: Story[] = [
   {
     id: "1",
     quote:
-      "GearUp made sourcing high-end camera rigs for our documentary shoot seamless. Deposit settlement was instantaneous and equipment condition was immaculate.",
+      "Kitroom made sourcing high-end camera rigs for our documentary shoot seamless. Deposit settlement was instantaneous and equipment condition was immaculate.",
     author: "Alex Morgan",
     role: "Lead Cinematographer, Studio Nine",
     rating: 5,
@@ -120,13 +120,13 @@ export default function SocialProof({
   };
 
   return (
-    <section className="bg-card border-y border-border py-20 text-foreground font-mono text-xs">
+    <section className="bg-fog border-y border-border py-20 text-foreground text-xs">
       <div className="max-w-6xl mx-auto px-4 space-y-12">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-border pb-6 gap-4">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <Badge className="rounded-none bg-primary text-primary-foreground hover:bg-primary text-[10px] uppercase tracking-widest px-2.5 py-1 font-mono">
+              <Badge className="rounded-full bg-primary text-primary-foreground hover:bg-primary text-[10px] uppercase tracking-[0.12em] px-3 py-1 font-medium">
                 [ Verified Testimonials ]
               </Badge>
 
@@ -135,14 +135,14 @@ export default function SocialProof({
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl font-serif font-light text-foreground tracking-tight">
+            <h2 className="text-3xl sm:text-4xl text-foreground">
               Customer Story Spotlight
             </h2>
           </div>
 
           {/* Navigation Controls */}
           <div className="flex items-center gap-2">
-            <span className="text-[10px] text-muted-foreground mr-2 font-mono">
+            <span className="text-[10px] text-muted-foreground mr-2">
               0{currentIndex + 1} / 0{stories.length}
             </span>
 
@@ -171,7 +171,7 @@ export default function SocialProof({
         {/* Rotating Content Box */}
         <div
           ref={contentRef}
-          className="bg-background border border-border p-8 sm:p-12 relative shadow-xs transition-all duration-500"
+          className="bg-card border border-border p-8 sm:p-12 relative rounded-[28px] shadow-xs transition-all duration-500"
         >
           <Quote className="h-10 w-10 text-muted-foreground absolute top-6 right-6 pointer-events-none" />
 
@@ -181,7 +181,7 @@ export default function SocialProof({
               {Array.from({ length: current.rating }).map((_, i) => (
                 <Star
                   key={i}
-                  className="h-4 w-4 fill-amber-400 text-amber-400 animate-pulse"
+                  className="h-4 w-4 fill-forest text-forest animate-pulse"
                   style={{ animationDelay: `${i * 100}ms` }}
                 />
               ))}
@@ -189,7 +189,7 @@ export default function SocialProof({
               {current.verified && (
                 <Badge
                   variant="outline"
-                  className="ml-3 rounded-none text-[9px] uppercase font-mono border-emerald-500/20 text-emerald-600 bg-emerald-500/10"
+                  className="ml-3 text-[10px] uppercase border-forest/20 text-forest bg-linen"
                 >
                   Verified Renter
                 </Badge>
@@ -197,7 +197,7 @@ export default function SocialProof({
             </div>
 
             {/* Quote Statement */}
-            <blockquote className="text-lg sm:text-2xl font-serif font-light leading-relaxed text-foreground animate-fade-in-up">
+            <blockquote className="text-xl sm:text-2xl font-medium leading-relaxed text-foreground animate-fade-in-up">
               &ldquo;{current.quote}&rdquo;
             </blockquote>
 
@@ -208,12 +208,12 @@ export default function SocialProof({
                   {current.author}
                 </span>
 
-                <span className="text-muted-foreground text-[11px] font-mono block">
+                <span className="text-muted-foreground text-[11px] block">
                   {current.role}
                 </span>
               </div>
 
-              <div className="bg-card border border-border px-3 py-1.5 text-[11px] font-mono text-foreground flex items-center gap-2">
+              <div className="bg-card border border-border px-3 py-1.5 text-[11px] text-foreground flex items-center gap-2">
                 <MessageSquare className="h-3.5 w-3.5 text-muted-foreground" />
 
                 <span>

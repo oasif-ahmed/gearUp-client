@@ -6,8 +6,13 @@ import { toast } from 'sonner'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
-import { Separator } from '@/components/ui/separator'
 import { Bell, Moon, Sun, Palette, Monitor } from 'lucide-react'
+
+const themeOptions = [
+  { id: 'light', label: 'Light', icon: Sun },
+  { id: 'dark', label: 'Dark', icon: Moon },
+  { id: 'system', label: 'System', icon: Monitor },
+]
 
 const SettingPage = () => {
   const { theme, setTheme } = useTheme()
@@ -20,59 +25,59 @@ const SettingPage = () => {
 
   const handleThemeChange = (newTheme: string) => {
     setTheme(newTheme)
-    toast.success(`Global theme changed to ${newTheme === 'dark' ? 'Dark Cream' : newTheme}`)
+    toast.success(`Theme changed to ${newTheme}`)
   }
 
   return (
-    <div className="container max-w-4xl py-10 px-4 mx-auto">
-      <div className="space-y-1 mb-8">
-        <h2 className="text-3xl font-bold tracking-tight font-mono uppercase">Website Settings</h2>
-        <p className="text-muted-foreground font-mono text-sm">
-          Adjust the global configuration and visual identity of Gear Up.
+    <div className="mx-auto max-w-4xl px-4 py-12">
+      <div className="mb-10 space-y-3">
+        <span className="inline-flex items-center gap-2 rounded-full bg-fog px-3.5 py-1.5 text-xs font-semibold text-forest">
+          <Palette className="h-3.5 w-3.5" />
+          Preferences
+        </span>
+        <h1 className="text-4xl leading-[1.02] text-foreground">Website settings</h1>
+        <p className="max-w-xl text-base leading-relaxed text-muted-foreground">
+          Adjust the global configuration and visual identity of Kitroom.
         </p>
       </div>
-      
-      <Separator className="my-6 bg-border" />
 
       <div className="grid gap-8">
         {/* Appearance Section */}
         <section className="space-y-4">
-          <div className="flex items-center gap-2">
-            <Palette className="h-5 w-5 text-primary" />
-            <h3 className="text-xl font-bold font-mono uppercase tracking-tight">Appearance</h3>
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-lime text-forest">
+              <Palette className="h-4 w-4" />
+            </span>
+            <h2 className="text-xl">Appearance</h2>
           </div>
-          <Card className="border-border bg-card shadow-none rounded-none">
+
+          <Card className="border-border bg-card shadow-none">
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg font-mono">Global Theme Strategy</CardTitle>
-              <CardDescription className="font-mono text-xs">
-                Select how the website appears to you. The Dark mode is specifically tuned to a warm "Dark Cream" palette.
+              <CardTitle className="text-base font-semibold">Global theme strategy</CardTitle>
+              <CardDescription className="text-sm">
+                Select how the website appears to you across all sessions.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <button 
-                  onClick={() => handleThemeChange('light')}
-                  className={`flex flex-col items-center justify-center p-6 border-2 transition-all ${theme === 'light' ? 'border-primary bg-primary/5' : 'border-border hover:border-muted-foreground/50'}`}
-                >
-                  <Sun className={`h-8 w-8 mb-3 ${theme === 'light' ? 'text-primary' : 'text-muted-foreground'}`} />
-                  <span className="font-mono text-xs font-bold uppercase">Light Cream</span>
-                </button>
-
-                <button 
-                  onClick={() => handleThemeChange('dark')}
-                  className={`flex flex-col items-center justify-center p-6 border-2 transition-all ${theme === 'dark' ? 'border-primary bg-primary/5' : 'border-border hover:border-muted-foreground/50'}`}
-                >
-                  <Moon className={`h-8 w-8 mb-3 ${theme === 'dark' ? 'text-primary' : 'text-muted-foreground'}`} />
-                  <span className="font-mono text-xs font-bold uppercase">Dark Cream</span>
-                </button>
-
-                <button 
-                  onClick={() => handleThemeChange('system')}
-                  className={`flex flex-col items-center justify-center p-6 border-2 transition-all ${theme === 'system' ? 'border-primary bg-primary/5' : 'border-border hover:border-muted-foreground/50'}`}
-                >
-                  <Monitor className={`h-8 w-8 mb-3 ${theme === 'system' ? 'text-primary' : 'text-muted-foreground'}`} />
-                  <span className="font-mono text-xs font-bold uppercase">System</span>
-                </button>
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                {themeOptions.map((opt) => {
+                  const active = theme === opt.id
+                  const Icon = opt.icon
+                  return (
+                    <button
+                      key={opt.id}
+                      onClick={() => handleThemeChange(opt.id)}
+                      className={`flex flex-col items-center justify-center rounded-[10px] border-2 p-6 transition-all ${
+                        active
+                          ? 'border-forest bg-linen text-forest dark:border-lime dark:bg-white/5 dark:text-lime'
+                          : 'border-border text-muted-foreground hover:border-forest/30'
+                      }`}
+                    >
+                      <Icon className="mb-3 h-7 w-7" />
+                      <span className="text-sm font-semibold">{opt.label}</span>
+                    </button>
+                  )
+                })}
               </div>
             </CardContent>
           </Card>
@@ -80,25 +85,28 @@ const SettingPage = () => {
 
         {/* Notifications Section */}
         <section className="space-y-4">
-          <div className="flex items-center gap-2">
-            <Bell className="h-5 w-5 text-primary" />
-            <h3 className="text-xl font-bold font-mono uppercase tracking-tight">System Notifications</h3>
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-lime text-forest">
+              <Bell className="h-4 w-4" />
+            </span>
+            <h2 className="text-xl">System notifications</h2>
           </div>
-          <Card className="border-border bg-card shadow-none rounded-none">
+
+          <Card className="border-border bg-card shadow-none">
             <CardContent className="pt-6">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div className="space-y-1">
-                  <Label className="text-base font-mono uppercase font-bold">Push Alerts</Label>
-                  <p className="text-xs text-muted-foreground font-mono">
+                  <Label className="text-base font-semibold">Push alerts</Label>
+                  <p className="text-sm text-muted-foreground">
                     Receive real-time updates about rentals, messages, and platform news.
                   </p>
                 </div>
-                <Button 
-                  variant={notifications ? "default" : "outline"} 
+                <Button
+                  variant={notifications ? 'default' : 'outline'}
                   onClick={toggleNotifications}
-                  className="rounded-none font-mono text-xs uppercase"
+                  className="text-sm font-semibold"
                 >
-                  {notifications ? "Enabled" : "Disabled"}
+                  {notifications ? 'Enabled' : 'Disabled'}
                 </Button>
               </div>
             </CardContent>
@@ -106,9 +114,10 @@ const SettingPage = () => {
         </section>
 
         {/* Persistence Info */}
-        <div className="bg-muted p-4 border border-border">
-          <p className="text-[10px] text-muted-foreground uppercase font-mono tracking-widest text-center">
-            Settings are persisted to your local browser storage and will be active across all sessions.
+        <div className="rounded-[10px] bg-fog p-4">
+          <p className="text-center text-xs text-muted-foreground">
+            Settings are persisted to your local browser storage and stay active across all
+            sessions.
           </p>
         </div>
       </div>

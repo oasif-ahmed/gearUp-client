@@ -262,17 +262,17 @@ export default function CustomerCart({
     switch (status) {
       case "PLACED":
       case "PENDING":
-        return "bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-50";
+        return "bg-linen text-forest border-forest/15 hover:bg-linen";
       case "CONFIRMED":
-        return "bg-sky-50 text-sky-800 border-sky-300 hover:bg-sky-50";
+        return "bg-fog text-foreground border-border hover:bg-fog";
       case "PAID":
-        return "bg-violet-50 text-violet-800 border-violet-300 hover:bg-violet-50";
+        return "bg-linen text-forest border-forest/15 hover:bg-linen";
       case "PICKED_UP":
-        return "bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-50";
+        return "bg-lime text-forest border-forest/10 hover:bg-lime";
       case "RETURNED":
         return "bg-muted text-foreground border-border hover:bg-muted";
       case "CANCELLED":
-        return "bg-rose-50 text-rose-800 border-rose-300 hover:bg-rose-50";
+        return "bg-destructive/10 text-destructive border-destructive/25 hover:bg-destructive/10";
       default:
         return "bg-muted text-muted-foreground border-border hover:bg-muted";
     }
@@ -315,14 +315,14 @@ export default function CustomerCart({
     const status = getPaymentStatus(order);
 
     if (status === "COMPLETED") {
-      return "bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-50 cursor-not-allowed";
+      return "bg-lime text-forest border border-forest/10 cursor-not-allowed";
     }
 
     if (status === "FAILED") {
-      return "bg-red-50 text-red-700 border border-red-200 hover:bg-red-100";
+      return "bg-destructive/10 text-destructive border border-destructive/25 hover:bg-destructive/15";
     }
 
-    return "bg-primary text-white hover:bg-primary/90";
+    return "bg-primary text-primary-foreground hover:bg-primary/90";
   };
 
   // ============================================
@@ -566,22 +566,22 @@ export default function CustomerCart({
 
         <div className="border-b border-border pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
-              [ Customer Portal ]
+            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              Customer portal
             </span>
 
-            <h1 className="text-3xl font-light tracking-tight text-foreground mt-1">
+            <h1 className="mt-2 text-4xl leading-[1.02] text-foreground">
               My Rental Portal
             </h1>
           </div>
 
-          <div className="flex items-center gap-2 bg-card border border-border p-1">
+          <div className="flex items-center gap-2 rounded-full bg-fog p-1">
             <button
               onClick={() => setActiveTab("orders")}
-              className={`px-4 py-2 text-xs font-mono uppercase tracking-wider transition-colors flex items-center gap-1.5 ${
+              className={`rounded-full px-4 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
                 activeTab === "orders"
                   ? "bg-primary text-primary-foreground font-semibold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-accent/50"
+                  : "text-foreground/70 hover:bg-linen hover:text-forest"
               }`}
             >
               <LayoutDashboard className="h-3.5 w-3.5" />
@@ -590,16 +590,16 @@ export default function CustomerCart({
 
             <button
               onClick={() => setActiveTab("cart")}
-              className={`px-4 py-2 text-xs font-mono uppercase tracking-wider transition-colors flex items-center gap-1.5 ${
+              className={`rounded-full px-4 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
                 activeTab === "cart"
                   ? "bg-primary text-primary-foreground font-semibold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-accent/50"
+                  : "text-foreground/70 hover:bg-linen hover:text-forest"
               }`}
             >
               <ShoppingCart className="h-3.5 w-3.5" />
               Cart
               {cartItems.length > 0 && (
-                <span className="ml-1 px-1.5 py-0.5 bg-emerald-600 text-white text-[10px] rounded-none">
+                <span className="ml-1 px-1.5 py-0.5 bg-lime text-forest text-[10px] font-semibold rounded-full">
                   {cartItems.reduce(
                     (sum, item) => sum + Number(item.quantity),
                     0,
@@ -610,10 +610,10 @@ export default function CustomerCart({
 
             <button
               onClick={() => setActiveTab("reviews")}
-              className={`px-4 py-2 text-xs font-mono uppercase tracking-wider transition-colors flex items-center gap-1.5 ${
+              className={`rounded-full px-4 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
                 activeTab === "reviews"
                   ? "bg-primary text-primary-foreground font-semibold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-accent/50"
+                  : "text-foreground/70 hover:bg-linen hover:text-forest"
               }`}
             >
               <MessageSquare className="h-3.5 w-3.5" />
@@ -633,19 +633,19 @@ export default function CustomerCart({
                 <CardHeader className="space-y-2">
                   <Package className="h-10 w-10 text-muted-foreground mx-auto" />
 
-                  <CardTitle className="text-lg font-mono uppercase tracking-tight">
+                  <CardTitle className="text-lg tracking-tight">
                     No Active Rentals Found
                   </CardTitle>
                 </CardHeader>
 
                 <CardContent>
-                  <p className="text-xs font-mono text-muted-foreground max-w-sm mx-auto mb-6">
+                  <p className="text-xs text-muted-foreground max-w-sm mx-auto mb-6">
                     You haven't reserved or rented any gear equipment yet.
                   </p>
 
                   <Button
                     asChild
-                    className="rounded-none bg-primary text-white hover:bg-primary/90 text-xs font-mono uppercase px-6"
+                    className="bg-primary text-primary-foreground hover:bg-primary/90 text-xs uppercase px-6"
                   >
                     <a href="/gear-items">Browse Gear Directory</a>
                   </Button>
@@ -696,18 +696,18 @@ export default function CustomerCart({
 
                       <div className="flex items-start justify-between border-b border-border pb-3 mb-4">
                         <div>
-                          <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest block">
+                          <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.14em] block">
                             INV #{order.id.slice(0, 8).toUpperCase()}
                           </span>
 
-                          <span className="text-xs font-mono font-semibold text-foreground">
+                          <span className="text-xs font-semibold text-foreground">
                             {order.invoiceNo || `ORD-${order.id.slice(-4)}`}
                           </span>
                         </div>
 
                         <div className="flex items-center gap-1.5">
                           <Badge
-                            className={`rounded-none text-[10px] font-mono uppercase px-2 py-0.5 ${getStatusBadgeClass(order.status)}`}
+                            className={`rounded-none text-[10px] uppercase px-2 py-0.5 ${getStatusBadgeClass(order.status)}`}
                           >
                             {order.status}
                           </Badge>
@@ -722,7 +722,7 @@ export default function CustomerCart({
                                 loadingInvoiceId === order.id
                               }
                               onClick={(e) => handleCancelOrder(e, order.id)}
-                              className="p-1 text-muted-foreground hover:text-red-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                              className="p-1 text-muted-foreground hover:text-destructive transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                               title="Cancel order"
                             >
                               {cancellingOrderId === order.id ? (
@@ -747,7 +747,7 @@ export default function CustomerCart({
                         </div>
 
                         <div className="min-w-0 flex-1">
-                          <p className="text-xs font-mono uppercase text-muted-foreground">
+                          <p className="text-xs uppercase text-muted-foreground">
                             {firstGear?.brand || "Equipment"}
                           </p>
 
@@ -760,7 +760,7 @@ export default function CustomerCart({
 
                       {/* ORDER SUMMARY */}
 
-                      <div className="space-y-2 bg-background p-3 border border-border/80 font-mono text-[11px] text-muted-foreground mb-4">
+                      <div className="space-y-2 bg-background p-3 border border-border/80 text-[11px] text-muted-foreground mb-4">
                         <div className="flex justify-between items-center">
                           <span className="text-muted-foreground flex items-center gap-1">
                             <Package className="h-3 w-3" />
@@ -803,7 +803,7 @@ export default function CustomerCart({
                     {/* FULFILLMENT PROGRESS */}
 
                     <div className="space-y-1.5 border-t border-border pt-3">
-                      <div className="flex justify-between text-[10px] font-mono text-muted-foreground uppercase">
+                      <div className="flex justify-between text-[10px] text-muted-foreground uppercase">
                         <span>Fulfillment Status</span>
 
                         <span className="text-foreground font-semibold">
@@ -821,11 +821,11 @@ export default function CustomerCart({
 
                     <div className="flex items-center justify-between border-t border-border pt-3 mt-3">
                       <div>
-                        <span className="text-[10px] font-mono uppercase text-muted-foreground block">
+                        <span className="text-[10px] uppercase text-muted-foreground block">
                           Total Fee
                         </span>
 
-                        <span className="text-base font-bold text-foreground font-mono">
+                        <span className="text-base font-bold text-foreground">
                           {formatCurrency(order.totalAmount)}
                         </span>
                       </div>
@@ -843,7 +843,7 @@ export default function CustomerCart({
                             handlePayment(order.id);
                           }
                         }}
-                        className={`h-8 px-3 rounded-none text-[10px] font-mono uppercase ${getPaymentButtonClass(order)}`}
+                        className={`h-8 px-3 rounded-none text-[10px] uppercase ${getPaymentButtonClass(order)}`}
                       >
                         {getPaymentButtonContent(order)}
                       </Button>
@@ -866,20 +866,20 @@ export default function CustomerCart({
                 <CardHeader className="space-y-2">
                   <ShoppingCart className="h-10 w-10 text-muted-foreground mx-auto" />
 
-                  <CardTitle className="text-lg font-mono uppercase tracking-tight">
+                  <CardTitle className="text-lg tracking-tight">
                     Your Cart is Empty
                   </CardTitle>
                 </CardHeader>
 
                 <CardContent>
-                  <p className="text-xs font-mono text-muted-foreground max-w-sm mx-auto mb-6">
+                  <p className="text-xs text-muted-foreground max-w-sm mx-auto mb-6">
                     Browse the directory and add items to your cart to create a
                     combined rental manifest.
                   </p>
 
                   <Button
                     asChild
-                    className="rounded-none bg-primary text-white hover:bg-primary/90 text-xs font-mono uppercase px-6"
+                    className="bg-primary text-primary-foreground hover:bg-primary/90 text-xs uppercase px-6"
                   >
                     <a href="/gear-items">Browse Gear Directory</a>
                   </Button>
@@ -889,7 +889,7 @@ export default function CustomerCart({
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 <div className="lg:col-span-8 space-y-4">
                   <Card className="rounded-none border-border bg-card p-6 shadow-xs">
-                    <h2 className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-6 border-b border-border pb-3">
+                    <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-6 border-b border-border pb-3">
                       Selected Cart Assets ({cartItems.length})
                     </h2>
 
@@ -920,7 +920,7 @@ export default function CustomerCart({
                               </div>
 
                               <div>
-                                <p className="text-[10px] font-mono uppercase text-muted-foreground">
+                                <p className="text-[10px] uppercase text-muted-foreground">
                                   {gear?.brand || "Equipment"}
                                 </p>
 
@@ -928,18 +928,18 @@ export default function CustomerCart({
                                   {gear?.name || "Gear Asset"}
                                 </h4>
 
-                                <p className="text-xs font-mono text-muted-foreground">
+                                <p className="text-xs text-muted-foreground">
                                   {formatCurrency(rate)} / day
                                 </p>
 
-                                <p className="text-[10px] font-mono text-muted-foreground mt-1">
+                                <p className="text-[10px] text-muted-foreground mt-1">
                                   {isUnavailable
                                     ? "Currently unavailable"
                                     : `${availableQuantity} unit(s) in inventory`}
                                 </p>
 
                                 {Number(item.quantity) > availableQuantity && (
-                                  <p className="text-[10px] text-red-600 font-mono mt-1">
+                                  <p className="text-[10px] text-destructive mt-1">
                                     Not enough items available!
                                   </p>
                                 )}
@@ -961,7 +961,7 @@ export default function CustomerCart({
                                   <Minus className="h-3 w-3" />
                                 </button>
 
-                                <span className="w-8 text-center text-xs font-mono font-medium text-foreground">
+                                <span className="w-8 text-center text-xs font-medium text-foreground">
                                   {item.quantity}
                                 </span>
 
@@ -987,7 +987,7 @@ export default function CustomerCart({
                               <button
                                 type="button"
                                 onClick={() => removeFromCart(item.gearItemId)}
-                                className="text-muted-foreground hover:text-red-600 p-1.5 transition-colors"
+                                className="text-muted-foreground hover:text-destructive p-1.5 transition-colors"
                                 title="Remove item"
                               >
                                 <Trash2 className="h-4 w-4" />
@@ -1002,11 +1002,11 @@ export default function CustomerCart({
 
                 <div className="lg:col-span-4 space-y-4">
                   <Card className="rounded-none border-border bg-card p-6 shadow-xs space-y-4">
-                    <h2 className="text-xs font-mono uppercase tracking-widest text-muted-foreground border-b border-border pb-2">
+                    <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground border-b border-border pb-2">
                       Rental Window & Summary
                     </h2>
 
-                    <div className="space-y-3 font-mono">
+                    <div className="space-y-3">
                       <div className="space-y-1">
                         <label className="text-[10px] uppercase text-muted-foreground">
                           Start Date (All Items)
@@ -1016,7 +1016,7 @@ export default function CustomerCart({
                           type="date"
                           value={globalStartDate}
                           onChange={(e) => setGlobalStartDate(e.target.value)}
-                          className="h-9 text-xs rounded-none border-border bg-card font-mono"
+                          className="h-9 text-xs rounded-none border-border bg-card"
                         />
                       </div>
 
@@ -1029,12 +1029,12 @@ export default function CustomerCart({
                           type="date"
                           value={globalEndDate}
                           onChange={(e) => setGlobalEndDate(e.target.value)}
-                          className="h-9 text-xs rounded-none border-border bg-card font-mono"
+                          className="h-9 text-xs rounded-none border-border bg-card"
                         />
                       </div>
                     </div>
 
-                    <div className="space-y-2 font-mono text-xs text-muted-foreground border-t border-border pt-3">
+                    <div className="space-y-2 text-xs text-muted-foreground border-t border-border pt-3">
                       <div className="flex justify-between">
                         <span>Total Items</span>
 
@@ -1064,13 +1064,13 @@ export default function CustomerCart({
 
                     <Button
                       onClick={handleCheckout}
-                      className="w-full rounded-none bg-primary text-white hover:bg-primary/90 text-xs font-mono uppercase h-10 tracking-wider flex items-center justify-center gap-2"
+                      className="w-full bg-primary text-primary-foreground hover:bg-primary/90 text-xs uppercase h-10 tracking-wider flex items-center justify-center gap-2"
                     >
                       <CreditCard className="h-4 w-4" />
                       Checkout & Place Combined Order
                     </Button>
 
-                    <p className="text-[10px] font-mono text-muted-foreground text-center">
+                    <p className="text-[10px] text-muted-foreground text-center">
                       * Applies shared schedule to all cart assets.
                     </p>
                   </Card>
@@ -1091,13 +1091,13 @@ export default function CustomerCart({
                 <CardHeader className="space-y-2">
                   <MessageSquare className="h-10 w-10 text-muted-foreground mx-auto" />
 
-                  <CardTitle className="text-lg font-mono uppercase tracking-tight">
+                  <CardTitle className="text-lg tracking-tight">
                     No Reviews Found
                   </CardTitle>
                 </CardHeader>
 
                 <CardContent>
-                  <p className="text-xs font-mono text-muted-foreground max-w-sm mx-auto mb-6">
+                  <p className="text-xs text-muted-foreground max-w-sm mx-auto mb-6">
                     You haven't submitted any reviews for your rented items yet.
                   </p>
                 </CardContent>
@@ -1117,17 +1117,17 @@ export default function CustomerCart({
                       <div>
                         <div className="flex items-start justify-between border-b border-border pb-3 mb-4">
                           <div>
-                            <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest block">
+                            <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.14em] block">
                               REV #{review.id.slice(0, 8).toUpperCase()}
                             </span>
 
-                            <div className="flex items-center gap-1 mt-1 text-amber-500">
+                            <div className="flex items-center gap-1 mt-1 text-forest dark:text-lime">
                               {Array.from({ length: 5 }).map((_, i) => (
                                 <Star
                                   key={i}
                                   className={`h-3.5 w-3.5 ${
                                     i < (review.rating || 0)
-                                      ? "fill-current text-amber-500"
+                                      ? "fill-current text-forest dark:text-lime"
                                       : "text-muted-foreground"
                                   }`}
                                 />
@@ -1135,13 +1135,13 @@ export default function CustomerCart({
                             </div>
                           </div>
 
-                          <Badge className="rounded-none text-[10px] font-mono uppercase px-2 py-0.5 bg-muted text-foreground border-border">
+                          <Badge className="rounded-none text-[10px] uppercase px-2 py-0.5 bg-muted text-foreground border-border">
                             {review.rating} Stars
                           </Badge>
                         </div>
 
                         <div className="mb-4">
-                          <p className="text-[10px] font-mono uppercase text-muted-foreground">
+                          <p className="text-[10px] uppercase text-muted-foreground">
                             {reviewGear?.brand || "Equipment"}
                           </p>
 
@@ -1150,12 +1150,12 @@ export default function CustomerCart({
                           </h3>
                         </div>
 
-                        <p className="text-xs font-mono text-muted-foreground line-clamp-3 bg-background p-3 border border-border/80">
+                        <p className="text-xs text-muted-foreground line-clamp-3 bg-background p-3 border border-border/80">
                           "{review.comment || review.content || "No comment provided."}"
                         </p>
                       </div>
 
-                      <div className="border-t border-border pt-3 mt-4 flex items-center justify-between text-[10px] font-mono">
+                      <div className="border-t border-border pt-3 mt-4 flex items-center justify-between text-[10px]">
                         <span className="text-muted-foreground">
                           {review.createdAt
                             ? new Date(review.createdAt).toLocaleDateString()
@@ -1168,7 +1168,7 @@ export default function CustomerCart({
                             variant="outline"
                             size="sm"
                             onClick={(e) => e.stopPropagation()}
-                            className="h-7 px-2.5 rounded-none text-[10px] font-mono uppercase border-border hover:bg-primary hover:text-white"
+                            className="h-7 px-2.5 rounded-none text-[10px] uppercase border-border hover:bg-primary hover:text-primary-foreground"
                           >
                             <a href={`/gear-items/${gearId}`}>
                               View Product <ExternalLink className="h-3 w-3 ml-1" />
@@ -1189,8 +1189,8 @@ export default function CustomerCart({
         {/* ====================================== */}
 
         {selectedInvoice && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary/60 backdrop-blur-xs p-4">
-            <div className="w-full max-w-xl max-h-[90vh] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border border-border bg-background p-8 rounded-none shadow-2xl space-y-6 relative font-mono text-xs">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-forest/60 backdrop-blur-sm p-4">
+            <div className="w-full max-w-xl max-h-[90vh] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border border-border bg-background p-8 rounded-none shadow-2xl space-y-6 relative text-xs">
               <button
                 type="button"
                 onClick={closeInvoice}
@@ -1199,16 +1199,16 @@ export default function CustomerCart({
                 <X className="h-5 w-5" />
               </button>
 
-              <div className="text-center border-b border-border pb-6 space-y-1 font-serif">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground block">
-                  GearUp Rental Corp — Official Receipt
+              <div className="text-center border-b border-border pb-6 space-y-1">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground block">
+                  Kitroom Rental Corp — Official Receipt
                 </span>
 
                 <h2 className="text-2xl font-normal tracking-tight text-foreground">
                   Equipment Rental Statement
                 </h2>
 
-                <p className="text-xs font-mono text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   INV #{selectedInvoice.id.slice(0, 8).toUpperCase()} • Issued:{" "}
                   {selectedInvoice.createdAt
                     ? new Date(selectedInvoice.createdAt).toLocaleDateString()
@@ -1234,7 +1234,7 @@ export default function CustomerCart({
                   </span>
 
                   <Badge
-                    className={`rounded-none text-xs font-mono uppercase px-2 py-0.5 mt-1 ${getStatusBadgeClass(selectedInvoice.status)}`}
+                    className={`rounded-none text-xs uppercase px-2 py-0.5 mt-1 ${getStatusBadgeClass(selectedInvoice.status)}`}
                   >
                     {selectedInvoice.status}
                   </Badge>
@@ -1242,7 +1242,7 @@ export default function CustomerCart({
               </div>
 
               <div className="space-y-3">
-                <span className="text-[10px] uppercase tracking-widest text-muted-foreground block">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground block">
                   Itemized Manifest
                 </span>
 
@@ -1250,7 +1250,7 @@ export default function CustomerCart({
                   <div className="flex items-center justify-center gap-2 py-10 text-muted-foreground">
                     <Loader2 className="h-4 w-4 animate-spin" />
 
-                    <span className="text-xs font-mono uppercase">
+                    <span className="text-xs uppercase">
                       Loading invoice details...
                     </span>
                   </div>
@@ -1356,21 +1356,21 @@ export default function CustomerCart({
                   <div
                     className={`border p-4 space-y-3 ${
                       isCompleted
-                        ? "border-emerald-200 bg-emerald-50/70"
+                        ? "border-forest/20 bg-linen"
                         : invoicePayment.status === "FAILED"
-                          ? "border-red-200 bg-red-50/70"
+                          ? "border-destructive/25 bg-destructive/10"
                           : "border-border bg-muted"
                     }`}
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         {isCompleted ? (
-                          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                          <CheckCircle2 className="h-4 w-4 text-forest" />
                         ) : (
                           <CreditCard className="h-4 w-4 text-muted-foreground" />
                         )}
 
-                        <span className="text-[10px] uppercase tracking-widest text-muted-foreground">
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                           Payment History
                         </span>
                       </div>
@@ -1378,9 +1378,9 @@ export default function CustomerCart({
                       <Badge
                         className={`rounded-none ${
                           isCompleted
-                            ? "bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-50"
+                            ? "bg-lime text-forest border-forest/10 hover:bg-lime"
                             : invoicePayment.status === "FAILED"
-                              ? "bg-rose-50 text-rose-800 border-rose-300 hover:bg-rose-50"
+                              ? "bg-destructive/10 text-destructive border-destructive/25 hover:bg-destructive/10"
                               : "bg-muted text-foreground border-border hover:bg-muted"
                         }`}
                       >
@@ -1431,7 +1431,7 @@ export default function CustomerCart({
                               title="Copy transaction ID"
                             >
                               {copiedField === "transactionId" ? (
-                                <Check className="h-3.5 w-3.5 text-emerald-600" />
+                                <Check className="h-3.5 w-3.5 text-forest" />
                               ) : (
                                 <Copy className="h-3.5 w-3.5" />
                               )}
@@ -1458,14 +1458,14 @@ export default function CustomerCart({
                       handlePayment(selectedInvoice.id);
                     }
                   }}
-                  className={`h-9 px-4 rounded-none text-xs font-mono uppercase ${getPaymentButtonClass(selectedInvoice)}`}
+                  className={`h-9 px-4 rounded-none text-xs uppercase ${getPaymentButtonClass(selectedInvoice)}`}
                 >
                   {getPaymentButtonContent(selectedInvoice)}
                 </Button>
 
                 <Button
                   onClick={closeInvoice}
-                  className="rounded-none bg-primary text-white hover:bg-primary/90 text-xs font-mono uppercase px-6 h-9"
+                  className="bg-primary text-primary-foreground hover:bg-primary/90 text-xs uppercase px-6 h-9"
                 >
                   Close Receipt
                 </Button>
@@ -1479,8 +1479,8 @@ export default function CustomerCart({
         {/* ====================================== */}
 
         {selectedReview && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary/60 backdrop-blur-xs p-4">
-            <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border border-border bg-background p-8 rounded-none shadow-2xl space-y-6 relative font-mono text-xs">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-forest/60 backdrop-blur-sm p-4">
+            <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border border-border bg-background p-8 rounded-none shadow-2xl space-y-6 relative text-xs">
               <button
                 type="button"
                 onClick={closeReviewModal}
@@ -1490,15 +1490,15 @@ export default function CustomerCart({
               </button>
 
               <div className="text-center border-b border-border pb-6 space-y-1">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground block">
-                  GearUp Customer Review Statement
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground block">
+                  Kitroom Customer Review Statement
                 </span>
 
-                <h2 className="text-2xl font-normal tracking-tight text-foreground font-serif">
+                <h2 className="text-2xl font-normal tracking-tight text-foreground">
                   Review Details
                 </h2>
 
-                <p className="text-xs font-mono text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   REV #{selectedReview.id.toUpperCase()} • Submitted:{" "}
                   {selectedReview.createdAt
                     ? new Date(selectedReview.createdAt).toLocaleDateString()
@@ -1515,7 +1515,7 @@ export default function CustomerCart({
                     <div className="bg-card p-4 border border-border space-y-2">
                       <div className="flex items-start justify-between">
                         <div>
-                          <p className="text-[10px] font-mono uppercase text-muted-foreground">
+                          <p className="text-[10px] uppercase text-muted-foreground">
                             {reviewGear?.brand || "Equipment Asset"}
                           </p>
 
@@ -1529,7 +1529,7 @@ export default function CustomerCart({
                             asChild
                             variant="outline"
                             size="sm"
-                            className="h-7 px-2.5 rounded-none text-[10px] font-mono uppercase border-border hover:bg-primary hover:text-white"
+                            className="h-7 px-2.5 rounded-none text-[10px] uppercase border-border hover:bg-primary hover:text-primary-foreground"
                           >
                             <a href={`/gear-items/${gearId}`}>
                               View Product <ExternalLink className="h-3 w-3 ml-1" />
@@ -1538,29 +1538,29 @@ export default function CustomerCart({
                         )}
                       </div>
 
-                      <div className="flex items-center gap-1 text-amber-500 pt-1">
+                      <div className="flex items-center gap-1 text-forest dark:text-lime pt-1">
                         {Array.from({ length: 5 }).map((_, i) => (
                           <Star
                             key={i}
                             className={`h-3.5 w-3.5 ${
                               i < (selectedReview.rating || 0)
-                                ? "fill-current text-amber-500"
+                                ? "fill-current text-forest dark:text-lime"
                                 : "text-muted-foreground"
                             }`}
                           />
                         ))}
-                        <span className="text-xs font-mono font-semibold text-foreground ml-1">
+                        <span className="text-xs font-semibold text-foreground ml-1">
                           ({selectedReview.rating}/5)
                         </span>
                       </div>
                     </div>
 
                     <div className="space-y-1">
-                      <span className="text-[10px] text-muted-foreground uppercase tracking-widest block">
+                      <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.14em] block">
                         Review Comment
                       </span>
 
-                      <div className="bg-card border border-border p-4 text-xs font-mono text-foreground leading-relaxed min-h-[100px]">
+                      <div className="bg-card border border-border p-4 text-xs text-foreground leading-relaxed min-h-[100px]">
                         {selectedReview.comment || selectedReview.content || "No detailed comment provided."}
                       </div>
                     </div>
@@ -1571,7 +1571,7 @@ export default function CustomerCart({
               <div className="pt-4 border-t border-border flex justify-end">
                 <Button
                   onClick={closeReviewModal}
-                  className="rounded-none bg-primary text-white hover:bg-primary/90 text-xs font-mono uppercase px-6 h-9"
+                  className="bg-primary text-primary-foreground hover:bg-primary/90 text-xs uppercase px-6 h-9"
                 >
                   Close Review
                 </Button>

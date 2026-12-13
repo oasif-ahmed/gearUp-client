@@ -40,7 +40,7 @@ export default function GearSearchBar({
           name="search"
           defaultValue={defaultValue}
           placeholder="Search gear items..."
-          className="h-10 rounded-none border-border bg-background text-xs font-mono text-foreground focus-visible:ring-ring"
+          className="h-11 rounded-lg border-border bg-card text-sm text-foreground focus-visible:ring-ring"
           tabIndex={isOpen ? 0 : -1}
         />
       </div>
@@ -49,7 +49,7 @@ export default function GearSearchBar({
         <Button
           type="submit"
           size="icon"
-          className="h-10 w-10 shrink-0 rounded-none bg-primary text-primary-foreground hover:opacity-90"
+          className="h-11 w-11 shrink-0 bg-primary text-primary-foreground hover:bg-primary/90"
           aria-label="Submit search"
         >
           <Search className="h-4 w-4" />
@@ -61,7 +61,7 @@ export default function GearSearchBar({
         size="icon"
         variant="outline"
         onClick={handleToggle}
-        className="h-10 w-10 shrink-0 rounded-none border-border bg-background text-foreground"
+        className="h-11 w-11 shrink-0 border-border bg-card text-foreground"
         aria-label={isOpen ? "Close search" : "Open search"}
       >
         {isOpen ? (

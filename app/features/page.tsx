@@ -8,231 +8,209 @@ import {
   Search,
   UserCheck,
   Store,
+  Sparkles,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+
+const sections = [
+  {
+    label: "Public & Customer Modules",
+    note: "Client-facing experience",
+    icon: Search,
+    cards: [
+      {
+        title: "Public discovery",
+        icon: Search,
+        tag: "Open access",
+        rows: [
+          {
+            title: "Global gear directory",
+            body: "Browse available sports and outdoor equipment with real-time stock indicators and high-res media galleries.",
+          },
+          {
+            title: "Advanced filtering",
+            body: "Quickly sort inventory items by category, price ranges, brand classifications, and availability status.",
+          },
+          {
+            title: "Detailed technical specs",
+            body: "Inspect item conditions, daily rental rates, security deposits, and customised technical parameter sheets.",
+          },
+        ],
+      },
+      {
+        title: "Customer portal & checkout",
+        icon: UserCheck,
+        tag: "Renter workspace",
+        rows: [
+          {
+            title: "Rental order booking",
+            body: "Select start and end reservation windows, configure item quantities, and submit rental orders directly.",
+          },
+          {
+            title: "Secure gateway payments",
+            body: "Process transactions safely using integrated payment gateways like Stripe and SSLCommerz.",
+          },
+          {
+            title: "Verified reviews & ratings",
+            body: "Post, edit, and delete equipment ratings and feedback comments upon completing rental returns.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    label: "Provider & Administrative Controls",
+    note: "Backend operations",
+    icon: Store,
+    cards: [
+      {
+        title: "Provider operations",
+        icon: Store,
+        tag: "Vendor suite",
+        rows: [
+          {
+            title: "Inventory CRUD control",
+            body: "Add, update, or remove gear units from your active storefront catalog with custom image attachments.",
+          },
+          {
+            title: "Incoming order tracking",
+            body: "Monitor reservation requests in real time as customer payments are confirmed.",
+          },
+          {
+            title: "Status progression",
+            body: "Advance order fulfilment lifecycles by confirming requests, marking items picked up, and completing returns.",
+          },
+        ],
+      },
+      {
+        title: "Admin command center",
+        icon: ShieldCheck,
+        tag: "Moderator portal",
+        rows: [
+          {
+            title: "User account moderation",
+            body: "View all registered customers and providers, review role designations, and instantly suspend or activate accounts.",
+          },
+          {
+            title: "Global inventory audit",
+            body: "Oversee all platform gear listings, rental transactions, and revenue metrics in one centralised view.",
+          },
+          {
+            title: "Category taxonomy management",
+            body: "Create, modify, and organise platform categories to keep equipment classification seamless.",
+          },
+        ],
+      },
+    ],
+  },
+];
 
 export default function FeaturesPage() {
   return (
-    <div className="min-h-screen bg-background py-12 text-foreground font-mono text-xs selection:bg-primary selection:text-primary-foreground">
-      <div className="max-w-6xl mx-auto px-4 space-y-16">
-        
-        {/* Header Hero Section */}
-        <div className="border-b border-border pb-12 space-y-4">
-          <div className="flex items-center gap-2">
-            <Badge className="rounded-none bg-primary text-primary-foreground hover:bg-primary text-[10px] uppercase tracking-widest px-2.5 py-1 font-mono">
-              [ Platform Capabilities & Specifications ]
-            </Badge>
-            <span className="text-[10px] uppercase text-muted-foreground tracking-wider">
-              • Full-Stack Feature Matrix
-            </span>
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-light tracking-tight text-foreground font-serif max-w-3xl leading-tight">
-            Comprehensive feature suites engineered for modern equipment logistics.
+    <div className="min-h-screen bg-background text-foreground selection:bg-lime selection:text-forest">
+      {/* Hero */}
+      <section className="border-b border-border">
+        <div className="mx-auto max-w-6xl px-5 pb-16 pt-16 sm:px-8 sm:pt-20">
+          <span className="inline-flex items-center gap-2 rounded-full bg-fog px-3.5 py-1.5 text-xs font-semibold text-forest">
+            <Sparkles className="h-3.5 w-3.5" />
+            Platform capabilities
+          </span>
+
+          <h1 className="mt-6 max-w-3xl text-4xl leading-[0.98] sm:text-6xl">
+            Feature suites built for modern equipment logistics.
           </h1>
-          <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed font-sans pt-2">
-            GearUp is structured around four distinct operational tiers. Explore our public cataloging, customer rental workflows, vendor inventory controls, and centralized administrative oversight tools.
+
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Kitroom is structured around four operational tiers. Explore public
+            cataloguing, customer rental workflows, vendor inventory controls,
+            and centralised administrative oversight.
           </p>
         </div>
+      </section>
 
-        {/* SECTION 1: PUBLIC & CUSTOMER FEATURES */}
-        <div className="space-y-6">
-          <div className="border-b border-border pb-3 flex justify-between items-center">
-            <h2 className="text-xs uppercase tracking-widest text-muted-foreground font-semibold flex items-center gap-2">
-              <Search className="h-4 w-4 text-primary" /> Public & Customer Modules
-            </h2>
-            <span className="text-[10px] text-muted-foreground font-mono">Client-Facing Experience</span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            
-            {/* Public Discovery Card */}
-            <div className="bg-card border border-border p-8 space-y-6 shadow-xs">
-              <div className="flex items-center justify-between border-b border-border pb-3">
-                <span className="font-bold text-foreground text-sm uppercase flex items-center gap-2">
-                  <Search className="h-4 w-4 text-primary" /> Public Discovery
+      <div className="mx-auto max-w-6xl space-y-20 px-5 py-16 sm:px-8 sm:py-20">
+        {sections.map((section) => (
+          <section key={section.label} className="space-y-8">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
+              <h2 className="flex items-center gap-2.5 text-xl sm:text-2xl">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-lime text-forest">
+                  <section.icon className="h-4 w-4" />
                 </span>
-                <Badge variant="outline" className="rounded-none text-[9px] uppercase">Open Access</Badge>
-              </div>
-
-              <div className="space-y-3 font-sans text-xs text-muted-foreground">
-                <div className="flex items-start gap-3 bg-muted p-3 border border-border">
-                  <span className="font-mono font-bold text-foreground">01</span>
-                  <div>
-                    <strong className="text-foreground block">Global Gear Directory</strong>
-                    <span>Browse available sports and outdoor equipment with real-time stock indicators and high-res media galleries.</span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 bg-muted p-3 border border-border">
-                  <span className="font-mono font-bold text-foreground">02</span>
-                  <div>
-                    <strong className="text-foreground block">Advanced Filtering</strong>
-                    <span>Quickly sort inventory items by category, price ranges, brand classifications, and availability status.</span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 bg-muted p-3 border border-border">
-                  <span className="font-mono font-bold text-foreground">03</span>
-                  <div>
-                    <strong className="text-foreground block">Detailed Technical Specs</strong>
-                    <span>Inspect item conditions, daily rental rates, security deposits, and customized technical parameter sheets.</span>
-                  </div>
-                </div>
-              </div>
+                {section.label}
+              </h2>
+              <span className="text-xs font-medium text-muted-foreground">
+                {section.note}
+              </span>
             </div>
 
-            {/* Customer Portal Card */}
-            <div className="bg-card border border-border p-8 space-y-6 shadow-xs">
-              <div className="flex items-center justify-between border-b border-border pb-3">
-                <span className="font-bold text-foreground text-sm uppercase flex items-center gap-2">
-                  <UserCheck className="h-4 w-4 text-emerald-600" /> Customer Portal & Checkout
-                </span>
-                <Badge variant="outline" className="rounded-none text-[9px] uppercase">Renter Workspace</Badge>
-              </div>
-
-              <div className="space-y-3 font-sans text-xs text-muted-foreground">
-                <div className="flex items-start gap-3 bg-muted p-3 border border-border">
-                  <span className="font-mono font-bold text-foreground">01</span>
-                  <div>
-                    <strong className="text-foreground block">Rental Order Booking</strong>
-                    <span>Select start/end reservation windows, configure item quantities, and submit rental orders directly.</span>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {section.cards.map((card) => (
+                <article
+                  key={card.title}
+                  className="rounded-[10px] border border-border bg-card p-7 sm:p-8"
+                >
+                  <div className="flex items-center justify-between gap-3 border-b border-border pb-4">
+                    <span className="flex items-center gap-2.5 text-base font-bold tracking-[-0.02em] text-foreground">
+                      <card.icon className="h-4 w-4 text-primary" />
+                      {card.title}
+                    </span>
+                    <Badge variant="outline" className="text-[10px] font-medium">
+                      {card.tag}
+                    </Badge>
                   </div>
-                </div>
 
-                <div className="flex items-start gap-3 bg-muted p-3 border border-border">
-                  <span className="font-mono font-bold text-foreground">02</span>
-                  <div>
-                    <strong className="text-foreground block">Secure Gateway Payments</strong>
-                    <span>Process transactions safely using integrated payment gateways like Stripe and SSLCommerz.</span>
-                  </div>
-                </div>
+                  <ul className="mt-5 space-y-3">
+                    {card.rows.map((row, i) => (
+                      <li
+                        key={row.title}
+                        className="flex items-start gap-3 rounded-[10px] bg-fog/70 p-4"
+                      >
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-card text-[11px] font-bold text-forest">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <div className="space-y-0.5">
+                          <strong className="block text-sm font-semibold text-foreground">
+                            {row.title}
+                          </strong>
+                          <span className="text-sm leading-relaxed text-muted-foreground">
+                            {row.body}
+                          </span>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </section>
+        ))}
 
-                <div className="flex items-start gap-3 bg-muted p-3 border border-border">
-                  <span className="font-mono font-bold text-foreground">03</span>
-                  <div>
-                    <strong className="text-foreground block">Verified Reviews & Ratings</strong>
-                    <span>Post, edit, and delete equipment ratings and feedback comments upon completing rental returns.</span>
-                  </div>
-                </div>
-              </div>
+        {/* CTA */}
+        <section className="overflow-hidden rounded-[28px] bg-forest px-7 py-12 text-white sm:px-12 sm:py-14">
+          <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+            <div className="max-w-xl space-y-3">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-lime">
+                <span className="h-1.5 w-1.5 rounded-full bg-lime" />
+                Ready to experience Kitroom?
+              </span>
+              <h2 className="text-2xl leading-[1.05] text-lime sm:text-4xl">
+                Try the live gear directory and rental booking system.
+              </h2>
+              <p className="text-sm leading-relaxed text-white/65">
+                Browse listings, test the cart flow, and explore integrated
+                review handling directly on the platform.
+              </p>
             </div>
 
-          </div>
-        </div>
-
-        {/* SECTION 2: PROVIDER & ADMIN FEATURES */}
-        <div className="space-y-6 pt-4">
-          <div className="border-b border-border pb-3 flex justify-between items-center">
-            <h2 className="text-xs uppercase tracking-widest text-muted-foreground font-semibold flex items-center gap-2">
-              <Store className="h-4 w-4 text-primary" /> Provider & Administrative Controls
-            </h2>
-            <span className="text-[10px] text-muted-foreground font-mono">Backend Operations</span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            
-            {/* Provider Management Card */}
-            <div className="bg-card border border-border p-8 space-y-6 shadow-xs">
-              <div className="flex items-center justify-between border-b border-border pb-3">
-                <span className="font-bold text-foreground text-sm uppercase flex items-center gap-2">
-                  <Store className="h-4 w-4 text-blue-600" /> Provider Operations
-                </span>
-                <Badge variant="outline" className="rounded-none text-[9px] uppercase">Vendor Suite</Badge>
-              </div>
-
-              <div className="space-y-3 font-sans text-xs text-muted-foreground">
-                <div className="flex items-start gap-3 bg-muted p-3 border border-border">
-                  <span className="font-mono font-bold text-foreground">01</span>
-                  <div>
-                    <strong className="text-foreground block">Inventory CRUD Control</strong>
-                    <span>Add, update, or remove gear units from your active storefront catalog with custom image attachments.</span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 bg-muted p-3 border border-border">
-                  <span className="font-mono font-bold text-foreground">02</span>
-                  <div>
-                    <strong className="text-foreground block">Incoming Order Tracking</strong>
-                    <span>Monitor reservation requests in real-time as customer payments are confirmed.</span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 bg-muted p-3 border border-border">
-                  <span className="font-mono font-bold text-foreground">03</span>
-                  <div>
-                    <strong className="text-foreground block">Status Progression</strong>
-                    <span>Advance order fulfillment lifecycles by confirming requests, marking items picked up, and completing returns.</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Admin Moderation Card */}
-            <div className="bg-card border border-border p-8 space-y-6 shadow-xs">
-              <div className="flex items-center justify-between border-b border-border pb-3">
-                <span className="font-bold text-foreground text-sm uppercase flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-primary" /> Admin Command Center
-                </span>
-                <Badge variant="outline" className="rounded-none text-[9px] uppercase">Moderator Portal</Badge>
-              </div>
-
-              <div className="space-y-3 font-sans text-xs text-muted-foreground">
-                <div className="flex items-start gap-3 bg-muted p-3 border border-border">
-                  <span className="font-mono font-bold text-foreground">01</span>
-                  <div>
-                    <strong className="text-foreground block">User Account Moderation</strong>
-                    <span>View all registered customers and providers, reviewing role designations and instantly suspending or activating accounts.</span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 bg-muted p-3 border border-border">
-                  <span className="font-mono font-bold text-foreground">02</span>
-                  <div>
-                    <strong className="text-foreground block">Global Inventory Audit</strong>
-                    <span>Oversee all platform gear listings, rental transactions, and revenue metrics in one centralized view.</span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 bg-muted p-3 border border-border">
-                  <span className="font-mono font-bold text-foreground">03</span>
-                  <div>
-                    <strong className="text-foreground block">Category Taxonomy Management</strong>
-                    <span>Create, modify, and organize platform categories to ensure seamless equipment classification.</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        {/* CTA Banner */}
-        <div className="bg-primary text-primary-foreground p-8 md:p-12 border border-border flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
-          <div className="space-y-2 text-center md:text-left">
-            <span className="text-[10px] font-mono text-primary-foreground/60 uppercase tracking-widest block">
-              [ Ready to Experience GearUp? ]
-            </span>
-            <h3 className="text-2xl font-serif font-light tracking-tight text-primary-foreground">
-              Test out the live gear directory and rental booking system.
-            </h3>
-            <p className="text-xs text-primary-foreground/80 font-sans max-w-md">
-              Browse listings, test the cart flow, and explore integrated review handling directly on the platform.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-3">
-            <Button
-              asChild
-              className="rounded-none bg-primary-foreground text-primary hover:opacity-90 text-xs font-mono uppercase px-6 h-11 flex items-center gap-2 border-none"
+            <Link
+              href="/gear-items"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-lime px-6 text-sm font-semibold text-forest transition-colors hover:bg-lime/85"
             >
-              <Link href="/gear-items">
-                Browse Directory <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </Button>
+              Browse directory
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
-        </div>
-
+        </section>
       </div>
     </div>
   );

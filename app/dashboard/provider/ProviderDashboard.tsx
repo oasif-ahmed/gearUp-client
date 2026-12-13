@@ -442,7 +442,7 @@ export default function ProviderDashboard({
       setEditMessage(result.message);
       setEditSuccess(result.success);
       if (result.success) {
-        toast.success("Gear Updated", {
+        toast.success("Listing updated", {
           description: result.message || "Gear item updated successfully!",
         });
         setInventory((prev) =>
@@ -1020,7 +1020,7 @@ export default function ProviderDashboard({
                 <button
                   type="submit"
                   disabled={isPending || !categoryId}
-                  className="rounded-none bg-primary px-8 py-3 text-xs font-mono uppercase tracking-wider text-white hover:bg-primary/90 transition-colors disabled:cursor-not-allowed disabled:opacity-60"
+                  className="rounded-none bg-primary px-8 py-3 text-xs font-mono uppercase tracking-wider text-primary-foreground hover:bg-primary/90 transition-colors disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isPending ? "Uploading & Publishing..." : "Publish Listing"}
                 </button>
@@ -1245,7 +1245,7 @@ export default function ProviderDashboard({
 
             <div className="text-center border-b border-border pb-6 space-y-1">
               <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
-                GearUp Rental Corp — Official Statement
+                Kitroom Rental Corp — Official Statement
               </span>
 
               <h2 className="text-2xl font-normal tracking-tight text-foreground">

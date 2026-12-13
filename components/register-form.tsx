@@ -39,19 +39,19 @@ export function RegisterForm() {
 
   {
     state && state.message && !state.success && (
-      <div className="p-2.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-400 text-xs font-mono">
+      <div className="p-2.5 bg-destructive/10 border border-destructive/25 text-destructive text-xs font-medium">
         {state.message}
       </div>
     );
   }
   return (
-    <div className="w-full max-w-md mx-auto relative z-10 font-mono">
-      <Card className="bg-card border border-border rounded-none shadow-sm text-foreground">
+    <div className="w-full max-w-md mx-auto relative z-10">
+      <Card className="bg-card border border-border rounded-[28px] shadow-none text-foreground">
         <CardHeader className="space-y-1.5 border-b border-border pb-6">
-          <CardTitle className="text-xl font-bold tracking-tight text-foreground text-center font-serif">
+          <CardTitle className="text-2xl text-foreground text-center">
             Create Your Account
           </CardTitle>
-          <CardDescription className="text-xs text-muted-foreground text-center font-mono">
+          <CardDescription className="text-xs text-muted-foreground text-center">
             Fill in your details to get started
           </CardDescription>
         </CardHeader>
@@ -60,7 +60,7 @@ export function RegisterForm() {
         <form action={formAction}>
           <CardContent className="pt-6 space-y-4">
             {state && state.message && !state.success && (
-              <div className="p-2.5 bg-destructive/10 border border-destructive/20 text-destructive text-xs font-mono">
+              <div className="p-3 bg-destructive/10 border border-destructive/25 text-destructive text-xs font-medium rounded-lg">
                 {state.message}
               </div>
             )}
@@ -68,7 +68,7 @@ export function RegisterForm() {
             <div className="space-y-1.5">
               <Label
                 htmlFor="name"
-                className="text-xs font-mono uppercase text-muted-foreground"
+                className="text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground"
               >
                 Full Name
               </Label>
@@ -78,22 +78,22 @@ export function RegisterForm() {
                 type="text"
                 placeholder="John Doe"
                 required
-                className="h-9 rounded-none text-xs border-border bg-accent/30 text-foreground font-mono"
+                className="h-11 rounded-lg border-input bg-card text-sm text-foreground"
               />
             </div>
 
             <div className="space-y-1.5">
               <Label
                 htmlFor="role"
-                className="text-xs font-mono uppercase text-muted-foreground"
+                className="text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground"
               >
                 Account Type
               </Label>
               <Select name="role" required defaultValue="CUSTOMER">
-                <SelectTrigger className="h-9 rounded-none text-xs border-border bg-accent/30 text-foreground font-mono">
+                <SelectTrigger className="h-11 rounded-lg border-input bg-card text-sm text-foreground">
                   <SelectValue placeholder="Select your role" />
                 </SelectTrigger>
-                <SelectContent className="rounded-none border-border bg-popover text-popover-foreground font-mono">
+                <SelectContent className="rounded-xl border-border bg-popover text-popover-foreground">
                   <SelectItem value="CUSTOMER">Customer</SelectItem>
                   <SelectItem value="PROVIDER">Provider</SelectItem>
                   <SelectItem value="ADMIN">Admin</SelectItem>
@@ -104,7 +104,7 @@ export function RegisterForm() {
             <div className="space-y-1.5">
               <Label
                 htmlFor="email"
-                className="text-xs font-mono uppercase text-muted-foreground"
+                className="text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground"
               >
                 Email Address
               </Label>
@@ -114,14 +114,14 @@ export function RegisterForm() {
                 type="email"
                 placeholder="you@example.com"
                 required
-                className="h-9 rounded-none text-xs border-border bg-accent/30 text-foreground font-mono"
+                className="h-11 rounded-lg border-input bg-card text-sm text-foreground"
               />
             </div>
 
             <div className="space-y-1.5">
               <Label
                 htmlFor="password"
-                className="text-xs font-mono uppercase text-muted-foreground"
+                className="text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground"
               >
                 Password
               </Label>
@@ -132,7 +132,7 @@ export function RegisterForm() {
                   type={showPassword ? "text" : "password"}
                   placeholder="Create a password"
                   required
-                  className="h-9 rounded-none text-xs border-border bg-accent/30 text-foreground pr-10 font-mono"
+                  className="h-11 rounded-lg border-input bg-card text-sm text-foreground pr-10"
                 />
                 <Button
                   type="button"
@@ -154,12 +154,12 @@ export function RegisterForm() {
               <input
                 type="checkbox"
                 id="terms"
-                className="rounded-none border-border bg-accent/30 h-4 w-4 cursor-pointer"
+                className="rounded border-input bg-card h-4 w-4 cursor-pointer"
                 required
               />
               <label
                 htmlFor="terms"
-                className="text-[11px] text-muted-foreground font-mono cursor-pointer leading-tight"
+                className="text-xs text-muted-foreground cursor-pointer leading-tight"
               >
                 I agree to the Terms of Service and Privacy Policy
               </label>
@@ -171,7 +171,7 @@ export function RegisterForm() {
             <Button
               type="submit"
               disabled={pending}
-              className="w-full h-9 rounded-none bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-mono uppercase tracking-wider cursor-pointer flex items-center justify-center"
+              className="w-full h-11 bg-primary text-primary-foreground hover:bg-primary/90 text-sm font-semibold cursor-pointer flex items-center justify-center"
             >
               {pending ? (
                 <>
@@ -183,7 +183,7 @@ export function RegisterForm() {
               )}
             </Button>
 
-            <p className="text-center text-xs text-muted-foreground font-mono pt-2">
+            <p className="text-center text-xs text-muted-foreground pt-2">
               Already have an account?{" "}
               <Link
                 href="/login"

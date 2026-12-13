@@ -227,17 +227,17 @@ export default function GearDetailsClient({
 
   if (!gearItem) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center p-4 font-mono text-xs">
-        <Card className="w-full max-w-md text-center rounded-none border-border shadow-xs">
+      <div className="flex min-h-screen items-center justify-center bg-background p-4">
+        <Card className="w-full max-w-md border-border text-center shadow-xs">
           <CardHeader className="space-y-2">
-            <AlertCircle className="h-10 w-10 text-red-600 mx-auto" />
+            <AlertCircle className="mx-auto h-10 w-10 text-destructive" />
             <CardTitle className="text-lg uppercase tracking-tight">Item Not Found</CardTitle>
-            <CardDescription className="text-xs text-muted-foreground">
+            <CardDescription className="text-sm text-muted-foreground">
               The requested rental gear item could not be located.
             </CardDescription>
           </CardHeader>
           <CardFooter>
-            <Button asChild size="sm" className="w-full rounded-none bg-primary text-white hover:bg-primary/90 text-xs uppercase">
+            <Button asChild size="sm" className="w-full">
               <Link href="/gear-items">Return to Gear Directory</Link>
             </Button>
           </CardFooter>
@@ -253,50 +253,49 @@ export default function GearDetailsClient({
   const isOutOfStock = gearItem.status !== "AVAILABLE" || remainingQuantity <= 0;
 
   return (
-    <div className="py-10 bg-background text-foreground font-mono text-xs">
+    <div className="bg-background py-10 text-foreground">
       {/* Navigation Header */}
-      <div className="max-w-6xl mx-auto px-4 mb-8">
+      <div className="mx-auto mb-8 max-w-6xl px-4">
         <div className="flex items-center justify-between border-b border-border pb-4">
           <Link
             href="/gear-items"
-            className="inline-flex items-center gap-1.5 uppercase text-muted-foreground hover:text-foreground transition-colors"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-forest dark:hover:text-lime"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Directory
+            <ArrowLeft className="h-4 w-4" />
+            Back to directory
           </Link>
-          <span className="text-[11px] uppercase text-muted-foreground">
-            REF: #{gearItem.id?.slice(-8) || "ITEM-001"}
+          <span className="rounded-full bg-fog px-3 py-1 text-[11px] font-semibold text-forest">
+            REF #{gearItem.id?.slice(-8) || "ITEM-001"}
           </span>
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 space-y-8">
+      <div className="mx-auto max-w-6xl space-y-8 px-4">
         {/* Hero Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
           {/* Media Showcase */}
-          <div className="lg:col-span-7 flex flex-col justify-between bg-card border border-border p-6 shadow-xs">
-            <div className="relative w-full flex-1 min-h-[380px] overflow-hidden bg-muted mb-4 border border-border">
+          <div className="flex flex-col justify-between rounded-[10px] border border-border bg-card p-4 shadow-xs sm:p-6 lg:col-span-7">
+            <div className="relative mb-4 min-h-[380px] w-full flex-1 overflow-hidden rounded-lg bg-fog">
               {selectedImage ? (
                 <img
                   src={selectedImage}
                   alt={gearItem.name || "Equipment Image"}
-                  className="w-full h-full object-cover absolute inset-0"
+                  className="absolute inset-0 h-full w-full object-cover"
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-muted-foreground">
+                <div className="flex h-full w-full items-center justify-center text-muted-foreground">
                   Loading Image...
                 </div>
               )}
-              <div className="absolute top-4 left-4 flex gap-2 z-10">
-                <Badge className="rounded-none bg-primary text-white hover:bg-primary text-[10px] uppercase px-2 py-0.5">
+              <div className="absolute left-4 top-4 z-10 flex flex-wrap gap-2">
+                <Badge className="bg-forest text-[10px] font-semibold text-lime">
                   {gearItem.category?.name || "Equipment"}
                 </Badge>
                 <Badge
-                  variant="outline"
-                  className={`rounded-none text-[10px] uppercase px-2 py-0.5 border ${
+                  className={`text-[10px] font-semibold ${
                     gearItem.status === "AVAILABLE"
-                      ? "border-green-600 text-green-700 bg-green-50"
-                      : "border-red-600 text-red-700 bg-red-50"
+                      ? "bg-lime text-forest"
+                      : "bg-card text-muted-foreground"
                   }`}
                 >
                   {gearItem.status}
@@ -305,7 +304,7 @@ export default function GearDetailsClient({
             </div>
 
             {images.length > 1 && (
-              <div className="flex gap-3 overflow-x-auto pt-2 border-t border-border">
+              <div className="flex gap-3 overflow-x-auto border-t border-border pt-4">
                 {images.map((img: string, i: number) => {
                   const isSelected = selectedImage === img;
                   return (
@@ -313,11 +312,13 @@ export default function GearDetailsClient({
                       key={i}
                       type="button"
                       onClick={() => setSelectedImage(img)}
-                      className={`relative w-16 h-16 shrink-0 border transition-all ${
-                        isSelected ? "border-primary ring-1 ring-primary" : "border-border opacity-60 hover:opacity-100"
+                      className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border transition-all ${
+                        isSelected
+                          ? "border-forest ring-2 ring-lime dark:border-lime"
+                          : "border-border opacity-60 hover:opacity-100"
                       }`}
                     >
-                      <img src={img} alt={`view-${i}`} className="w-full h-full object-cover" />
+                      <img src={img} alt={`view-${i}`} className="h-full w-full object-cover" />
                     </button>
                   );
                 })}
@@ -326,34 +327,37 @@ export default function GearDetailsClient({
           </div>
 
           {/* Invoice Summary & Cart Action */}
-          <div className="lg:col-span-5 flex flex-col justify-between bg-card border border-border p-8 shadow-xs">
+          <div className="flex flex-col justify-between rounded-[10px] border border-border bg-card p-6 shadow-xs sm:p-8 lg:col-span-5">
             <div className="space-y-3">
-              <div className="flex items-center gap-2">
-                <span className="uppercase tracking-wider text-muted-foreground">{gearItem.brand}</span>
-                <span className="text-muted-foreground">•</span>
-                <span className="uppercase text-muted-foreground">Condition: {gearItem.condition || "Standard"}</span>
+              <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted-foreground">
+                <span className="uppercase tracking-[0.12em]">{gearItem.brand}</span>
+                <span>•</span>
+                <span>Condition: {gearItem.condition || "Standard"}</span>
               </div>
-              <h1 className="text-2xl font-normal tracking-tight text-foreground font-serif">
+              <h1 className="text-3xl leading-[1.05] text-foreground sm:text-4xl">
                 {gearItem.name}
               </h1>
-              {/* Removed line-clamp-3 so long descriptions flow cleanly without getting clipped */}
-              <p className="text-xs text-muted-foreground leading-relaxed border-b border-border pb-6 whitespace-pre-line">
+              <p className="whitespace-pre-line border-b border-border pb-6 text-sm leading-relaxed text-muted-foreground">
                 {gearItem.description}
               </p>
             </div>
 
-            <div className="space-y-3 bg-muted p-4 border border-border my-4">
-              <div className="flex justify-between items-center text-muted-foreground">
-                <span>Daily Rental Fee</span>
-                <span className="text-sm font-bold text-foreground">৳{gearItem.pricePerDay}</span>
+            <div className="my-5 space-y-3 rounded-[10px] bg-fog p-5">
+              <div className="flex items-center justify-between text-sm text-muted-foreground">
+                <span>Daily rental fee</span>
+                <span className="text-lg font-bold text-forest dark:text-lime">
+                  ৳{gearItem.pricePerDay}
+                </span>
               </div>
-              <div className="flex justify-between items-center text-muted-foreground text-[11px]">
-                <span>Security Deposit (Refundable)</span>
-                <span>৳{gearItem.securityDeposit}</span>
+              <div className="flex items-center justify-between text-xs text-muted-foreground">
+                <span>Security deposit (refundable)</span>
+                <span className="font-medium text-foreground">৳{gearItem.securityDeposit}</span>
               </div>
-              <div className="flex justify-between items-center text-muted-foreground text-[11px] border-t border-border/60 pt-2">
-                <span>Inventory Status</span>
-                <span className="text-foreground font-semibold">{remainingQuantity} units available</span>
+              <div className="flex items-center justify-between border-t border-border pt-3 text-xs text-muted-foreground">
+                <span>Inventory status</span>
+                <span className="font-semibold text-foreground">
+                  {remainingQuantity} units available
+                </span>
               </div>
             </div>
 
@@ -362,12 +366,12 @@ export default function GearDetailsClient({
                 size="lg"
                 onClick={handleAddToCart}
                 disabled={isOutOfStock}
-                className="w-full rounded-none bg-primary text-white hover:bg-primary/90 text-xs uppercase tracking-wider h-11 flex items-center justify-center gap-2"
+                className="flex h-12 w-full items-center justify-center gap-2 text-sm font-semibold"
               >
                 <ShoppingCart className="h-4 w-4" />
-                {isOutOfStock ? "Out of Stock" : `Add to Cart — ৳{gearItem.pricePerDay}/Day`}
+                {isOutOfStock ? "Out of Stock" : `Add to Cart — ৳${gearItem.pricePerDay}/day`}
               </Button>
-              <p className="text-[10px] text-muted-foreground text-center">
+              <p className="text-center text-[11px] text-muted-foreground">
                 Zero hidden fees. Deposit released upon return verification.
               </p>
             </div>
@@ -375,43 +379,58 @@ export default function GearDetailsClient({
         </div>
 
         {/* Technical Specs & Safeguards */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pt-4 items-start">
-          {/* Added max height and vertical scrolling for specs so it doesn't leave huge empty gaps on the right if specifications are long */}
-          <div className="md:col-span-7 bg-card border border-border p-8 shadow-xs flex flex-col">
-            <h2 className="uppercase tracking-widest text-foreground font-semibold mb-6 flex items-center gap-2 border-b border-border pb-3 shrink-0">
-              <Layers className="h-4 w-4 text-foreground" /> Technical Specifications
+        <div className="grid grid-cols-1 items-start gap-8 pt-4 md:grid-cols-12">
+          <div className="flex flex-col rounded-[10px] border border-border bg-card p-6 shadow-xs sm:p-8 md:col-span-7">
+            <h2 className="mb-5 flex shrink-0 items-center gap-2.5 border-b border-border pb-4 text-lg">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-lime text-forest">
+                <Layers className="h-4 w-4" />
+              </span>
+              Technical specifications
             </h2>
             {specEntries.length > 0 ? (
-              <div className="divide-y divide-border max-h-[420px] overflow-y-auto pr-2">
+              <div className="max-h-[420px] divide-y divide-border overflow-y-auto pr-2">
                 {specEntries.map(([key, value]) => (
-                  <div key={key} className="py-2.5 flex justify-between items-center gap-4">
-                    <span className="text-muted-foreground capitalize">{key.replace(/([A-Z])/g, " $1")}</span>
-                    <span className="text-foreground font-medium text-right">{String(value)}</span>
+                  <div key={key} className="flex items-center justify-between gap-4 py-3">
+                    <span className="text-sm capitalize text-muted-foreground">
+                      {key.replace(/([A-Z])/g, " $1")}
+                    </span>
+                    <span className="text-right text-sm font-medium text-foreground">
+                      {String(value)}
+                    </span>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-muted-foreground italic">No extra technical parameters specified for this unit.</p>
+              <p className="text-sm italic text-muted-foreground">
+                No extra technical parameters specified for this unit.
+              </p>
             )}
           </div>
 
-          <div className="md:col-span-5 bg-card border border-border p-8 shadow-xs">
-            <h2 className="uppercase tracking-widest text-foreground font-semibold mb-6 flex items-center gap-2 border-b border-border pb-3">
-              <ShieldCheck className="h-4 w-4 text-foreground" /> Terms & Safeguards
+          <div className="rounded-[10px] border border-border bg-card p-6 shadow-xs sm:p-8 md:col-span-5">
+            <h2 className="mb-5 flex items-center gap-2.5 border-b border-border pb-4 text-lg">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-lime text-forest">
+                <ShieldCheck className="h-4 w-4" />
+              </span>
+              Terms &amp; safeguards
             </h2>
-            <div className="space-y-4 text-xs text-muted-foreground">
+            <div className="space-y-4 text-sm text-muted-foreground">
               <div className="flex items-start gap-3">
-                <PackageCheck className="h-4 w-4 text-foreground shrink-0 mt-0.5" />
+                <PackageCheck className="mt-0.5 h-4 w-4 shrink-0 text-forest dark:text-lime" />
                 <div>
-                  <p className="font-semibold text-foreground mb-0.5">Verified Equipment</p>
-                  <p className="text-muted-foreground text-[11px]">Inspected for standard operation in {gearItem.condition || "Standard"} state.</p>
+                  <p className="mb-0.5 font-semibold text-foreground">Verified equipment</p>
+                  <p className="text-xs leading-relaxed">
+                    Inspected for standard operation in {gearItem.condition || "Standard"} state.
+                  </p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <RotateCcw className="h-4 w-4 text-foreground shrink-0 mt-0.5" />
+                <RotateCcw className="mt-0.5 h-4 w-4 shrink-0 text-forest dark:text-lime" />
                 <div>
-                  <p className="font-semibold text-foreground mb-0.5">Instant Deposit Settlement</p>
-                  <p className="text-muted-foreground text-[11px]">Your ৳{gearItem.securityDeposit} deposit is securely held and refunded upon return.</p>
+                  <p className="mb-0.5 font-semibold text-foreground">Instant deposit settlement</p>
+                  <p className="text-xs leading-relaxed">
+                    Your ৳{gearItem.securityDeposit} deposit is securely held and refunded upon return.
+                  </p>
                 </div>
               </div>
             </div>
@@ -419,23 +438,28 @@ export default function GearDetailsClient({
         </div>
 
         {/* REVIEWS SECTION */}
-        <div className="bg-card border border-border p-8 shadow-xs space-y-8">
-          <div className="border-b border-border pb-4 flex justify-between items-center">
-            <h2 className="uppercase tracking-widest text-foreground font-semibold flex items-center gap-2">
-              <MessageSquare className="h-4 w-4 text-foreground" /> Customer Reviews & Ratings ({reviews.length})
+        <div className="space-y-8 rounded-[10px] border border-border bg-card p-6 shadow-xs sm:p-8">
+          <div className="flex items-center justify-between border-b border-border pb-4">
+            <h2 className="flex items-center gap-2.5 text-lg">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-lime text-forest">
+                <MessageSquare className="h-4 w-4" />
+              </span>
+              Customer reviews &amp; ratings ({reviews.length})
             </h2>
           </div>
 
           {/* Review Submission Form */}
-          <form onSubmit={handleReviewSubmit} className="bg-muted p-6 border border-border space-y-4">
-            <h3 className="uppercase tracking-wider text-foreground font-semibold">Write an Equipment Review</h3>
-            
-            <div className="flex items-center gap-3">
-              <span className="text-muted-foreground uppercase">Rating:</span>
+          <form onSubmit={handleReviewSubmit} className="space-y-4 rounded-[10px] bg-fog p-5 sm:p-6">
+            <h3 className="text-base font-semibold text-foreground">Write an equipment review</h3>
+
+            <div className="flex items-center gap-3 text-sm">
+              <span className="text-xs font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                Rating
+              </span>
               <select
                 value={rating}
                 onChange={(e) => setRating(Number(e.target.value))}
-                className="border border-border bg-card px-3 py-1.5 uppercase text-xs"
+                className="rounded-lg border border-border bg-card px-3 py-2 text-sm"
               >
                 <option value={5}>5 Stars (Exceptional)</option>
                 <option value={4}>4 Stars (Very Good)</option>
@@ -451,7 +475,7 @@ export default function GearDetailsClient({
                 placeholder="Share your experience with this gear item..."
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
-                className="w-full border border-border bg-card p-3 text-xs focus:outline-none focus:border-primary"
+                className="w-full rounded-lg border border-border bg-card p-3 text-sm focus:border-forest focus:outline-none"
                 required
               />
             </div>
@@ -459,10 +483,10 @@ export default function GearDetailsClient({
             <Button
               type="submit"
               disabled={isSubmittingReview}
-              className="rounded-none bg-primary text-white hover:bg-primary/90 text-xs uppercase px-6 h-9 flex items-center gap-2"
+              className="flex h-10 items-center gap-2 px-5 text-sm font-semibold"
             >
               <Send className="h-3.5 w-3.5" />
-              {isSubmittingReview ? "Submitting..." : "Post Review"}
+              {isSubmittingReview ? "Submitting..." : "Post review"}
             </Button>
           </form>
 
@@ -473,12 +497,14 @@ export default function GearDetailsClient({
                 const isEditing = editingReviewId === rev.id;
 
                 return (
-                  <div key={rev.id} className="border border-border p-4 bg-card space-y-3">
-                    <div className="flex justify-between items-center">
+                  <div key={rev.id} className="space-y-3 rounded-[10px] border border-border bg-background p-4 sm:p-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-foreground">{rev.customer?.name || "Verified Customer"}</span>
+                        <span className="text-sm font-semibold text-foreground">
+                          {rev.customer?.name || "Verified Customer"}
+                        </span>
                         {!isEditing && (
-                          <div className="flex text-amber-500">
+                          <div className="flex text-forest dark:text-lime">
                             {Array.from({ length: rev.rating || 5 }).map((_, i) => (
                               <Star key={i} className="h-3 w-3 fill-current" />
                             ))}
@@ -487,17 +513,17 @@ export default function GearDetailsClient({
                       </div>
 
                       <div className="flex items-center gap-3">
-                        <span className="text-[10px] text-muted-foreground">
+                        <span className="text-[11px] text-muted-foreground">
                           {new Date(rev.createdAt).toLocaleDateString()}
                         </span>
-                        
+
                         {/* Edit and Delete Actions */}
                         {!isEditing && (
                           <div className="flex items-center gap-1">
                             <button
                               type="button"
                               onClick={() => handleStartEdit(rev)}
-                              className="p-1 text-muted-foreground hover:text-foreground transition-colors"
+                              className="rounded-full p-1.5 text-muted-foreground transition-colors hover:bg-fog hover:text-foreground"
                               title="Edit Review"
                             >
                               <Pencil className="h-3.5 w-3.5" />
@@ -506,7 +532,7 @@ export default function GearDetailsClient({
                               type="button"
                               disabled={deletingReviewId === rev.id}
                               onClick={() => handleDeleteReview(rev.id)}
-                              className="p-1 text-muted-foreground hover:text-red-600 transition-colors"
+                              className="rounded-full p-1.5 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
                               title="Delete Review"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -518,13 +544,15 @@ export default function GearDetailsClient({
 
                     {/* Inline Edit Mode Form */}
                     {isEditing ? (
-                      <div className="bg-muted p-3 border border-border space-y-3 mt-2">
+                      <div className="mt-2 space-y-3 rounded-lg border border-border bg-fog p-4">
                         <div className="flex items-center gap-2">
-                          <span className="text-muted-foreground text-[10px] uppercase">Rating:</span>
+                          <span className="text-[10px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                            Rating
+                          </span>
                           <select
                             value={editRating}
                             onChange={(e) => setEditRating(Number(e.target.value))}
-                            className="border border-border bg-card px-2 py-1 text-xs uppercase"
+                            className="rounded-lg border border-border bg-card px-2 py-1.5 text-sm"
                           >
                             <option value={5}>5 Stars</option>
                             <option value={4}>4 Stars</option>
@@ -538,15 +566,15 @@ export default function GearDetailsClient({
                           rows={2}
                           value={editComment}
                           onChange={(e) => setEditComment(e.target.value)}
-                          className="w-full border border-border bg-card p-2 text-xs focus:outline-none focus:border-primary"
+                          className="w-full rounded-lg border border-border bg-card p-3 text-sm focus:border-forest focus:outline-none"
                         />
 
-                        <div className="flex items-center gap-2 justify-end">
+                        <div className="flex items-center justify-end gap-2">
                           <Button
                             size="sm"
                             variant="outline"
                             onClick={handleCancelEdit}
-                            className="rounded-none text-[10px] uppercase h-7 px-3 flex items-center gap-1"
+                            className="flex h-8 items-center gap-1 px-3 text-[11px] font-medium"
                           >
                             <X className="h-3 w-3" /> Cancel
                           </Button>
@@ -554,24 +582,25 @@ export default function GearDetailsClient({
                             size="sm"
                             disabled={isUpdatingReview}
                             onClick={() => handleUpdateReview(rev.id)}
-                            className="rounded-none bg-primary text-white hover:bg-primary/90 text-[10px] uppercase h-7 px-3 flex items-center gap-1"
+                            className="flex h-8 items-center gap-1 px-3 text-[11px] font-semibold"
                           >
-                            <Check className="h-3.5 w-3.5" /> {isUpdatingReview ? "Saving..." : "Save Changes"}
+                            <Check className="h-3.5 w-3.5" /> {isUpdatingReview ? "Saving..." : "Save changes"}
                           </Button>
                         </div>
                       </div>
                     ) : (
-                      <p className="text-foreground text-xs leading-relaxed">{rev.comment}</p>
+                      <p className="text-sm leading-relaxed text-foreground">{rev.comment}</p>
                     )}
                   </div>
                 );
               })
             ) : (
-              <p className="text-center text-muted-foreground py-8">No reviews yet for this item. Be the first to review!</p>
+              <p className="py-8 text-center text-sm text-muted-foreground">
+                No reviews yet for this item. Be the first to review!
+              </p>
             )}
           </div>
         </div>
-
       </div>
     </div>
   );

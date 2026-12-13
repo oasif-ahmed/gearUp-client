@@ -3,49 +3,69 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ─────────────────────────────────────────────────────────────
+   Wise-inspired system
+   Forest Ink carries authority, Lime Voltage punctuates, Inter shouts.
+   ───────────────────────────────────────────────────────────── */
+
 :root {
-  --background: #FDFBF7;
-  --foreground: #18181b;
-  --card: #FDFBF7;
-  --card-foreground: #18181b;
-  --popover: #FDFBF7;
-  --popover-foreground: #18181b;
-  --primary: #18181b;
-  --primary-foreground: #FDFBF7;
-  --secondary: #F5F0E8;
-  --secondary-foreground: #18181b;
-  --muted: #F5F0E8;
-  --muted-foreground: #71717a;
-  --accent: #bc3a28;
-  --accent-foreground: #fff6e8;
-  --destructive: #ef4444;
-  --destructive-foreground: #fdfbf7;
-  --border: #d8c9ac;
-  --input: #e4e4e7;
-  --ring: #bc3a28;
-  --radius: 0;
+  /* brand constants */
+  --forest: #163300;
+  --lime: #9fe870;
+  --spruce: #054d28;
+  --linen: #e2f6d5;
+  --fog: #e8ebe6;
+  --pebble: #868685;
+  --obsidian: #0e0f0c;
+
+  --background: #ffffff;
+  --foreground: var(--obsidian);
+  --card: #ffffff;
+  --card-foreground: var(--obsidian);
+  --popover: #ffffff;
+  --popover-foreground: var(--obsidian);
+  --primary: var(--lime);
+  --primary-foreground: var(--forest);
+  --secondary: var(--linen);
+  --secondary-foreground: var(--forest);
+  --muted: var(--fog);
+  --muted-foreground: #6a6c6a;
+  --accent: var(--linen);
+  --accent-foreground: var(--forest);
+  --destructive: #cb272f;
+  --destructive-foreground: #ffffff;
+  --border: #e3e6e0;
+  --input: #cfd3cd;
+  --ring: var(--forest);
+  --radius: 0.625rem;
 }
 
 .dark {
-  --background: #16120b;
-  --foreground: #f3ead3;
-  --card: #1e1810;
-  --card-foreground: #f3ead3;
-  --popover: #1e1810;
-  --popover-foreground: #f3ead3;
-  --primary: #f3ead3;
-  --primary-foreground: #16120b;
-  --secondary: #241e13;
-  --secondary-foreground: #f3ead3;
-  --muted: #241e13;
-  --muted-foreground: #b0a284;
-  --accent: #c34a31;
-  --accent-foreground: #fff6e6;
-  --destructive: #c34a31;
-  --destructive-foreground: #fff6e6;
-  --border: #3a3122;
-  --input: #3a3122;
-  --ring: #e0573d;
+  /* near-black forest floor: lime sparks, no green wash as background */
+  --obsidian: #f3f5ef;
+  --fog: #1a1d15;
+  --linen: #1e2a16;
+  --pebble: #a3a69c;
+
+  --background: #0e0f0c;
+  --foreground: #f2f4ec;
+  --card: #16180f;
+  --card-foreground: #f2f4ec;
+  --popover: #16180f;
+  --popover-foreground: #f2f4ec;
+  --primary: var(--lime);
+  --primary-foreground: var(--forest);
+  --secondary: #1e2a16;
+  --secondary-foreground: #dff3c8;
+  --muted: #1a1d15;
+  --muted-foreground: #a3a69c;
+  --accent: #22301a;
+  --accent-foreground: #dff3c8;
+  --destructive: #ff7a70;
+  --destructive-foreground: #0e0f0c;
+  --border: #262a20;
+  --input: #333a2c;
+  --ring: var(--lime);
 }
 
 @theme inline {
@@ -68,9 +88,210 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --radius-sm: 0;
-  --radius-md: 0;
-  --radius-lg: 0;
+
+  /* brand scale */
+  --color-forest: var(--forest);
+  --color-lime: var(--lime);
+  --color-spruce: var(--spruce);
+  --color-linen: var(--linen);
+  --color-fog: var(--fog);
+  --color-pebble: var(--pebble);
+  --color-obsidian: var(--obsidian);
+
+  /* Inter everywhere — one voice, many weights */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+
+  /* Wise shape scale */
+  --radius-sm: 2px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-3xl: 28px;
+  --radius-4xl: 32px;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-feature-settings: "calt";
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Shape language
+   These live outside Tailwind's utility layer on purpose: the
+   codebase still carries `rounded-none` from the previous sharp
+   identity, and the brand needs pills for controls + 10px cards.
+   ───────────────────────────────────────────────────────────── */
+
+/* Legacy sharp corners become the card radius instead of staying square */
+.rounded-none {
+  border-radius: var(--radius-lg);
+}
+
+/* Pills win over legacy `rounded-none` utilities on controls */
+button,
+[data-slot="button"] {
+  border-radius: 9999px;
+}
+
+[data-slot="badge"],
+.badge {
+  border-radius: 9999px;
+}
+
+[data-slot="card"] {
+  border-radius: var(--radius-lg);
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+textarea,
+select {
+  border-radius: var(--radius-lg);
+}
+
+[data-slot="checkbox"] {
+  border-radius: 4px;
+}
+
+[data-slot="dropdown-menu-content"],
+[data-slot="select-content"] {
+  border-radius: var(--radius-xl);
+}
+
+/* Ad-hoc card shells built from utilities (e.g. bg-card border p-5) */
+.bg-card.border,
+.bg-card.border-border {
+  border-radius: var(--radius-lg);
+}
+
+/* Editorial dashed rules read as solid hairlines in this system */
+.border-dashed {
+  border-style: solid;
+}
+
+/* React Flow chrome inherits the surface system instead of its white defaults */
+.react-flow__minimap,
+.react-flow__controls,
+div.react-flow__attribution {
+  background: var(--card);
+}
+
+div.react-flow__attribution a {
+  color: var(--muted-foreground);
+}
+
+.react-flow__controls-button {
+  background: var(--card);
+  border-bottom-color: var(--border);
+  color: var(--foreground);
+  fill: var(--foreground);
+}
+
+.react-flow__controls-button:hover {
+  background: var(--fog);
+}
+
+.dark .react-flow__controls-button:hover {
+  background: #24271d;
+}
+
+/* Typographic voice: heavy Inter, tightly tracked */
+h1 {
+  font-weight: 900;
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+h3 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Lime is a fill, never body copy on light surfaces */
+.text-primary {
+  color: var(--forest);
+}
+
+/* Dark theme: forest-on-near-black is unreadable, so brand ink flips to lime */
+.dark .text-primary {
+  color: var(--lime);
+}
+
+.dark .border-forest {
+  border-color: color-mix(in srgb, var(--lime) 45%, transparent);
+}
+
+/* Dark theme: forest ink flips to lime wherever it sat on a dark surface */
+.dark .text-forest {
+  color: var(--lime);
+}
+
+.dark .hover\:text-forest:hover {
+  color: var(--lime);
+}
+
+.dark .fill-forest {
+  fill: var(--lime);
+}
+
+/* ...except when forest ink sits on a lime fill, where it must stay forest */
+.dark .bg-lime.text-forest,
+.dark .bg-lime .text-forest {
+  color: var(--forest);
+}
+
+.dark .bg-primary.text-forest,
+.dark .bg-primary .text-forest {
+  color: var(--forest);
+}
+
+/* Entrance motion shared by hero + section openers */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes pill-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  60% {
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-pop {
+  animation: pill-pop 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* Custom button animations */
@@ -108,10 +329,6 @@
 .btn-pulse:hover {
   animation: button-pulse 1.5s ease-in-out infinite;
 }
-
-/* Square corners everywhere: component classes use rounded-none explicitly.
-   These rules previously re-rounded elements from unlayered CSS, which beat
-   Tailwind's layered utilities. */
 
 /* Profile dropdown: one predictable open/close motion (no zoom/origin jump). */
 @keyframes dropdown-open {

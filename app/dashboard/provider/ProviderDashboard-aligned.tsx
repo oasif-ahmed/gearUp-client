@@ -416,7 +416,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
       setEditMessage(result.message);
       setEditSuccess(result.success);
       if (result.success) {
-        toast.success("Gear Updated", {
+        toast.success("Listing updated", {
           description: result.message || "Gear item updated successfully!",
         });
         setInventory((prev) =>
@@ -581,25 +581,25 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
       {/* Header Section */}
       <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-border pb-6 gap-4">
         <div>
-          <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
-            [ Management Console ]
+          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+            Management console
           </span>
 
-          <h1 className="text-3xl font-light tracking-tight text-zinc-900 mt-1">
+          <h1 className="mt-2 text-4xl leading-[1.02] text-foreground">
             Provider Dashboard
           </h1>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1 bg-card border border-border p-1">
+        <div className="flex flex-wrap items-center gap-1 rounded-full bg-fog p-1">
           <button
             onClick={() => {
               setActiveTab("gear");
               setGearView("add");
             }}
-            className={`px-3 py-2 text-xs font-mono uppercase tracking-wider transition-colors ${
+            className={`rounded-full px-3.5 py-2 text-xs font-semibold transition-colors flex items-center gap-1.5 ${
               activeTab === "gear" && gearView === "add"
-                ? "bg-zinc-900 text-white font-semibold"
-                : "text-foreground hover:bg-muted"
+                ? "bg-primary text-primary-foreground font-semibold"
+                : "text-foreground/70 hover:bg-linen hover:text-forest"
             }`}
           >
             Add Equipment
@@ -610,10 +610,10 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
               setActiveTab("gear");
               setGearView("inventory");
             }}
-            className={`px-3 py-2 text-xs font-mono uppercase tracking-wider transition-colors ${
+            className={`rounded-full px-3.5 py-2 text-xs font-semibold transition-colors flex items-center gap-1.5 ${
               activeTab === "gear" && gearView === "inventory"
-                ? "bg-zinc-900 text-white font-semibold"
-                : "text-foreground hover:bg-muted"
+                ? "bg-primary text-primary-foreground font-semibold"
+                : "text-foreground/70 hover:bg-linen hover:text-forest"
             }`}
           >
             Active Inventory ({inventory.length})
@@ -621,10 +621,10 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
 
           <button
             onClick={() => setActiveTab("orders")}
-            className={`px-3 py-2 text-xs font-mono uppercase tracking-wider transition-colors ${
+            className={`rounded-full px-3.5 py-2 text-xs font-semibold transition-colors flex items-center gap-1.5 ${
               activeTab === "orders"
-                ? "bg-zinc-900 text-white font-semibold"
-                : "text-foreground hover:bg-muted"
+                ? "bg-primary text-primary-foreground font-semibold"
+                : "text-foreground/70 hover:bg-linen hover:text-forest"
             }`}
           >
             Rental Invoices & Orders
@@ -643,8 +643,8 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
           {/* Add New Gear Form */}
           {gearView === "add" && (
           <div className="min-w-0 border border-border bg-card p-5 sm:p-6 lg:p-8 rounded-none shadow-sm">
-            <div className="mb-6 border-b border-zinc-100 pb-4">
-              <h2 className="text-sm font-mono uppercase tracking-tight text-zinc-900 flex items-center gap-2">
+            <div className="mb-6 border-b border-border pb-4">
+              <h2 className="text-sm uppercase tracking-tight text-foreground flex items-center gap-2">
                 <Plus className="h-4 w-4" />
                 Add New Equipment Listing
               </h2>
@@ -661,7 +661,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                 <div className="md:col-span-2 space-y-1.5">
                   <Label
                     htmlFor="name"
-                    className="text-xs font-mono uppercase text-foreground"
+                    className="text-xs uppercase text-foreground"
                   >
                     Gear Name
                   </Label>
@@ -680,7 +680,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                 <div className="space-y-1.5">
                   <Label
                     htmlFor="brand"
-                    className="text-xs font-mono uppercase text-foreground"
+                    className="text-xs uppercase text-foreground"
                   >
                     Brand
                   </Label>
@@ -702,7 +702,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                 <div className="space-y-1.5">
                   <Label
                     htmlFor="categoryId"
-                    className="text-xs font-mono uppercase text-foreground"
+                    className="text-xs uppercase text-foreground"
                   >
                     Category
                   </Label>
@@ -736,7 +736,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                 <div className="space-y-1.5">
                   <Label
                     htmlFor="condition"
-                    className="text-xs font-mono uppercase text-foreground"
+                    className="text-xs uppercase text-foreground"
                   >
                     Gear Condition
                   </Label>
@@ -772,7 +772,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                 <div className="space-y-1.5">
                   <Label
                     htmlFor="status"
-                    className="text-xs font-mono uppercase text-foreground"
+                    className="text-xs uppercase text-foreground"
                   >
                     Listing Status
                   </Label>
@@ -811,7 +811,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                 <div className="space-y-1.5">
                   <Label
                     htmlFor="pricePerDay"
-                    className="text-xs font-mono uppercase text-foreground"
+                    className="text-xs uppercase text-foreground"
                   >
                     Price Per Day (৳)
                   </Label>
@@ -827,7 +827,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                       )
                     }
                     placeholder="2500"
-                    className="rounded-none border-border bg-background text-xs font-mono"
+                    className="rounded-none border-border bg-background text-xs"
                     required
                   />
                 </div>
@@ -835,7 +835,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                 <div className="space-y-1.5">
                   <Label
                     htmlFor="securityDeposit"
-                    className="text-xs font-mono uppercase text-foreground"
+                    className="text-xs uppercase text-foreground"
                   >
                     Security Deposit (৳)
                   </Label>
@@ -851,7 +851,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                       )
                     }
                     placeholder="10000"
-                    className="rounded-none border-border bg-background text-xs font-mono"
+                    className="rounded-none border-border bg-background text-xs"
                     required
                   />
                 </div>
@@ -859,7 +859,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                 <div className="space-y-1.5">
                   <Label
                     htmlFor="quantity"
-                    className="text-xs font-mono uppercase text-foreground"
+                    className="text-xs uppercase text-foreground"
                   >
                     Quantity Stock
                   </Label>
@@ -875,7 +875,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                       )
                     }
                     placeholder="2"
-                    className="rounded-none border-border bg-background text-xs font-mono"
+                    className="rounded-none border-border bg-background text-xs"
                     required
                   />
                 </div>
@@ -885,7 +885,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
               <div className="space-y-1.5">
                 <Label
                   htmlFor="description"
-                  className="text-xs font-mono uppercase text-foreground"
+                  className="text-xs uppercase text-foreground"
                 >
                   Description
                 </Label>
@@ -922,8 +922,8 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
               />
 
               {/* Image Upload */}
-              <div className="space-y-3 border-t border-zinc-100 pt-4">
-                <Label className="text-xs font-mono uppercase text-foreground flex items-center gap-1.5">
+              <div className="space-y-3 border-t border-border pt-4">
+                <Label className="text-xs uppercase text-foreground flex items-center gap-1.5">
                   <ImageIcon className="h-3.5 w-3.5" />
                   Gear Images
                 </Label>
@@ -941,7 +941,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                   type="button"
                   variant="outline"
                   onClick={() => fileInputRef.current?.click()}
-                  className="rounded-none text-xs border-border h-9 px-4 font-mono gap-1.5"
+                  className="rounded-none text-xs border-border h-9 px-4 gap-1.5"
                 >
                   <Upload className="h-3.5 w-3.5" />
                   Choose Images
@@ -962,12 +962,12 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                       <button
                         type="button"
                         onClick={() => handleRemoveImage(idx)}
-                        className="absolute top-1 right-1 bg-card border border-border p-0.5 text-muted-foreground hover:text-red-600 transition-colors"
+                        className="absolute top-1 right-1 bg-card border border-border p-0.5 text-muted-foreground hover:text-destructive transition-colors"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
 
-                      <p className="truncate px-2 py-1 text-[10px] font-mono text-foreground">
+                      <p className="truncate px-2 py-1 text-[10px] text-foreground">
                         {imageFiles[idx].name}
                       </p>
                     </div>
@@ -976,8 +976,8 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
               </div>
 
               {/* Dynamic Specifications */}
-              <div className="space-y-3 border-t border-zinc-100 pt-4">
-                <Label className="text-xs font-mono uppercase text-foreground flex items-center gap-1.5">
+              <div className="space-y-3 border-t border-border pt-4">
+                <Label className="text-xs uppercase text-foreground flex items-center gap-1.5">
                   <Layers className="h-3.5 w-3.5" />
                   Technical Specifications
                 </Label>
@@ -987,21 +987,21 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                     placeholder="Key (e.g., sensor)"
                     value={specKey}
                     onChange={(e) => setSpecKey(e.target.value)}
-                    className="rounded-none border-border text-xs font-mono md:col-span-2"
+                    className="rounded-none border-border text-xs md:col-span-2"
                   />
 
                   <Input
                     placeholder="Value (e.g., Full Frame CMOS)"
                     value={specValue}
                     onChange={(e) => setSpecValue(e.target.value)}
-                    className="rounded-none border-border text-xs font-mono md:col-span-2"
+                    className="rounded-none border-border text-xs md:col-span-2"
                   />
 
                   <Button
                     type="button"
                     variant="outline"
                     onClick={handleAddSpec}
-                    className="rounded-none text-xs border-border h-9 font-mono"
+                    className="rounded-none text-xs border-border h-9"
                   >
                     Add Specification
                   </Button>
@@ -1011,14 +1011,14 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                   {specifications.map((spec, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center justify-between border border-border px-3 py-1.5 bg-muted text-xs font-mono"
+                      className="flex items-center justify-between border border-border px-3 py-1.5 bg-muted text-xs"
                     >
                       <div className="truncate">
-                        <span className="text-zinc-400 uppercase text-[10px]">
+                        <span className="text-muted-foreground uppercase text-[10px]">
                           {spec.key}:{" "}
                         </span>
 
-                        <span className="text-zinc-900 font-medium">
+                        <span className="text-foreground font-medium">
                           {spec.value}
                         </span>
                       </div>
@@ -1026,7 +1026,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                       <button
                         type="button"
                         onClick={() => handleRemoveSpec(idx)}
-                        className="text-zinc-400 hover:text-red-600 transition-colors ml-2"
+                        className="text-muted-foreground hover:text-destructive transition-colors ml-2"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
@@ -1040,8 +1040,8 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                 <p
                   role="status"
                   aria-live="polite"
-                  className={`text-xs font-mono ${
-                    actionState.success ? "text-emerald-700" : "text-red-600"
+                  className={`text-xs ${
+                    actionState.success ? "text-forest" : "text-destructive"
                   }`}
                 >
                   {actionState.message}
@@ -1049,11 +1049,11 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
               )}
 
               {/* Form Action */}
-              <div className="flex justify-end pt-4 border-t border-zinc-100">
+              <div className="flex justify-end pt-4 border-t border-border">
                 <button
                   type="submit"
                   disabled={isPending || !categoryId}
-                  className="rounded-none bg-zinc-900 px-8 py-3 text-xs font-mono uppercase tracking-wider text-white hover:bg-zinc-800 transition-colors disabled:cursor-not-allowed disabled:opacity-60"
+                  className="rounded-none bg-primary px-8 py-3 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isPending ? "Uploading & Publishing..." : "Publish Listing"}
                 </button>
@@ -1065,9 +1065,9 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
           {/* Inventory Table */}
           {gearView === "inventory" && (
           <div className="w-full min-w-0 border border-border bg-card p-5 sm:p-6 lg:p-6 2xl:p-8 rounded-none shadow-sm">
-            <div className="mb-6 flex items-center justify-between border-b border-zinc-100 pb-4">
+            <div className="mb-6 flex items-center justify-between border-b border-border pb-4">
               <div>
-                <h2 className="text-sm font-mono uppercase tracking-tight text-zinc-900">
+                <h2 className="text-sm uppercase tracking-tight text-foreground">
                   Active Inventory
                 </h2>
 
@@ -1076,7 +1076,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                 </p>
               </div>
 
-              <span className="text-xs font-mono text-zinc-400">
+              <span className="text-xs text-muted-foreground">
                 {inventory.length} ITEMS LISTED
               </span>
             </div>
@@ -1085,23 +1085,23 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
               <Table className="min-w-[620px]">
                 <TableHeader>
                   <TableRow className="border-border hover:bg-transparent">
-                    <TableHead className="text-xs font-mono uppercase text-muted-foreground">
+                    <TableHead className="text-xs uppercase text-muted-foreground">
                       Name
                     </TableHead>
 
-                    <TableHead className="text-xs font-mono uppercase text-muted-foreground">
+                    <TableHead className="text-xs uppercase text-muted-foreground">
                       Category
                     </TableHead>
 
-                    <TableHead className="text-xs font-mono uppercase text-muted-foreground">
+                    <TableHead className="text-xs uppercase text-muted-foreground">
                       Rate/Day
                     </TableHead>
 
-                    <TableHead className="text-xs font-mono uppercase text-muted-foreground">
+                    <TableHead className="text-xs uppercase text-muted-foreground">
                       Stock
                     </TableHead>
 
-                    <TableHead className="text-xs font-mono uppercase text-muted-foreground text-right">
+                    <TableHead className="text-xs uppercase text-muted-foreground text-right">
                       Actions
                     </TableHead>
                   </TableRow>
@@ -1109,8 +1109,8 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
 
                 <TableBody>
                   {inventory.map((item) => (
-                    <TableRow key={item.id} className="border-zinc-100 text-xs">
-                      <TableCell className="font-medium text-zinc-900">
+                    <TableRow key={item.id} className="border-border text-xs">
+                      <TableCell className="font-medium text-foreground">
                         {item.name}
                       </TableCell>
 
@@ -1118,11 +1118,11 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                         {item.category?.name}
                       </TableCell>
 
-                      <TableCell className="font-mono text-zinc-900">
+                      <TableCell className="text-foreground">
                         ৳{item.pricePerDay}
                       </TableCell>
 
-                      <TableCell className="font-mono text-foreground">
+                      <TableCell className="text-foreground">
                         {item.quantity}
                       </TableCell>
 
@@ -1131,7 +1131,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                           variant="outline"
                           size="sm"
                           onClick={() => setRestockItem(item)}
-                          className="h-7 text-xs rounded-none border-border text-zinc-800 hover:bg-muted gap-1.5 font-mono"
+                          className="h-7 text-xs rounded-none border-border text-foreground/70 hover:bg-linen hover:text-forest gap-1.5"
                         >
                           <RefreshCw className="h-3 w-3" />
                           Restock
@@ -1141,7 +1141,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                           variant="ghost"
                           size="sm"
                           onClick={() => handleOpenEdit(item)}
-                          className="h-7 text-xs rounded-none hover:bg-muted font-mono"
+                          className="h-7 text-xs rounded-none hover:bg-muted"
                         >
                           Edit
                         </Button>
@@ -1150,7 +1150,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                           variant="ghost"
                           size="sm"
                           onClick={() => handleDeleteGear(item.id)}
-                          className="h-7 text-xs rounded-none text-red-600 hover:text-red-700 hover:bg-red-50 font-mono"
+                          className="h-7 text-xs rounded-none text-destructive hover:text-destructive hover:bg-destructive/10"
                         >
                           Delete
                         </Button>
@@ -1180,9 +1180,9 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
       {activeTab === "orders" && (
         <div className="space-y-6">
           <div className="border border-border bg-card p-8 rounded-none shadow-xs">
-            <div className="mb-6 flex items-center justify-between border-b border-zinc-100 pb-4">
+            <div className="mb-6 flex items-center justify-between border-b border-border pb-4">
               <div>
-                <h2 className="text-sm font-mono uppercase tracking-tight text-zinc-900">
+                <h2 className="text-sm uppercase tracking-tight text-foreground">
                   Rental Invoices & Manifests
                 </h2>
 
@@ -1192,7 +1192,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                 </p>
               </div>
 
-              <span className="text-xs font-mono text-zinc-400">
+              <span className="text-xs text-muted-foreground">
                 {rentalOrders.length} TOTAL INVOICES
               </span>
             </div>
@@ -1207,64 +1207,64 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                     setSelectedInvoice(ord);
                     window.history.pushState({}, "", `/dashboard/provider?orderId=${ord.id}`);
                   }}
-                  className="group border border-border bg-[#FDFBF7] p-6 rounded-none hover:border-zinc-900 cursor-pointer transition-all relative flex flex-col justify-between space-y-4 shadow-2xs"
+                  className="group border border-border bg-card p-6 rounded-none hover:border-primary cursor-pointer transition-all relative flex flex-col justify-between space-y-4 shadow-2xs"
                 >
                   <div className="flex items-start justify-between border-b border-border/80 pb-3">
                     <div>
-                      <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest">
+                      <span className="text-[10px] text-muted-foreground uppercase tracking-widest">
                         [ RENTAL INVOICE ]
                       </span>
 
-                      <h3 className="text-sm font-mono font-semibold text-zinc-900 mt-0.5">
+                      <h3 className="text-sm font-semibold text-foreground mt-0.5">
                         INV-{ord.id.slice(0, 8).toUpperCase()}
                       </h3>
                     </div>
 
                     <span
-                      className={`inline-flex items-center px-2 py-0.5 text-[10px] font-mono border ${
+                      className={`inline-flex items-center px-2 py-0.5 text-[10px] border ${
                         ord.status === "PLACED"
-                          ? "bg-blue-50 text-blue-800 border-blue-200"
+                          ? "bg-fog text-foreground border-border"
                           : ord.status === "PICKED_UP"
-                            ? "bg-emerald-50 text-emerald-800 border-emerald-200"
-                            : "bg-muted text-zinc-800 border-border"
+                            ? "bg-linen text-forest border-forest/15"
+                            : "bg-muted text-foreground border-border"
                       }`}
                     >
                       {ord.status}
                     </span>
                   </div>
 
-                  <div className="space-y-1.5 text-xs text-foreground font-mono">
+                  <div className="space-y-1.5 text-xs text-foreground">
                     <div className="flex justify-between">
-                      <span className="text-zinc-400">Client:</span>
+                      <span className="text-muted-foreground">Client:</span>
 
-                      <span className="font-medium text-zinc-900">
+                      <span className="font-medium text-foreground">
                         {ord.customer.name}
                       </span>
                     </div>
 
                     <div className="flex justify-between">
-                      <span className="text-zinc-400">Asset:</span>
+                      <span className="text-muted-foreground">Asset:</span>
 
-                      <span className="text-zinc-900 truncate max-w-[150px]">
+                      <span className="text-foreground truncate max-w-[150px]">
                         {ord.items?.[0]?.gearItem?.name} 
                         {ord.items?.length > 1 && ` (+${ord.items.length - 1} more)`}
                       </span>
                     </div>
 
                     <div className="flex justify-between">
-                      <span className="text-zinc-400">Duration:</span>
+                      <span className="text-muted-foreground">Duration:</span>
                       <span>
                         {new Date(ord.startDate).toLocaleDateString()} - {new Date(ord.endDate).toLocaleDateString()}
                       </span>
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t border-border/80 flex items-center justify-between text-xs font-mono">
+                  <div className="pt-3 border-t border-border/80 flex items-center justify-between text-xs">
                     <span className="text-muted-foreground">
                       Total: ৳{Number(ord.totalAmount).toLocaleString()}
                     </span>
 
-                    <span className="text-zinc-900 group-hover:underline flex items-center gap-1 font-medium">
+                    <span className="text-foreground group-hover:underline flex items-center gap-1 font-medium">
                       Inspect Paper Receipt
                       <ArrowUpRight className="h-3 w-3" />
                     </span>
@@ -1278,40 +1278,40 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
 
       {/* PAPER INVOICE MODAL */}
       {selectedInvoice && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 backdrop-blur-xs p-4">
-          <div className="w-full max-w-xl border border-border bg-[#FDFBF7] p-8 rounded-none shadow-2xl space-y-6 relative font-serif">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-forest/60 backdrop-blur-xs p-4">
+          <div className="w-full max-w-xl border border-border bg-card p-8 rounded-none shadow-2xl space-y-6 relative">
             <button
               onClick={() => {
                 setSelectedInvoice(null);
                 window.history.pushState({}, "", "/dashboard/provider");
               }}
-              className="absolute top-6 right-6 text-zinc-400 hover:text-zinc-900 transition-colors"
+              className="absolute top-6 right-6 text-muted-foreground hover:text-foreground transition-colors"
             >
               <X className="h-5 w-5" />
             </button>
 
             <div className="text-center border-b border-border pb-6 space-y-1">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
-                GearUp Rental Corp — Official Statement
+              <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                Kitroom Rental Corp — Official Statement
               </span>
 
-              <h2 className="text-2xl font-normal tracking-tight text-zinc-900">
+              <h2 className="text-2xl font-normal tracking-tight text-foreground">
                 Equipment Rental Invoice
               </h2>
 
-              <p className="text-xs font-mono text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 INV-{selectedInvoice.id.slice(0, 8).toUpperCase()} • Issued:{" "}
                 {new Date(selectedInvoice.createdAt).toLocaleDateString()}
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 text-xs font-mono border-b border-border pb-6">
+            <div className="grid grid-cols-2 gap-4 text-xs border-b border-border pb-6">
               <div>
-                <span className="text-zinc-400 block uppercase text-[10px]">
+                <span className="text-muted-foreground block uppercase text-[10px]">
                   Billed To:
                 </span>
 
-                <span className="font-semibold text-zinc-900 text-sm block mt-0.5">
+                <span className="font-semibold text-foreground text-sm block mt-0.5">
                   {selectedInvoice.customer.name}
                 </span>
 
@@ -1321,11 +1321,11 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
               </div>
 
               <div className="text-right">
-                <span className="text-zinc-400 block uppercase text-[10px]">
+                <span className="text-muted-foreground block uppercase text-[10px]">
                   Rental Period:
                 </span>
 
-                <span className="font-medium text-zinc-900 block mt-0.5">
+                <span className="font-medium text-foreground block mt-0.5">
                    {new Date(selectedInvoice.startDate).toLocaleDateString()} - {new Date(selectedInvoice.endDate).toLocaleDateString()}
                 </span>
 
@@ -1336,11 +1336,11 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
             </div>
 
             <div className="space-y-3">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-400 block">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground block">
                 Itemized Manifest
               </span>
 
-              <table className="w-full text-xs font-mono border-collapse">
+              <table className="w-full text-xs border-collapse">
                 <thead>
                   <tr className="border-b border-border text-left text-muted-foreground">
                     <th className="pb-2 font-medium">Description</th>
@@ -1350,10 +1350,10 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                   </tr>
                 </thead>
 
-                <tbody className="divide-y divide-zinc-200">
+                <tbody className="divide-y divide-border">
                   {selectedInvoice.items.map((item) => (
                     <tr key={item.id}>
-                      <td className="py-3 text-zinc-900 font-sans font-medium">
+                      <td className="py-3 text-foreground font-sans font-medium">
                         {item.gearItem.name}
                       </td>
 
@@ -1365,7 +1365,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                         ৳{Number(item.pricePerDay).toLocaleString()}
                       </td>
 
-                      <td className="py-3 text-right font-semibold text-zinc-900">
+                      <td className="py-3 text-right font-semibold text-foreground">
                         ৳{(Number(item.pricePerDay) * item.quantity).toLocaleString()}
                       </td>
                     </tr>
@@ -1374,13 +1374,13 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
               </table>
             </div>
 
-            <div className="border-t border-border pt-4 flex justify-between items-center font-mono text-xs">
+            <div className="border-t border-border pt-4 flex justify-between items-center text-xs">
               <div className="space-y-0.5">
                 <span className="text-muted-foreground block text-[10px]">
                   Fulfillment Status:
                 </span>
 
-                <span className="font-semibold text-zinc-900 uppercase">
+                <span className="font-semibold text-foreground uppercase">
                   {selectedInvoice.status}
                 </span>
               </div>
@@ -1391,7 +1391,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                   {Number(selectedInvoice.totalAmount).toLocaleString()}
                 </div>
 
-                <div className="text-sm font-semibold text-zinc-900">
+                <div className="text-sm font-semibold text-foreground">
                   Total Due: ৳
                   {Number(selectedInvoice.totalAmount).toLocaleString()}{" "}
                   BDT
@@ -1401,7 +1401,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
 
             <div className="flex items-center justify-between pt-4 border-t border-border">
               <div className="flex items-center gap-2">
-                <span className="text-[11px] font-mono text-muted-foreground">
+                <span className="text-[11px] text-muted-foreground">
                   Update Status:
                 </span>
 
@@ -1413,11 +1413,11 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                       setShowStatusError(false);
                     }}
                   >
-                    <SelectTrigger className="h-7 w-[130px] text-xs rounded-none border-border bg-card font-mono">
+                    <SelectTrigger className="h-7 w-[130px] text-xs rounded-none border-border bg-card">
                       <SelectValue placeholder="Status" />
                     </SelectTrigger>
 
-                    <SelectContent className="rounded-none border-border text-xs font-mono">
+                    <SelectContent className="rounded-none border-border text-xs">
                       {STATUS_FLOW.map((statusOption) => {
                         const currentIndex = STATUS_FLOW.indexOf(selectedInvoice.status);
                         const optionIndex = STATUS_FLOW.indexOf(statusOption);
@@ -1445,7 +1445,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
 
                       <SelectItem
                         value="CANCELLED"
-                        className="rounded-none text-xs text-red-600"
+                        className="rounded-none text-xs text-destructive"
                         disabled={
                           selectedInvoice.status === "RETURNED" ||
                           selectedInvoice.status === "PICKED_UP"
@@ -1458,7 +1458,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
 
                   <Button
                     onClick={() => handleSaveStatusUpdate(selectedInvoice.id, tempStatus)}
-                    className="rounded-none bg-zinc-900 text-white hover:bg-zinc-800 text-xs h-7 px-4 font-mono"
+                    className="rounded-none bg-forest text-white hover:bg-forest/90 text-xs h-7 px-4"
                     disabled={isUpdatingStatus}
                   >
                     {isUpdatingStatus ? "Saving..." : "Save Changes"}
@@ -1466,11 +1466,11 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                 </div>
 
                 {showStatusError && (
-                  <p className="text-xs text-red-600 mt-1 ml-4">Please select a status</p>
+                  <p className="text-xs text-destructive mt-1 ml-4">Please select a status</p>
                 )}
 
                 {showStatusError && (
-                  <p className="text-xs text-red-600 mt-1">Please select a status</p>
+                  <p className="text-xs text-destructive mt-1">Please select a status</p>
                 )}
               </div>
 
@@ -1479,7 +1479,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                   setSelectedInvoice(null);
                   window.history.pushState({}, "", "/dashboard/provider");
                 }}
-                className="rounded-none bg-zinc-900 text-white hover:bg-zinc-800 text-xs h-8 px-5 font-mono"
+                className="rounded-none bg-forest text-white hover:bg-forest/90 text-xs h-8 px-5"
               >
                 Close Receipt
               </Button>
@@ -1490,14 +1490,14 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
 
       {/* EDIT GEAR MODAL */}
       {editingItem && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-zinc-950/60 backdrop-blur-sm p-4">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-forest/60 backdrop-blur-sm p-4">
           <div className="w-full max-w-3xl max-h-[90vh] overflow-y-auto border border-border bg-card p-5 sm:p-7 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-zinc-100 pb-4 mb-5">
+            <div className="flex items-center justify-between border-b border-border pb-4 mb-5">
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-400">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                   [ Inventory Management ]
                 </span>
-                <h2 className="text-lg font-semibold text-zinc-900">
+                <h2 className="text-lg font-semibold text-foreground">
                   Edit Gear Item
                 </h2>
                 <p className="text-xs text-muted-foreground mt-1">
@@ -1507,7 +1507,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
               <button
                 type="button"
                 onClick={() => setEditingItem(null)}
-                className="text-zinc-400 hover:text-zinc-900"
+                className="text-muted-foreground hover:text-foreground"
                 aria-label="Close edit modal"
               >
                 <X className="h-5 w-5" />
@@ -1539,7 +1539,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs font-mono uppercase text-foreground">
+                  <Label className="text-xs uppercase text-foreground">
                     Category
                   </Label>
                   <Select
@@ -1548,18 +1548,18 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                       handleEditFieldChange("categoryId", value)
                     }
                   >
-                    <SelectTrigger className="rounded-none border-border text-xs font-mono">
+                    <SelectTrigger className="rounded-none border-border text-xs">
                       <SelectValue placeholder="Select category" />
                     </SelectTrigger>
                     <SelectContent
                       position="popper"
-                      className="z-[70] rounded-none border-border text-xs font-mono"
+                      className="z-[70] rounded-none border-border text-xs"
                     >
                       {categories.map((category) => (
                         <SelectItem
                           key={category.id}
                           value={category.id}
-                          className="rounded-none text-xs font-mono cursor-pointer"
+                          className="rounded-none text-xs cursor-pointer"
                         >
                           {category.name}
                         </SelectItem>
@@ -1568,7 +1568,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                   </Select>
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs font-mono uppercase text-foreground">
+                  <Label className="text-xs uppercase text-foreground">
                     Condition
                   </Label>
                   <Select
@@ -1577,18 +1577,18 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                       handleEditFieldChange("condition", value)
                     }
                   >
-                    <SelectTrigger className="rounded-none border-border text-xs font-mono">
+                    <SelectTrigger className="rounded-none border-border text-xs">
                       <SelectValue placeholder="Select condition" />
                     </SelectTrigger>
                     <SelectContent
                       position="popper"
-                      className="z-[70] rounded-none border-border text-xs font-mono"
+                      className="z-[70] rounded-none border-border text-xs"
                     >
                       {Object.values(GearCondition).map((value) => (
                         <SelectItem
                           key={value}
                           value={value}
-                          className="rounded-none text-xs font-mono cursor-pointer"
+                          className="rounded-none text-xs cursor-pointer"
                         >
                           {value.replaceAll("_", " ")}
                         </SelectItem>
@@ -1639,7 +1639,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs font-mono uppercase text-foreground">
+                  <Label className="text-xs uppercase text-foreground">
                     Status
                   </Label>
                   <Select
@@ -1648,18 +1648,18 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                       handleEditFieldChange("status", value)
                     }
                   >
-                    <SelectTrigger className="rounded-none border-border text-xs font-mono">
+                    <SelectTrigger className="rounded-none border-border text-xs">
                       <SelectValue placeholder="Select status" />
                     </SelectTrigger>
                     <SelectContent
                       position="popper"
-                      className="z-[70] rounded-none border-border text-xs font-mono"
+                      className="z-[70] rounded-none border-border text-xs"
                     >
                       {Object.values(GearStatus).map((value) => (
                         <SelectItem
                           key={value}
                           value={value}
-                          className="rounded-none text-xs font-mono cursor-pointer"
+                          className="rounded-none text-xs cursor-pointer"
                         >
                           {value.replaceAll("_", " ")}
                         </SelectItem>
@@ -1682,7 +1682,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                 />
               </div>
 
-              <div className="space-y-3 border-t border-zinc-100 pt-4">
+              <div className="space-y-3 border-t border-border pt-4">
                 <Label className="flex items-center gap-2">
                   <ImageIcon className="h-4 w-4" /> Existing Images
                 </Label>
@@ -1709,7 +1709,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                               prev.filter((_, i) => i !== index),
                             )
                           }
-                          className="absolute top-1 right-1 bg-card border p-1 text-red-600"
+                          className="absolute top-1 right-1 bg-card border p-1 text-destructive"
                           aria-label="Remove existing image"
                         >
                           <X className="h-3.5 w-3.5" />
@@ -1741,7 +1741,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                               prev.filter((_, i) => i !== index),
                             )
                           }
-                          className="text-red-600 ml-3"
+                          className="text-destructive ml-3"
                         >
                           Remove
                         </button>
@@ -1751,7 +1751,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                 )}
               </div>
 
-              <div className="space-y-3 border-t border-zinc-100 pt-4">
+              <div className="space-y-3 border-t border-border pt-4">
                 <Label className="flex items-center gap-2">
                   <Layers className="h-4 w-4" /> Technical Specifications
                 </Label>
@@ -1790,7 +1790,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                             prev.filter((_, i) => i !== index),
                           )
                         }
-                        className="text-red-600"
+                        className="text-destructive"
                         aria-label={`Remove ${spec.key}`}
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -1804,13 +1804,13 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                 <p
                   role="status"
                   aria-live="polite"
-                  className={`text-xs ${editSuccess ? "text-emerald-700" : "text-red-600"}`}
+                  className={`text-xs ${editSuccess ? "text-forest" : "text-destructive"}`}
                 >
                   {editMessage}
                 </p>
               )}
 
-              <div className="flex justify-end gap-2 border-t border-zinc-100 pt-4">
+              <div className="flex justify-end gap-2 border-t border-border pt-4">
                 <Button
                   type="button"
                   variant="outline"
@@ -1830,22 +1830,22 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
 
       {/* RESTOCK MODAL */}
       {restockItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/40 backdrop-blur-xs p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-forest/40 backdrop-blur-xs p-4">
           <div className="w-full max-w-md border border-border bg-card p-6 rounded-none shadow-lg space-y-4">
-            <div className="flex items-center justify-between border-b border-zinc-100 pb-3">
+            <div className="flex items-center justify-between border-b border-border pb-3">
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
+                <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
                   [ Inventory Increment ]
                 </span>
 
-                <h3 className="text-base font-semibold text-zinc-900">
+                <h3 className="text-base font-semibold text-foreground">
                   Restock Equipment
                 </h3>
               </div>
 
               <button
                 onClick={() => setRestockItem(null)}
-                className="text-zinc-400 hover:text-zinc-900 transition-colors"
+                className="text-muted-foreground hover:text-foreground transition-colors"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -1853,9 +1853,9 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
 
             <form onSubmit={handleRestockSubmit} className="space-y-4">
               <div className="space-y-1">
-                <p className="text-xs text-muted-foreground font-mono">Target Item:</p>
+                <p className="text-xs text-muted-foreground">Target Item:</p>
 
-                <p className="text-xs font-semibold text-zinc-900">
+                <p className="text-xs font-semibold text-foreground">
                   {restockItem.name}
                 </p>
               </div>
@@ -1863,7 +1863,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
               <div className="space-y-1.5">
                 <Label
                   htmlFor="addQuantity"
-                  className="text-xs font-mono uppercase text-foreground"
+                  className="text-xs uppercase text-foreground"
                 >
                   Additional Quantity to Add
                 </Label>
@@ -1874,12 +1874,12 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                   min="1"
                   value={restockQuantity}
                   onChange={(e) => setRestockQuantity(Number(e.target.value))}
-                  className="rounded-none border-border text-xs font-mono focus:ring-1 focus:ring-zinc-900"
+                  className="rounded-none border-border text-xs focus:ring-1 focus:ring-forest"
                   required
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-zinc-100 font-mono">
+              <div className="flex justify-end gap-2 pt-2 border-t border-border">
                 <Button
                   type="button"
                   variant="outline"
@@ -1892,7 +1892,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                 <Button
                   type="submit"
                   disabled={isRestocking}
-                  className="rounded-none bg-zinc-900 text-white hover:bg-zinc-800 text-xs h-9 px-4"
+                  className="rounded-none bg-forest text-white hover:bg-forest/90 text-xs h-9 px-4"
                 >
                   {isRestocking ? "Updating..." : "Confirm Restock"}
                 </Button>

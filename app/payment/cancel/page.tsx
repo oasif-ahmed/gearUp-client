@@ -12,94 +12,90 @@ import { Button } from "@/components/ui/button";
 
 export default function CancelURL() {
   return (
-    <main className="relative flex min-h-[calc(100vh-5rem)] items-center justify-center bg-background px-4 py-16 text-foreground font-mono">
+    <main className="relative flex min-h-[calc(100vh-5rem)] items-center justify-center bg-background px-4 py-16 text-foreground">
       <div className="relative w-full max-w-xl">
-        
-        {/* Editorial Wrapper Card */}
-        <div className="bg-card border border-border shadow-xl rounded-none overflow-hidden">
+        {/* Wrapper Card */}
+        <div className="overflow-hidden rounded-[28px] border border-border bg-card shadow-xl">
+          {/* Top Accent Bar */}
+          <div className="h-1.5 w-full bg-lime" />
 
-          {/* Top Ledger Bar */}
-          <div className="h-1.5 w-full bg-primary" />
-
-          <div className="p-8 sm:p-12 text-center space-y-8">
-
+          <div className="space-y-8 p-8 text-center sm:p-12">
             {/* Cancel Icon Badge */}
-            <div className="relative mx-auto flex h-20 w-20 items-center justify-center border border-rose-300 bg-rose-50">
-              <XCircle className="h-10 w-10 text-rose-600" strokeWidth={1.7} />
+            <div className="relative mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-destructive/10">
+              <XCircle className="h-10 w-10 text-destructive" strokeWidth={1.7} />
             </div>
 
             <div className="space-y-3">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-rose-50 border border-rose-200 text-[10px] font-mono uppercase tracking-widest text-rose-700">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-destructive/20 bg-destructive/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-destructive">
                 <Sparkles className="h-3 w-3" />
-                Transaction Aborted
+                Transaction aborted
               </div>
-              <h1 className="text-3xl sm:text-4xl font-serif font-light tracking-tight text-foreground">
-                Payment Cancelled
+              <h1 className="text-3xl leading-[1.05] text-foreground sm:text-4xl">
+                Payment cancelled
               </h1>
-              <p className="text-xs sm:text-sm text-muted-foreground font-sans max-w-md mx-auto leading-relaxed">
-                Your payment process was cancelled before completion. No worries—your rental order details are preserved, and you can retry settlement whenever you are ready.
+              <p className="mx-auto max-w-md text-sm leading-relaxed text-muted-foreground">
+                Your payment process was cancelled before completion. No worries — your
+                rental order details are preserved, and you can retry settlement whenever
+                you are ready.
               </p>
             </div>
 
             {/* Information Box */}
-            <div className="bg-muted border border-border p-5 text-left space-y-4 rounded-none">
+            <div className="space-y-4 rounded-[10px] bg-fog p-5 text-left">
               <div className="flex items-center justify-between border-b border-border pb-3">
                 <div className="flex items-center gap-2.5">
                   <ShoppingCart className="h-4 w-4 text-foreground" />
                   <span className="text-xs font-bold uppercase tracking-wider text-foreground">
-                    Rental Order Status
+                    Rental order status
                   </span>
                 </div>
-                <span className="text-[10px] uppercase font-mono bg-rose-100 text-rose-800 px-2 py-0.5 font-bold">
-                  Pending Payment
+                <span className="rounded-full bg-destructive/10 px-2.5 py-0.5 text-[10px] font-bold text-destructive">
+                  Pending payment
                 </span>
               </div>
 
               <div className="space-y-1">
-                <p className="font-mono text-[11px] text-muted-foreground leading-relaxed">
-                  You can return to your dashboard, review your active order cart, and securely re-initiate checkout.
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  You can return to your dashboard, review your active order cart, and
+                  securely re-initiate checkout.
                 </p>
               </div>
             </div>
 
             {/* Notice */}
-            <div className="flex items-start gap-3 border border-border bg-card p-4 text-left rounded-none">
-              <ShieldAlert className="h-4 w-4 text-foreground shrink-0 mt-0.5" />
-              <p className="text-[11px] font-mono text-muted-foreground leading-relaxed">
-                No charges were captured during this checkout session. Verify your billing method before attempting another reservation.
+            <div className="flex items-start gap-3 rounded-[10px] border border-border bg-card p-4 text-left">
+              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-forest dark:text-lime" />
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                No charges were captured during this checkout session. Verify your billing
+                method before attempting another reservation.
               </p>
             </div>
 
             {/* Actions */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-              <Button
-                asChild
-                className="h-12 rounded-none bg-primary text-primary-foreground hover:bg-primary/90 text-xs uppercase font-mono font-semibold tracking-wider flex items-center justify-center gap-2 shadow-xs"
-              >
+            <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
+              <Button asChild className="flex h-12 items-center justify-center gap-2 text-sm font-semibold">
                 <Link href="/customer-cart">
-                  <RefreshCcw className="h-4 w-4" /> Return to My Orders
+                  <RefreshCcw className="h-4 w-4" /> Return to my orders
                 </Link>
               </Button>
 
               <Button
                 asChild
                 variant="outline"
-                className="h-12 rounded-none border-border bg-card text-foreground hover:bg-accent/50 text-xs uppercase font-mono tracking-wider flex items-center justify-center"
+                className="flex h-12 items-center justify-center gap-2 text-sm font-medium"
               >
                 <Link href="/">
-                  <ArrowLeft className="h-4 w-4" /> Back to Home
+                  <ArrowLeft className="h-4 w-4" /> Back to home
                 </Link>
               </Button>
             </div>
-
           </div>
         </div>
 
-        {/* Minimal Footer Note */}
-        <p className="mt-6 text-center text-[10px] font-mono uppercase tracking-[0.25em] text-muted-foreground">
-          GearUp Operations · Rental Architecture · Est. 2026
+        {/* Footer Note */}
+        <p className="mt-6 text-center text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+          Kitroom Operations · Rental marketplace · Est. 2026
         </p>
-
       </div>
     </main>
   );

@@ -65,8 +65,8 @@ export const animationPresets = {
 
   // Form field focus
   fieldFocus: {
-    borderColor: '#bc3a28',
-    boxShadow: '0 0 0 3px rgba(188, 58, 40, 0.15)',
+    borderColor: '#163300',
+    boxShadow: '0 0 0 3px rgba(159, 232, 112, 0.35)',
     duration: 200,
     easing: 'easeOutQuad',
   },
@@ -404,11 +404,11 @@ export function animatePageLoad(
  * Animate form validation
  */
 export function animateValidation(field: Element, isValid: boolean) {
-  const color = isValid ? '#22c55e' : '#ef4444';
+  const color = isValid ? '#163300' : '#cb272f';
   
   return animate(field, {
     borderColor: color,
-    boxShadow: `0 0 0 3px ${isValid ? 'rgba(34, 197, 94, 0.15)' : 'rgba(239, 68, 68, 0.15)'}`,
+    boxShadow: `0 0 0 3px ${isValid ? 'rgba(159, 232, 112, 0.35)' : 'rgba(203, 39, 47, 0.15)'}`,
     duration: 300,
     easing: 'easeOutQuad',
   });

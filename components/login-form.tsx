@@ -38,20 +38,20 @@ const LoginForm = () => {
 
   {
     state && state.message && !state.success && (
-      <div className="p-2.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-400 text-xs font-mono">
+      <div className="p-2.5 bg-destructive/10 border border-destructive/25 text-destructive text-xs font-medium">
         {state.message}
       </div>
     );
   }
 
   return (
-    <div className="w-full max-w-md mx-auto relative z-10 font-mono">
-      <Card className="bg-card border border-border rounded-none shadow-sm text-foreground">
+    <div className="w-full max-w-md mx-auto relative z-10">
+      <Card className="bg-card border border-border rounded-[28px] shadow-none text-foreground">
         <CardHeader className="space-y-1.5 border-b border-border pb-6">
-          <CardTitle className="text-xl font-bold tracking-tight text-foreground text-center font-serif">
+          <CardTitle className="text-2xl text-foreground text-center">
             Login to Your Account
           </CardTitle>
-          <CardDescription className="text-xs text-muted-foreground text-center font-mono">
+          <CardDescription className="text-xs text-muted-foreground text-center">
             Enter your credentials to access your dashboard
           </CardDescription>
         </CardHeader>
@@ -60,7 +60,7 @@ const LoginForm = () => {
           {/* Explicitly ensure form action and proper pointer interactivity */}
           <form action={action} className="space-y-4 relative">
             {state && state.message && !state.success && (
-              <div className="p-2.5 bg-destructive/10 border border-destructive/20 text-destructive text-xs font-mono">
+              <div className="p-3 bg-destructive/10 border border-destructive/25 text-destructive text-xs font-medium rounded-lg">
                 {state.message}
               </div>
             )}
@@ -68,7 +68,7 @@ const LoginForm = () => {
             <div className="space-y-1.5">
               <Label
                 htmlFor="email"
-                className="text-xs font-mono uppercase text-muted-foreground"
+                className="text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground"
               >
                 Email Address
               </Label>
@@ -79,14 +79,14 @@ const LoginForm = () => {
                 placeholder="m@example.com"
                 required
                 ref={emailRef}
-                className="h-9 rounded-none text-xs border-border bg-accent/30 text-foreground relative z-20 font-mono"
+                className="h-11 rounded-lg border-input bg-card text-sm text-foreground relative z-20"
               />
             </div>
 
             <div className="space-y-1.5">
               <Label
                 htmlFor="password"
-                className="text-xs font-mono uppercase text-muted-foreground"
+                className="text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground"
               >
                 Password
               </Label>
@@ -104,7 +104,7 @@ const LoginForm = () => {
                     ? "password-error"
                     : undefined
                 }
-                className={`h-9 rounded-none text-xs bg-accent/30 text-foreground relative z-20 font-mono ${
+                className={`h-11 rounded-lg bg-card text-sm text-foreground relative z-20 ${
                   state?.message && !state.success
                     ? "border-destructive focus-visible:ring-destructive"
                     : "border-border"
@@ -114,7 +114,7 @@ const LoginForm = () => {
               {state?.message && !state.success && (
                 <p
                   id="password-error"
-                  className="text-xs text-destructive font-mono"
+                  className="text-xs text-destructive"
                   role="alert"
                 >
                   {state.message}
@@ -131,7 +131,7 @@ const LoginForm = () => {
                 />
                 <Label
                   htmlFor="remember-me"
-                  className="text-xs text-muted-foreground font-normal leading-none cursor-pointer font-mono"
+                  className="text-xs text-muted-foreground font-normal leading-none cursor-pointer"
                 >
                   Remember me
                 </Label>
@@ -139,7 +139,7 @@ const LoginForm = () => {
 
               <Link
                 href="/forgot-password"
-                className="text-xs text-foreground hover:underline font-mono"
+                className="text-xs text-foreground hover:underline"
               >
                 Forgot password?
               </Link>
@@ -148,7 +148,7 @@ const LoginForm = () => {
             {/* Ensured button is fully clickable with proper stacking context */}
             <Button
               type="submit"
-              className="w-full h-9 rounded-none bg-primary text-primary-foreground hover:opacity-90 text-xs font-medium cursor-pointer relative z-20 font-mono uppercase tracking-wider"
+              className="w-full h-11 bg-primary text-primary-foreground hover:bg-primary/90 text-sm font-semibold cursor-pointer relative z-20"
               disabled={pending}
             >
               {pending ? <Spinner /> : "Login"}
@@ -159,7 +159,7 @@ const LoginForm = () => {
                 type="button"
                 variant="secondary"
                 size="sm"
-                className="w-full text-[10px] h-8 rounded-none border border-dashed border-border uppercase"
+                className="w-full text-[11px] h-9 border border-border text-muted-foreground hover:text-forest"
                 onClick={() => fillCredentials("rifat@gmail.com", "rifat123")}
               >
                 Use Customer Creds
@@ -168,7 +168,7 @@ const LoginForm = () => {
                 type="button"
                 variant="secondary"
                 size="sm"
-                className="w-full text-[10px] h-8 rounded-none border border-dashed border-border uppercase"
+                className="w-full text-[11px] h-9 border border-border text-muted-foreground hover:text-forest"
                 onClick={() => fillCredentials("jony@gmail.com", "jony123")}
               >
                 Use Provider Creds
@@ -177,7 +177,7 @@ const LoginForm = () => {
                 type="button"
                 variant="secondary"
                 size="sm"
-                className="w-full text-[10px] h-8 rounded-none border border-dashed border-border uppercase"
+                className="w-full text-[11px] h-9 border border-border text-muted-foreground hover:text-forest"
                 onClick={() => fillCredentials("admin@gmail.com", "admin123")}
               >
                 Use Admin Creds
@@ -191,7 +191,7 @@ const LoginForm = () => {
             <div className="absolute inset-0 flex items-center pointer-events-none">
               <div className="w-full border-t border-border" />
             </div>
-            <div className="relative flex justify-center text-[10px] font-mono uppercase">
+            <div className="relative flex justify-center text-[10px] uppercase">
               <span className="px-2 bg-card text-muted-foreground">
                 Or continue with
               </span>
@@ -202,20 +202,20 @@ const LoginForm = () => {
             <Button
               variant="outline"
               type="button"
-              className="h-9 rounded-none text-xs border-border bg-accent/30 hover:bg-accent/50 cursor-pointer font-mono"
+              className="h-11 rounded-lg border-border bg-card text-sm font-medium hover:bg-fog cursor-pointer"
             >
               Google
             </Button>
             <Button
               variant="outline"
               type="button"
-              className="h-9 rounded-none text-xs border-border bg-accent/30 hover:bg-accent/50 cursor-pointer font-mono"
+              className="h-11 rounded-lg border-border bg-card text-sm font-medium hover:bg-fog cursor-pointer"
             >
               GitHub
             </Button>
           </div>
 
-          <p className="mt-6 text-center text-xs text-muted-foreground font-mono">
+          <p className="mt-6 text-center text-xs text-muted-foreground">
             Don't have an account?{" "}
             <Link
               href="/register"

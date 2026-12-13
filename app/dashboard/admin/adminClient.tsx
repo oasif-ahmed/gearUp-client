@@ -267,20 +267,20 @@ export default function AdminDashboard({
   };
 
   return (
-    <div className="min-h-screen bg-background py-10 text-foreground font-mono text-xs w-full">
+    <div className="min-h-screen bg-background py-10 text-foreground text-xs w-full">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Header & Navigation Tabs */}
         <div className="border-b border-border pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <span className="text-[10px] uppercase tracking-widest text-muted-foreground">
-              [ Administrator Control Panel ]
+            <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              Administrator control panel
             </span>
-            <h1 className="text-3xl font-light tracking-tight text-foreground mt-1 font-serif">
+            <h1 className="mt-2 text-4xl leading-[1.02] text-foreground">
               Platform Command Center
             </h1>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1 bg-card border border-border p-1">
+          <div className="flex flex-wrap items-center gap-1 rounded-full bg-fog p-1">
             {mounted && (
               <Button
                 variant="ghost"
@@ -295,20 +295,20 @@ export default function AdminDashboard({
 
             <button
               onClick={() => setActiveTab("users")}
-              className={`px-3 py-2 uppercase tracking-wider transition-colors flex items-center gap-1.5 ${
+              className={`rounded-full px-3.5 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
                 activeTab === "users"
                   ? "bg-primary text-primary-foreground font-semibold"
-                  : "text-muted-foreground hover:bg-muted/50"
+                  : "text-foreground/70 hover:bg-linen hover:text-forest"
               }`}
             >
               <Users className="h-3.5 w-3.5" /> Users ({userList.length})
             </button>
             <button
               onClick={() => setActiveTab("gear")}
-              className={`px-3 py-2 uppercase tracking-wider transition-colors flex items-center gap-1.5 ${
+              className={`rounded-full px-3.5 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
                 activeTab === "gear"
                   ? "bg-primary text-primary-foreground font-semibold"
-                  : "text-muted-foreground hover:bg-muted/50"
+                  : "text-foreground/70 hover:bg-linen hover:text-forest"
               }`}
             >
               <Package className="h-3.5 w-3.5" /> Gear Directory (
@@ -316,20 +316,20 @@ export default function AdminDashboard({
             </button>
             <button
               onClick={() => setActiveTab("rentals")}
-              className={`px-3 py-2 uppercase tracking-wider transition-colors flex items-center gap-1.5 ${
+              className={`rounded-full px-3.5 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
                 activeTab === "rentals"
                   ? "bg-primary text-primary-foreground font-semibold"
-                  : "text-muted-foreground hover:bg-muted/50"
+                  : "text-foreground/70 hover:bg-linen hover:text-forest"
               }`}
             >
               <Receipt className="h-3.5 w-3.5" /> Rentals ({rentalList.length})
             </button>
             <button
               onClick={() => setActiveTab("categories")}
-              className={`px-3 py-2 uppercase tracking-wider transition-colors flex items-center gap-1.5 ${
+              className={`rounded-full px-3.5 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
                 activeTab === "categories"
                   ? "bg-primary text-primary-foreground font-semibold"
-                  : "text-muted-foreground hover:bg-muted/50"
+                  : "text-foreground/70 hover:bg-linen hover:text-forest"
               }`}
             >
               <Layers className="h-3.5 w-3.5" /> Categories (
@@ -342,7 +342,7 @@ export default function AdminDashboard({
         {activeTab === "users" && (
           <div className="space-y-4">
             <div className="flex justify-between items-center border-b border-border pb-3">
-              <h2 className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground font-semibold">
                 Registered Platform Users ({userList.length})
               </h2>
               <span className="text-[10px] text-muted-foreground">
@@ -365,8 +365,8 @@ export default function AdminDashboard({
                       <div
                         className={`w-10 h-10 flex items-center justify-center border font-bold text-sm uppercase shrink-0 ${
                           isSuspended
-                            ? "bg-red-50 border-red-200 text-red-600"
-                            : "bg-primary border-primary text-white"
+                            ? "bg-destructive/10 border-destructive/25 text-destructive"
+                            : "bg-primary border-primary text-primary-foreground"
                         }`}
                       >
                         {u.name ? u.name.slice(0, 2).toUpperCase() : "US"}
@@ -384,7 +384,7 @@ export default function AdminDashboard({
                             {u.role || "CUSTOMER"}
                           </Badge>
                         </div>
-                        <p className="text-[11px] text-muted-foreground font-mono">
+                        <p className="text-[11px] text-muted-foreground">
                           {u.email} • ID: #{u.id.slice(0, 8)}
                         </p>
                       </div>
@@ -393,12 +393,12 @@ export default function AdminDashboard({
                     <div className="flex items-center gap-4 justify-between sm:justify-end border-t sm:border-t-0 pt-3 sm:pt-0 border-border">
                       <div className="flex items-center gap-1.5">
                         {isSuspended ? (
-                          <AlertCircle className="h-3.5 w-3.5 text-red-500" />
+                          <AlertCircle className="h-3.5 w-3.5 text-destructive" />
                         ) : (
-                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                          <CheckCircle2 className="h-3.5 w-3.5 text-forest" />
                         )}
                         <span
-                          className={`text-[10px] uppercase font-semibold ${isSuspended ? "text-red-600" : "text-emerald-700"}`}
+                          className={`text-[10px] uppercase font-semibold ${isSuspended ? "text-destructive" : "text-forest"}`}
                         >
                           {userStatus}
                         </span>
@@ -410,8 +410,8 @@ export default function AdminDashboard({
                         onClick={(e) => handleStatusToggle(u.id, userStatus, e)}
                         className={`rounded-none text-[10px] uppercase h-8 px-4 ${
                           isSuspended
-                            ? "bg-primary text-white hover:bg-primary/90"
-                            : "text-red-600 border-red-200 hover:bg-red-50"
+                            ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                            : "text-destructive border-destructive/25 hover:bg-destructive/10"
                         }`}
                       >
                         {isSuspended ? "Activate Account" : "Suspend Account"}
@@ -421,7 +421,7 @@ export default function AdminDashboard({
                 );
               })}
               {userList.length === 0 && (
-                <div className="bg-card border border-border p-12 text-center text-muted-foreground">
+                <div className="rounded-full bg-fog p-12 text-center text-muted-foreground">
                   No users found in the system.
                 </div>
               )}
@@ -433,7 +433,7 @@ export default function AdminDashboard({
         {activeTab === "gear" && (
           <div className="space-y-4">
             <div className="flex justify-between items-center border-b border-border pb-3">
-              <h2 className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground font-semibold">
                 Global Gear Directory ({gearList.length} items)
               </h2>
               <span className="text-[10px] text-muted-foreground">
@@ -485,7 +485,7 @@ export default function AdminDashboard({
                 </div>
               ))}
               {gearList.length === 0 && (
-                <div className="col-span-full bg-card border border-border p-12 text-center text-muted-foreground">
+                <div className="col-span-full rounded-full bg-fog p-12 text-center text-muted-foreground">
                   No gear items found.
                 </div>
               )}
@@ -497,7 +497,7 @@ export default function AdminDashboard({
         {activeTab === "rentals" && (
           <div className="space-y-4">
             <div className="flex justify-between items-center border-b border-border pb-3">
-              <h2 className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground font-semibold">
                 Platform Rental Orders Manifest ({rentalList.length})
               </h2>
               <span className="text-[10px] text-muted-foreground">
@@ -533,7 +533,7 @@ export default function AdminDashboard({
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-6 bg-[#FDFBF7] p-3 border border-border w-full md:w-auto justify-between">
+                  <div className="flex items-center gap-6 bg-card p-3 border border-border w-full md:w-auto justify-between">
                     <div>
                       <span className="text-[10px] text-muted-foreground block uppercase">
                         Rental Window
@@ -555,7 +555,7 @@ export default function AdminDashboard({
                 </div>
               ))}
               {rentalList.length === 0 && (
-                <div className="bg-card border border-border p-12 text-center text-muted-foreground">
+                <div className="rounded-full bg-fog p-12 text-center text-muted-foreground">
                   No rental orders logged.
                 </div>
               )}
@@ -569,7 +569,7 @@ export default function AdminDashboard({
             {/* Create Category Form */}
             <div className="lg:col-span-4">
               <Card className="rounded-none border-border bg-card p-6 shadow-xs space-y-4">
-                <h2 className="text-xs uppercase tracking-widest text-muted-foreground pb-2 border-b border-border flex items-center gap-1.5">
+                <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground pb-2 border-b border-border flex items-center gap-1.5">
                   <FolderPlus className="h-4 w-4" /> Create New Category
                 </h2>
 
@@ -616,14 +616,14 @@ export default function AdminDashboard({
                           setSelectedFile(e.target.files[0]);
                         }
                       }}
-                      className="rounded-none border-border h-9 text-xs file:bg-primary file:text-white file:border-0 file:text-[10px] file:uppercase file:px-2 file:h-full file:mr-2 cursor-pointer"
+                      className="rounded-none border-border h-9 text-xs file:bg-primary file:text-primary-foreground file:border-0 file:text-[10px] file:uppercase file:px-2 file:h-full file:mr-2 cursor-pointer"
                     />
                   </div>
 
                   <Button
                     type="submit"
                     disabled={isSubmittingCat}
-                    className="w-full rounded-none bg-primary text-white hover:bg-primary/90 text-xs uppercase h-9 tracking-wider"
+                    className="w-full rounded-none bg-primary text-primary-foreground hover:bg-primary/90 text-xs uppercase h-9 tracking-wider"
                   >
                     {isSubmittingCat ? "Creating..." : "Save Category"}
                   </Button>
@@ -635,7 +635,7 @@ export default function AdminDashboard({
             <div className="lg:col-span-8">
               <div className="space-y-3">
                 <div className="border-b border-border pb-3 flex justify-between items-center">
-                  <h2 className="text-xs uppercase tracking-widest text-muted-foreground font-semibold flex items-center gap-1.5">
+                  <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground font-semibold flex items-center gap-1.5">
                     <Tag className="h-4 w-4" /> Interactive Category Directory (
                     {categoryList.length})
                   </h2>
@@ -673,7 +673,7 @@ export default function AdminDashboard({
                         </div>
 
                         <div className="flex items-center gap-2 text-muted-foreground">
-                          <span className="text-[10px] uppercase font-mono">
+                          <span className="text-[10px] uppercase">
                             {isExpanded ? "Collapse" : "Expand"}
                           </span>
                           {isExpanded ? (
@@ -685,7 +685,7 @@ export default function AdminDashboard({
                       </button>
 
                       {isExpanded && (
-                        <div className="px-4 pb-4 pt-2 border-t border-border bg-[#FDFBF7] space-y-2">
+                        <div className="px-4 pb-4 pt-2 border-t border-border bg-card space-y-2">
                           {items.length > 0 ? (
                             items.map((g: any) => (
                               <div
@@ -715,7 +715,7 @@ export default function AdminDashboard({
                                 </div>
 
                                 <div className="flex items-center gap-4 shrink-0">
-                                  <span className="font-mono font-bold text-foreground text-xs">
+                                  <span className="font-bold text-foreground text-xs">
                                     ৳{g.pricePerDay}/day
                                   </span>
                                   <Badge
@@ -739,7 +739,7 @@ export default function AdminDashboard({
                 })}
 
                 {categoryList.length === 0 && (
-                  <div className="bg-card border border-border p-12 text-center text-muted-foreground">
+                  <div className="rounded-full bg-fog p-12 text-center text-muted-foreground">
                     No categories found.
                   </div>
                 )}
@@ -751,7 +751,7 @@ export default function AdminDashboard({
         {/* 1. USER INSPECTION DETAIL MODAL */}
         {selectedUser && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary/60 backdrop-blur-xs p-4">
-            <div className="modal-content w-full max-w-lg border border-border bg-muted p-8 rounded-none shadow-2xl space-y-6 relative font-mono text-xs">
+            <div className="modal-content w-full max-w-lg border border-border bg-card p-8 rounded-[10px] shadow-2xl space-y-6 relative text-xs">
               <button
                 type="button"
                 onClick={closeModal}
@@ -761,13 +761,13 @@ export default function AdminDashboard({
               </button>
 
               <div className="border-b border-border pb-4 space-y-1">
-                <span className="text-[10px] uppercase tracking-widest text-muted-foreground block">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground block">
                   [ Account Record File ]
                 </span>
-                <h2 className="text-2xl font-normal text-foreground font-serif">
+                <h2 className="text-2xl font-normal text-foreground">
                   {selectedUser.name || "Unnamed Account"}
                 </h2>
-                <span className="text-[10px] text-muted-foreground block font-mono">
+                <span className="text-[10px] text-muted-foreground block">
                   ID: {selectedUser.id}
                 </span>
               </div>
@@ -837,7 +837,7 @@ export default function AdminDashboard({
 
               {selectedUser.profile?.bio && (
                 <div className="space-y-1">
-                  <span className="text-[10px] uppercase tracking-widest text-muted-foreground block">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground block">
                     User Bio
                   </span>
                   <p className="p-3 bg-card border border-border text-foreground italic text-[11px]">
@@ -864,8 +864,8 @@ export default function AdminDashboard({
                   }}
                   className={`rounded-none text-[10px] uppercase h-9 px-4 ${
                     selectedUser.activeStatus === "SUSPEND"
-                      ? "bg-primary text-white hover:bg-primary/90"
-                      : "text-red-600 border-red-200 hover:bg-red-50"
+                      ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                      : "text-destructive border-destructive/25 hover:bg-destructive/10"
                   }`}
                 >
                   {selectedUser.activeStatus === "SUSPEND"
@@ -875,7 +875,7 @@ export default function AdminDashboard({
 
                 <Button
                   onClick={closeModal}
-                  className="rounded-none bg-primary text-white hover:bg-primary/90 text-xs uppercase px-6 h-9"
+                  className="rounded-none bg-primary text-primary-foreground hover:bg-primary/90 text-xs uppercase px-6 h-9"
                 >
                   Close Record
                 </Button>
@@ -887,7 +887,7 @@ export default function AdminDashboard({
         {/* 2. RENTAL ORDER INSPECTION MODAL */}
         {selectedRental && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary/60 backdrop-blur-xs p-4">
-            <div className="modal-content w-full max-w-xl border border-border bg-muted p-8 rounded-none shadow-2xl space-y-6 relative font-mono text-xs">
+            <div className="modal-content w-full max-w-xl border border-border bg-card p-8 rounded-[10px] shadow-2xl space-y-6 relative text-xs">
               <button
                 type="button"
                 onClick={closeModal}
@@ -896,14 +896,14 @@ export default function AdminDashboard({
                 <X className="h-5 w-5" />
               </button>
 
-              <div className="text-center border-b border-border pb-6 space-y-1 font-serif">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground block">
-                  GearUp Administrator — Audit Statement
+              <div className="text-center border-b border-border pb-6 space-y-1">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground block">
+                  Kitroom Administrator — Audit Statement
                 </span>
                 <h2 className="text-2xl font-normal tracking-tight text-foreground">
                   Rental Order #{selectedRental.id.slice(0, 8).toUpperCase()}
                 </h2>
-                <p className="text-xs font-mono text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   Customer: {selectedRental.customer?.name} (
                   {selectedRental.customer?.email})
                 </p>
@@ -925,7 +925,7 @@ export default function AdminDashboard({
                   </span>
                   <Badge
                     variant="outline"
-                    className="rounded-none text-xs font-mono uppercase px-2 py-0.5 mt-1"
+                    className="rounded-none text-xs uppercase px-2 py-0.5 mt-1"
                   >
                     {selectedRental.status}
                   </Badge>
@@ -934,8 +934,8 @@ export default function AdminDashboard({
 
               {/* Itemized Manifest */}
               <div className="space-y-3">
-                <span className="text-[10px] uppercase tracking-widest text-muted-foreground block">
-                  Itemized Manifest Ledger
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground block">
+                  Order summary
                 </span>
                 <div className="space-y-2 max-h-48 overflow-y-auto">
                   {selectedRental.items?.map((item: any) => (
@@ -947,7 +947,7 @@ export default function AdminDashboard({
                         <p className="font-medium text-foreground">
                           {item.gearItem?.name || "Equipment Item"}
                         </p>
-                        <p className="text-[10px] text-muted-foreground font-mono">
+                        <p className="text-[10px] text-muted-foreground">
                           Qty: {item.quantity} unit(s)
                         </p>
                       </div>
@@ -977,7 +977,7 @@ export default function AdminDashboard({
               <div className="pt-2 border-t border-border flex justify-end">
                 <Button
                   onClick={closeModal}
-                  className="rounded-none bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-mono uppercase px-6 h-9"
+                  className="rounded-none bg-primary text-primary-foreground hover:bg-primary/90 text-xs uppercase px-6 h-9"
                 >
                   Close Statement
                 </Button>
@@ -989,7 +989,7 @@ export default function AdminDashboard({
         {/* 3. GEAR ASSET INSPECTION MODAL */}
         {selectedGear && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary/60 backdrop-blur-xs p-4">
-            <div className="modal-content w-full max-w-xl border border-border bg-muted p-8 rounded-none shadow-2xl space-y-6 relative font-mono text-xs">
+            <div className="modal-content w-full max-w-xl border border-border bg-card p-8 rounded-[10px] shadow-2xl space-y-6 relative text-xs">
               <button
                 type="button"
                 onClick={closeModal}
@@ -999,13 +999,13 @@ export default function AdminDashboard({
               </button>
 
               <div className="border-b border-border pb-4 space-y-1">
-                <span className="text-[10px] uppercase tracking-widest text-muted-foreground block">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground block">
                   [ Equipment Spec Sheet ]
                 </span>
-                <h2 className="text-2xl font-normal text-foreground font-serif">
+                <h2 className="text-2xl font-normal text-foreground">
                   {selectedGear.name}
                 </h2>
-                <span className="text-[10px] text-muted-foreground block font-mono">
+                <span className="text-[10px] text-muted-foreground block">
                   Asset ID: {selectedGear.id} • Brand: {selectedGear.brand}
                 </span>
               </div>
@@ -1061,7 +1061,7 @@ export default function AdminDashboard({
               </div>
 
               <div className="space-y-1">
-                <span className="text-[10px] uppercase tracking-widest text-muted-foreground block">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground block">
                   Description
                 </span>
                 <p className="p-3 bg-card border border-border text-foreground text-[11px] leading-relaxed">
@@ -1072,7 +1072,7 @@ export default function AdminDashboard({
               <div className="pt-2 border-t border-border flex justify-end">
                 <Button
                   onClick={closeModal}
-                  className="rounded-none bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-mono uppercase px-6 h-9"
+                  className="rounded-none bg-primary text-primary-foreground hover:bg-primary/90 text-xs uppercase px-6 h-9"
                 >
                   Close Spec Sheet
                 </Button>
