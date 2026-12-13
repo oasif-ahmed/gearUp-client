@@ -1490,7 +1490,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
 
       {/* EDIT GEAR MODAL */}
       {editingItem && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-forest/60 backdrop-blur-sm p-4">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/30 backdrop-blur-sm p-4">
           <div className="w-full max-w-3xl max-h-[90vh] overflow-y-auto border border-border bg-card p-5 sm:p-7 shadow-2xl">
             <div className="flex items-center justify-between border-b border-border pb-4 mb-5">
               <div>
@@ -1830,7 +1830,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
 
       {/* RESTOCK MODAL */}
       {restockItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-forest/40 backdrop-blur-xs p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm p-4">
           <div className="w-full max-w-md border border-border bg-card p-6 rounded-none shadow-lg space-y-4">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div>
