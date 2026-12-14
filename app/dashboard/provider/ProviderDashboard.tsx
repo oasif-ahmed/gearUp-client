@@ -20,7 +20,7 @@ import {
   Sun,
   Moon,
 } from "lucide-react";
-import { useTheme } from "next-themes";
+import { useTheme } from "@/components/theme-provider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -1245,7 +1245,7 @@ export default function ProviderDashboard({
 
             <div className="text-center border-b border-border pb-6 space-y-1">
               <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
-                Kitroom Rental Corp — Official Statement
+                Velocity Rental Corp — Official Statement
               </span>
 
               <h2 className="text-2xl font-normal tracking-tight text-foreground">

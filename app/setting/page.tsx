@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { useTheme } from 'next-themes'
+import { useTheme } from "@/components/theme-provider";
 import { toast } from 'sonner'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
@@ -12,7 +12,7 @@ const themeOptions = [
   { id: 'light', label: 'Light', icon: Sun },
   { id: 'dark', label: 'Dark', icon: Moon },
   { id: 'system', label: 'System', icon: Monitor },
-]
+] as const
 
 const SettingPage = () => {
   const { theme, setTheme } = useTheme()
@@ -23,7 +23,7 @@ const SettingPage = () => {
     toast.success(`Notifications ${!notifications ? 'enabled' : 'disabled'}`)
   }
 
-  const handleThemeChange = (newTheme: string) => {
+  const handleThemeChange = (newTheme: (typeof themeOptions)[number]['id']) => {
     setTheme(newTheme)
     toast.success(`Theme changed to ${newTheme}`)
   }
@@ -37,7 +37,7 @@ const SettingPage = () => {
         </span>
         <h1 className="text-4xl leading-[1.02] text-foreground">Website settings</h1>
         <p className="max-w-xl text-base leading-relaxed text-muted-foreground">
-          Adjust the global configuration and visual identity of Kitroom.
+          Adjust the global configuration and visual identity of Velocity.
         </p>
       </div>
 

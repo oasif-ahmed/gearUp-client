@@ -121,7 +121,7 @@ export default function FeaturesPage() {
           </h1>
 
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Kitroom is structured around four operational tiers. Explore public
+            Velocity is structured around four operational tiers. Explore public
             cataloguing, customer rental workflows, vendor inventory controls,
             and centralised administrative oversight.
           </p>
@@ -191,7 +191,7 @@ export default function FeaturesPage() {
             <div className="max-w-xl space-y-3">
               <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-lime">
                 <span className="h-1.5 w-1.5 rounded-full bg-lime" />
-                Ready to experience Kitroom?
+                Ready to experience Velocity?
               </span>
               <h2 className="text-2xl leading-[1.05] text-lime sm:text-4xl">
                 Try the live gear directory and rental booking system.

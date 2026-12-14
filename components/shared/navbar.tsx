@@ -14,9 +14,10 @@ import {
   ShieldAlert,
   Sun,
   Moon,
+  Zap,
 } from "lucide-react";
 import { logoutUser } from "@/services/auth.service";
-import { useTheme } from "next-themes";
+import { useTheme } from "@/components/theme-provider";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -103,23 +104,29 @@ export default function Navbar({ user, k }: NavbarProps) {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full border-b bg-background/85 backdrop-blur-md transition-all duration-300 ${
-        isScrolled ? "border-border" : "border-transparent"
+      className={`sticky top-0 z-50 w-full border-b transition-all duration-300 ease-out ${
+        isScrolled
+          ? "border-border bg-background shadow-[0_4px_20px_rgba(22,51,0,0.06)]"
+          : "border-transparent bg-background"
       }`}
     >
-      <nav className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <nav
+        className={`mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 transition-all duration-300 ease-out sm:px-6 lg:px-8 md:grid md:grid-cols-[1fr_auto_1fr] ${
+          isScrolled ? "h-14" : "h-[72px]"
+        }`}
+      >
         {/* Brand */}
-        <Link href="/" className="flex shrink-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-lime text-base font-black tracking-[-0.04em] text-forest">
-            K
+        <Link href="/" className="flex w-fit shrink-0 items-center gap-2.5">
+          <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-lime text-forest">
+            <Zap className="h-5 w-5 fill-current" />
           </span>
           <span className="text-lg font-extrabold tracking-[-0.04em] text-obsidian">
-            kitroom
+            Velocity
           </span>
         </Link>
 
         {/* Segmented pill navigation */}
-        <div className="hidden items-center gap-1 rounded-full bg-fog p-1 md:flex">
+        <div className="hidden items-center justify-self-center gap-1 rounded-full bg-fog p-1 md:flex">
           {navLinks.map((link) => {
             const active = isActive(link.href);
 
@@ -140,7 +147,7 @@ export default function Navbar({ user, k }: NavbarProps) {
         </div>
 
         {/* Actions */}
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center justify-self-end gap-2 md:flex">
           {mounted && (
             <Button
               variant="ghost"

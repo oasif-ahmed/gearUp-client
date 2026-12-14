@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import * as animeModule from "animejs";
-import { useTheme } from "next-themes";
+import { useTheme } from "@/components/theme-provider";
 import {
   Users,
   Package,
@@ -898,7 +898,7 @@ export default function AdminDashboard({
 
               <div className="text-center border-b border-border pb-6 space-y-1">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground block">
-                  Kitroom Administrator — Audit Statement
+                  Velocity Administrator — Audit Statement
                 </span>
                 <h2 className="text-2xl font-normal tracking-tight text-foreground">
                   Rental Order #{selectedRental.id.slice(0, 8).toUpperCase()}

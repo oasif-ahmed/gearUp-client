@@ -15,7 +15,7 @@ export default function RegisterPage() {
         <div>
           <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-lime">
             <span className="h-1.5 w-1.5 rounded-full bg-lime" />
-            Kitroom Rental Platform
+            Velocity Rental Platform
           </span>
         </div>
 

@@ -1292,7 +1292,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
 
             <div className="text-center border-b border-border pb-6 space-y-1">
               <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                Kitroom Rental Corp — Official Statement
+                Velocity Rental Corp — Official Statement
               </span>
 
               <h2 className="text-2xl font-normal tracking-tight text-foreground">

@@ -1,10 +1,8 @@
-import Navbar from '@/components/shared/navbar'
-import Footer from '@/components/shared/footer'
 import './globals.css'
 import { Inter } from 'next/font/google'
 import { getMe } from '@/services/getMe'
-import { Toaster } from 'sonner'
 import { ThemeProvider } from '@/components/theme-provider'
+import AppShell from '@/components/shared/app-shell'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -13,7 +11,7 @@ const inter = Inter({
 })
 
 export const metadata = {
-  title: 'Kitroom — Equipment rental marketplace',
+  title: 'Velocity — Equipment rental marketplace',
   description:
     'Rent professional-grade sports, fitness, and production gear by the day from verified providers. Live availability, secure deposits, and doorstep fulfilment.',
 }
@@ -34,11 +32,7 @@ export default async function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <Navbar user={user} />
-          <main className="min-h-screen pb-16 md:pb-0">{children}
-            <Toaster richColors position="top-center" />
-          </main>
-          <Footer />
+          <AppShell user={user}>{children}</AppShell>
         </ThemeProvider>
       </body>
     </html>

@@ -1201,7 +1201,7 @@ export default function CustomerCart({
 
               <div className="text-center border-b border-border pb-6 space-y-1">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground block">
-                  Kitroom Rental Corp — Official Receipt
+                  Velocity Rental Corp — Official Receipt
                 </span>
 
                 <h2 className="text-2xl font-normal tracking-tight text-foreground">
@@ -1491,7 +1491,7 @@ export default function CustomerCart({
 
               <div className="text-center border-b border-border pb-6 space-y-1">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground block">
-                  Kitroom Customer Review Statement
+                  Velocity Customer Review Statement
                 </span>
 
                 <h2 className="text-2xl font-normal tracking-tight text-foreground">
