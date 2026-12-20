@@ -40,39 +40,26 @@ export default function AnimatedModal({
 
   return (
     <motion.div
+      data-modal-animate
       role="presentation"
       className={`fixed inset-0 flex items-center justify-center bg-transparent backdrop-blur-sm p-4 ${overlayClassName}`}
-      initial={reduce ? { opacity: 0 } : { opacity: 0 }}
+      initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: reduce ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: reduce ? 0 : 0.24, ease: [0.16, 1, 0.3, 1] }}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
     >
       <motion.div
+        data-modal-animate
         role="dialog"
         aria-modal="true"
-        className={`flex w-full justify-center ${panelClassName}`}
-        initial={
-          reduce
-            ? { opacity: 0 }
-            : { opacity: 0, scale: 0.94, y: 26, filter: "blur(8px)" }
-        }
-        animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
-        exit={
-          reduce
-            ? { opacity: 0 }
-            : { opacity: 0, scale: 0.97, y: 14, filter: "blur(4px)" }
-        }
-        transition={{
-          type: "spring",
-          stiffness: 320,
-          damping: 30,
-          mass: 0.8,
-          opacity: { duration: reduce ? 0 : 0.2 },
-          filter: { duration: reduce ? 0 : 0.2 },
-        }}
+        className={`flex w-full justify-center transform-gpu ${panelClassName}`}
+        initial={{ opacity: 0, scale: 0.96, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.98, y: 6 }}
+        transition={{ duration: reduce ? 0 : 0.24, ease: [0.16, 1, 0.3, 1] }}
       >
         {children}
       </motion.div>

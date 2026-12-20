@@ -356,6 +356,16 @@ h3 {
   transition-duration: 150ms;
 }
 
+/* Framer Motion drives these directly; CSS transitions would double-animate them. */
+[data-modal-animate] {
+  transition: none !important;
+}
+
+/* Keep layout stable when a modal locks body scroll. */
+html {
+  scrollbar-gutter: stable;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
