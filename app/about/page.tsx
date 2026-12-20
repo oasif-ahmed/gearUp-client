@@ -73,7 +73,7 @@ export default function AboutPage() {
 
           <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-12">
             <p className="text-base leading-relaxed text-muted-foreground md:col-span-7">
-              Velocity was conceived to solve a structural inefficiency in sports
+              GearUp was conceived to solve a structural inefficiency in sports
               and outdoor production: high-grade technical gear sits idle in
               vendor warehouses while athletes, creators, and organisers
               struggle with prohibitive upfront capital costs. Our platform
@@ -83,7 +83,7 @@ export default function AboutPage() {
 
             <div className="space-y-3 rounded-[10px] bg-fog p-6 text-sm text-muted-foreground md:col-span-5">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-forest">
-                The Velocity mandate
+                The GearUp mandate
               </p>
               <p>1. Zero unverified stock listings.</p>
               <p>2. Instant deposit escrow and settlement.</p>
@@ -208,7 +208,7 @@ export default function AboutPage() {
               Explore equipment directory
             </span>
             <h2 className="text-2xl leading-[1.05] text-forest dark:text-lime sm:text-4xl">
-              Experience the Velocity ecosystem live.
+              Experience the GearUp ecosystem live.
             </h2>
             <p className="text-sm leading-relaxed text-forest/70 dark:text-white/65">
               Browse inventory, test cart synchronisation, and inspect verified

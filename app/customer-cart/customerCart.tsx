@@ -1189,7 +1189,7 @@ export default function CustomerCart({
         {/* ====================================== */}
 
         {selectedInvoice && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-forest/60 backdrop-blur-sm p-4">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-transparent backdrop-blur-sm p-4">
             <div className="w-full max-w-xl max-h-[90vh] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border border-border bg-background p-8 rounded-none shadow-2xl space-y-6 relative text-xs">
               <button
                 type="button"
@@ -1201,7 +1201,7 @@ export default function CustomerCart({
 
               <div className="text-center border-b border-border pb-6 space-y-1">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground block">
-                  Velocity Rental Corp — Official Receipt
+                  GearUp Rental Corp — Official Receipt
                 </span>
 
                 <h2 className="text-2xl font-normal tracking-tight text-foreground">
@@ -1479,7 +1479,7 @@ export default function CustomerCart({
         {/* ====================================== */}
 
         {selectedReview && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-forest/60 backdrop-blur-sm p-4">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-transparent backdrop-blur-sm p-4">
             <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border border-border bg-background p-8 rounded-none shadow-2xl space-y-6 relative text-xs">
               <button
                 type="button"
@@ -1491,7 +1491,7 @@ export default function CustomerCart({
 
               <div className="text-center border-b border-border pb-6 space-y-1">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground block">
-                  Velocity Customer Review Statement
+                  GearUp Customer Review Statement
                 </span>
 
                 <h2 className="text-2xl font-normal tracking-tight text-foreground">

@@ -121,7 +121,7 @@ export default function Navbar({ user, k }: NavbarProps) {
             <Zap className="h-5 w-5 fill-current" />
           </span>
           <span className="text-lg font-extrabold tracking-[-0.04em] text-obsidian">
-            Velocity
+            GearUp
           </span>
         </Link>
 

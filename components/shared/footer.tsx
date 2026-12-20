@@ -16,7 +16,7 @@ export default function Footer() {
                 <Zap className="h-5 w-5 fill-current" />
               </span>
               <span className="text-lg font-extrabold tracking-[-0.04em] text-white">
-                Velocity
+                GearUp
               </span>
             </Link>
 
@@ -30,7 +30,7 @@ export default function Footer() {
                 { href: "https://github.com", label: "GitHub", Icon: GitBranch },
                 { href: "https://twitter.com", label: "Community", Icon: MessageSquare },
                 { href: "https://instagram.com", label: "Website", Icon: Globe },
-                { href: "mailto:hello@velocity.app", label: "Email", Icon: Mail },
+                { href: "mailto:hello@gearup.app", label: "Email", Icon: Mail },
               ].map(({ href, label, Icon }) => (
                 <a
                   key={label}
@@ -75,7 +75,7 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} Velocity. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} GearUp. All rights reserved.</p>
           <div className="flex items-center gap-3">
             <a href="#" className="hover:text-white transition-colors">Privacy</a>
             <span className="text-white/35">•</span>

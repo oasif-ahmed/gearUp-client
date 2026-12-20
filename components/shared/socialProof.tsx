@@ -27,7 +27,7 @@ const defaultStories: Story[] = [
   {
     id: "1",
     quote:
-      "Velocity made sourcing high-end camera rigs for our documentary shoot seamless. Deposit settlement was instantaneous and equipment condition was immaculate.",
+      "GearUp made sourcing high-end camera rigs for our documentary shoot seamless. Deposit settlement was instantaneous and equipment condition was immaculate.",
     author: "Alex Morgan",
     role: "Lead Cinematographer, Studio Nine",
     rating: 5,

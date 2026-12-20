@@ -11,7 +11,7 @@ const inter = Inter({
 })
 
 export const metadata = {
-  title: 'Velocity — Equipment rental marketplace',
+  title: 'GearUp — Equipment rental marketplace',
   description:
     'Rent professional-grade sports, fitness, and production gear by the day from verified providers. Live availability, secure deposits, and doorstep fulfilment.',
 }

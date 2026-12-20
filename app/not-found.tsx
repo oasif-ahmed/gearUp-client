@@ -9,7 +9,7 @@ export default function NotFound() {
           <span className="flex h-5 w-5 items-center justify-center rounded-[6px] bg-lime text-[10px] font-black text-forest">
             K
           </span>
-          velocity
+          gearup
         </span>
 
         <h1 className="text-8xl font-extrabold tracking-[-0.05em] text-forest dark:text-lime sm:text-9xl">
@@ -22,7 +22,7 @@ export default function NotFound() {
 
         <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-muted-foreground">
           The page you&apos;re looking for doesn&apos;t exist or may have been moved.
-          Let&apos;s get you back to exploring Velocity.
+          Let&apos;s get you back to exploring GearUp.
         </p>
 
         <div className="mt-8 flex flex-wrap justify-center gap-3">

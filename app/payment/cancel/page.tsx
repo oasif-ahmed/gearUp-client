@@ -94,7 +94,7 @@ export default function CancelURL() {
 
         {/* Footer Note */}
         <p className="mt-6 text-center text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-          Velocity Operations · Rental marketplace · Est. 2026
+          GearUp Operations · Rental marketplace · Est. 2026
         </p>
       </div>
     </main>

@@ -37,7 +37,7 @@ const SettingPage = () => {
         </span>
         <h1 className="text-4xl leading-[1.02] text-foreground">Website settings</h1>
         <p className="max-w-xl text-base leading-relaxed text-muted-foreground">
-          Adjust the global configuration and visual identity of Velocity.
+          Adjust the global configuration and visual identity of GearUp.
         </p>
       </div>
 
