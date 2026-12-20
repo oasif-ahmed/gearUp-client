@@ -103,13 +103,7 @@ export default function Navbar({ user, k }: NavbarProps) {
   ];
 
   return (
-    <header
-      className={`sticky top-0 z-50 w-full border-b transition-all duration-300 ease-out ${
-        isScrolled
-          ? "border-border bg-background shadow-[0_4px_20px_rgba(22,51,0,0.06)]"
-          : "border-transparent bg-background"
-      }`}
-    >
+    <header className="sticky top-0 z-50 w-full bg-transparent">
       <nav
         className={`mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 transition-all duration-300 ease-out sm:px-6 lg:px-8 md:grid md:grid-cols-[1fr_auto_1fr] ${
           isScrolled ? "h-14" : "h-[72px]"
@@ -126,7 +120,7 @@ export default function Navbar({ user, k }: NavbarProps) {
         </Link>
 
         {/* Segmented pill navigation */}
-        <div className="hidden items-center justify-self-center gap-1 rounded-full bg-fog p-1 md:flex">
+        <div className="hidden items-center justify-self-center gap-1 md:flex">
           {navLinks.map((link) => {
             const active = isActive(link.href);
 
@@ -136,8 +130,8 @@ export default function Navbar({ user, k }: NavbarProps) {
                 href={link.href}
                 className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
                   active
-                    ? "bg-lime text-forest"
-                    : "text-foreground/70 hover:bg-linen hover:text-forest dark:hover:text-lime"
+                    ? "text-forest dark:text-lime"
+                    : "text-foreground/70 hover:text-forest dark:hover:text-lime"
                 }`}
               >
                 {link.name}
@@ -334,7 +328,7 @@ export default function Navbar({ user, k }: NavbarProps) {
       {/* Mobile panel */}
       {isOpen && (
         <div className="md:hidden">
-          <div className="mx-4 mb-4 space-y-4 rounded-2xl border border-border bg-card p-4 shadow-lg">
+          <div className="mx-4 mb-4 space-y-4 rounded-2xl border border-border bg-card/90 p-4 shadow-lg backdrop-blur-md">
             <div className="flex flex-col gap-1">
               {navLinks.map((link) => {
                 const active = isActive(link.href);
