@@ -1,5 +1,8 @@
 "use client";
 
+import { AnimatePresence } from "framer-motion";
+import AnimatedModal from "@/components/shared/animated-modal";
+
 import React, { useState, useEffect, useRef } from "react";
 import * as animeModule from "animejs";
 import { useTheme } from "@/components/theme-provider";
@@ -749,8 +752,9 @@ export default function AdminDashboard({
         )}
 
         {/* 1. USER INSPECTION DETAIL MODAL */}
-        {selectedUser && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-transparent backdrop-blur-sm p-4">
+        <AnimatePresence>
+          {selectedUser && (
+          <AnimatedModal key="user" onClose={closeModal} overlayClassName="z-50">
             <div className="modal-content w-full max-w-lg border border-border bg-card p-8 rounded-[10px] shadow-2xl space-y-6 relative text-xs">
               <button
                 type="button"
@@ -881,12 +885,12 @@ export default function AdminDashboard({
                 </Button>
               </div>
             </div>
-          </div>
+          </AnimatedModal>
         )}
 
         {/* 2. RENTAL ORDER INSPECTION MODAL */}
-        {selectedRental && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-transparent backdrop-blur-sm p-4">
+          {selectedRental && (
+          <AnimatedModal key="rental" onClose={closeModal} overlayClassName="z-50">
             <div className="modal-content w-full max-w-xl border border-border bg-card p-8 rounded-[10px] shadow-2xl space-y-6 relative text-xs">
               <button
                 type="button"
@@ -983,12 +987,12 @@ export default function AdminDashboard({
                 </Button>
               </div>
             </div>
-          </div>
+          </AnimatedModal>
         )}
 
         {/* 3. GEAR ASSET INSPECTION MODAL */}
-        {selectedGear && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-transparent backdrop-blur-sm p-4">
+          {selectedGear && (
+          <AnimatedModal key="gear" onClose={closeModal} overlayClassName="z-50">
             <div className="modal-content w-full max-w-xl border border-border bg-card p-8 rounded-[10px] shadow-2xl space-y-6 relative text-xs">
               <button
                 type="button"
@@ -1078,8 +1082,9 @@ export default function AdminDashboard({
                 </Button>
               </div>
             </div>
-          </div>
+          </AnimatedModal>
         )}
+        </AnimatePresence>
       </div>
     </div>
   );

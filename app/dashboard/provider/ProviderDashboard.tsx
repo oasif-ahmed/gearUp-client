@@ -1,5 +1,8 @@
 "use client";
 
+import { AnimatePresence } from "framer-motion";
+import AnimatedModal from "@/components/shared/animated-modal";
+
 import React, {
   useState,
   useEffect,
@@ -7,7 +10,6 @@ import React, {
   useRef,
   useActionState,
 } from "react";
-import * as animeModule from "animejs";
 import {
   Plus,
   Trash2,
@@ -209,22 +211,6 @@ export default function ProviderDashboard({
     { key: "storage", value: "Dual Slots (CFexpress/XQD + SD)" },
   ]);
 
-  // Animate modals on open
-  useEffect(() => {
-    const animateFn = (animeModule as any).animate;
-    if (animateFn) {
-      const modalContent = document.querySelector('.modal-content');
-      if (modalContent) {
-        animateFn({
-          targets: modalContent,
-          opacity: [0, 1],
-          scale: [0.95, 1],
-          duration: 300,
-          easing: 'easeOutBack'
-        });
-      }
-    }
-  }, [selectedInvoice, editingItem, restockItem]);
 
   const [specKey, setSpecKey] = useState("");
   const [specValue, setSpecValue] = useState("");
@@ -1233,8 +1219,9 @@ export default function ProviderDashboard({
       )}
 
       {/* PAPER INVOICE MODAL */}
-      {selectedInvoice && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-transparent backdrop-blur-sm p-4">
+      <AnimatePresence>
+        {selectedInvoice && (
+        <AnimatedModal key="invoice" onClose={() => setSelectedInvoice(null)} overlayClassName="z-50">
           <div className="modal-content w-full max-w-xl border border-border bg-muted p-8 rounded-none shadow-2xl space-y-6 relative font-serif">
             <button
               onClick={() => setSelectedInvoice(null)}
@@ -1415,12 +1402,12 @@ export default function ProviderDashboard({
               </Button>
             </div>
           </div>
-        </div>
+        </AnimatedModal>
       )}
 
       {/* EDIT GEAR MODAL */}
-      {editingItem && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-transparent backdrop-blur-sm p-4">
+        {editingItem && (
+        <AnimatedModal key="edit" onClose={() => setEditingItem(null)} overlayClassName="z-[60]">
           <div className="modal-content w-full max-w-3xl max-h-[90vh] overflow-y-auto border border-border bg-card p-5 sm:p-7 shadow-2xl">
             <div className="flex items-center justify-between border-b border-border pb-4 mb-5">
               <div>
@@ -1755,12 +1742,12 @@ export default function ProviderDashboard({
               </div>
             </form>
           </div>
-        </div>
+        </AnimatedModal>
       )}
 
       {/* RESTOCK MODAL */}
-      {restockItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-transparent backdrop-blur-sm p-4">
+        {restockItem && (
+        <AnimatedModal key="restock" onClose={() => setRestockItem(null)} overlayClassName="z-50">
           <div className="modal-content w-full max-w-md border border-border bg-card p-6 rounded-none shadow-lg space-y-4">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div>
@@ -1829,8 +1816,9 @@ export default function ProviderDashboard({
               </div>
             </form>
           </div>
-        </div>
+        </AnimatedModal>
       )}
+      </AnimatePresence>
     </div>
   );
 }

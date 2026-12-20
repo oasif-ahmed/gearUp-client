@@ -1,5 +1,8 @@
 "use client";
 
+import { AnimatePresence } from "framer-motion";
+import AnimatedModal from "@/components/shared/animated-modal";
+
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
@@ -1188,8 +1191,9 @@ export default function CustomerCart({
         {/* INVOICE MODAL */}
         {/* ====================================== */}
 
-        {selectedInvoice && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-transparent backdrop-blur-sm p-4">
+        <AnimatePresence>
+          {selectedInvoice && (
+          <AnimatedModal key="invoice" onClose={closeInvoice} overlayClassName="z-50">
             <div className="w-full max-w-xl max-h-[90vh] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border border-border bg-background p-8 rounded-none shadow-2xl space-y-6 relative text-xs">
               <button
                 type="button"
@@ -1471,15 +1475,15 @@ export default function CustomerCart({
                 </Button>
               </div>
             </div>
-          </div>
+          </AnimatedModal>
         )}
 
         {/* ====================================== */}
         {/* REVIEW DETAILS MODAL */}
         {/* ====================================== */}
 
-        {selectedReview && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-transparent backdrop-blur-sm p-4">
+          {selectedReview && (
+          <AnimatedModal key="review" onClose={closeReviewModal} overlayClassName="z-50">
             <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border border-border bg-background p-8 rounded-none shadow-2xl space-y-6 relative text-xs">
               <button
                 type="button"
@@ -1577,8 +1581,9 @@ export default function CustomerCart({
                 </Button>
               </div>
             </div>
-          </div>
+          </AnimatedModal>
         )}
+        </AnimatePresence>
       </div>
     </div>
   );

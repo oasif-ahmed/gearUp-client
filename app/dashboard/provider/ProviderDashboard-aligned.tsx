@@ -1,5 +1,8 @@
 "use client";
 
+import { AnimatePresence } from "framer-motion";
+import AnimatedModal from "@/components/shared/animated-modal";
+
 import React, {
   useState,
   useEffect,
@@ -1277,8 +1280,9 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
       )}
 
       {/* PAPER INVOICE MODAL */}
-      {selectedInvoice && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-transparent backdrop-blur-sm p-4">
+      <AnimatePresence>
+        {selectedInvoice && (
+        <AnimatedModal key="invoice" onClose={() => setSelectedInvoice(null)} overlayClassName="z-50">
           <div className="w-full max-w-xl border border-border bg-card p-8 rounded-none shadow-2xl space-y-6 relative">
             <button
               onClick={() => {
@@ -1485,12 +1489,12 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
               </Button>
             </div>
           </div>
-        </div>
+        </AnimatedModal>
       )}
 
       {/* EDIT GEAR MODAL */}
-      {editingItem && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-transparent backdrop-blur-sm p-4">
+        {editingItem && (
+        <AnimatedModal key="edit" onClose={() => setEditingItem(null)} overlayClassName="z-[60]">
           <div className="w-full max-w-3xl max-h-[90vh] overflow-y-auto border border-border bg-card p-5 sm:p-7 shadow-2xl">
             <div className="flex items-center justify-between border-b border-border pb-4 mb-5">
               <div>
@@ -1825,12 +1829,12 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
               </div>
             </form>
           </div>
-        </div>
+        </AnimatedModal>
       )}
 
       {/* RESTOCK MODAL */}
-      {restockItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-transparent backdrop-blur-sm p-4">
+        {restockItem && (
+        <AnimatedModal key="restock" onClose={() => setRestockItem(null)} overlayClassName="z-50">
           <div className="w-full max-w-md border border-border bg-card p-6 rounded-none shadow-lg space-y-4">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div>
@@ -1899,8 +1903,9 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
               </div>
             </form>
           </div>
-        </div>
+        </AnimatedModal>
       )}
+      </AnimatePresence>
     </div>
   );
 }
