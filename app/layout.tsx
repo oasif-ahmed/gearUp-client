@@ -1,5 +1,5 @@
 import './globals.css'
-import { Inter } from 'next/font/google'
+import { Inter, DM_Sans } from 'next/font/google'
 import { getMe } from '@/services/getMe'
 import { ThemeProvider } from '@/components/theme-provider'
 import AppShell from '@/components/shared/app-shell'
@@ -7,6 +7,12 @@ import AppShell from '@/components/shared/app-shell'
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
+  display: 'swap',
+})
+
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  variable: '--font-dm-sans',
   display: 'swap',
 })
 
@@ -25,11 +31,11 @@ export default async function RootLayout({
 
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${inter.className} bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground`}>
+      <body className={`${inter.variable} ${dmSans.variable} ${inter.className} bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
-          enableSystem
+          enableSystem={false}
           disableTransitionOnChange
         >
           <AppShell user={user}>{children}</AppShell>

@@ -23,12 +23,11 @@ function getSystemTheme(): "light" | "dark" {
     : "light";
 }
 
-function applyTheme(theme: Theme) {
+function applyTheme() {
   if (typeof window === "undefined") return;
-  const resolved = theme === "system" ? getSystemTheme() : theme;
   const root = document.documentElement;
-  root.classList.toggle("dark", resolved === "dark");
-  root.style.colorScheme = resolved;
+  root.classList.remove("dark");
+  root.style.colorScheme = "light";
 }
 
 export function ThemeProvider({
@@ -64,14 +63,15 @@ export function ThemeProvider({
   }, []);
 
   React.useEffect(() => {
-    applyTheme(theme);
-  }, [theme, systemTheme]);
+    applyTheme();
+  }, []);
 
+  // Dark appearance is disabled: the app always uses the cream theme.
   const setTheme = React.useCallback(
-    (next: Theme) => {
-      setThemeState(next);
+    (_next: Theme) => {
+      setThemeState("light");
       try {
-        window.localStorage.setItem(storageKey, next);
+        window.localStorage.setItem(storageKey, "light");
       } catch {
         // ignore storage failures
       }
@@ -79,7 +79,7 @@ export function ThemeProvider({
     [storageKey],
   );
 
-  const resolvedTheme = theme === "system" ? systemTheme : theme;
+  const resolvedTheme = "light" as const;
 
   const value = React.useMemo(
     () => ({

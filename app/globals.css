@@ -13,59 +13,59 @@
   --forest: #163300;
   --lime: #9fe870;
   --spruce: #054d28;
-  --linen: #e2f6d5;
-  --fog: #e8ebe6;
+  --linen: #e9f2d6;
+  --fog: #f4f1e6;
   --pebble: #868685;
-  --obsidian: #0e0f0c;
+  --obsidian: #141615;
 
-  --background: #ffffff;
+  --background: #fbfaf3;
   --foreground: var(--obsidian);
-  --card: #ffffff;
+  --card: #fffdf7;
   --card-foreground: var(--obsidian);
-  --popover: #ffffff;
+  --popover: #fffdf7;
   --popover-foreground: var(--obsidian);
   --primary: var(--lime);
   --primary-foreground: var(--forest);
   --secondary: var(--linen);
   --secondary-foreground: var(--forest);
   --muted: var(--fog);
-  --muted-foreground: #6a6c6a;
+  --muted-foreground: #6f7168;
   --accent: var(--linen);
   --accent-foreground: var(--forest);
   --destructive: #cb272f;
   --destructive-foreground: #ffffff;
-  --border: #e3e6e0;
-  --input: #cfd3cd;
+  --border: #e2dfd2;
+  --input: #d8d5c8;
   --ring: var(--forest);
   --radius: 0.625rem;
 }
 
+/* No dark appearance: the dark class keeps the same warm cream palette. */
 .dark {
-  /* near-black forest floor: lime sparks, no green wash as background */
-  --obsidian: #f3f5ef;
-  --fog: #1a1d15;
-  --linen: #1e2a16;
-  --pebble: #a3a69c;
+  --obsidian: #141615;
+  --fog: #f4f1e6;
+  --linen: #e9f2d6;
+  --pebble: #868685;
 
-  --background: #0e0f0c;
-  --foreground: #f2f4ec;
-  --card: #16180f;
-  --card-foreground: #f2f4ec;
-  --popover: #16180f;
-  --popover-foreground: #f2f4ec;
+  --background: #fbfaf3;
+  --foreground: var(--obsidian);
+  --card: #fffdf7;
+  --card-foreground: var(--obsidian);
+  --popover: #fffdf7;
+  --popover-foreground: var(--obsidian);
   --primary: var(--lime);
   --primary-foreground: var(--forest);
-  --secondary: #1e2a16;
-  --secondary-foreground: #dff3c8;
-  --muted: #1a1d15;
-  --muted-foreground: #a3a69c;
-  --accent: #22301a;
-  --accent-foreground: #dff3c8;
-  --destructive: #ff7a70;
-  --destructive-foreground: #0e0f0c;
-  --border: #262a20;
-  --input: #333a2c;
-  --ring: var(--lime);
+  --secondary: var(--linen);
+  --secondary-foreground: var(--forest);
+  --muted: var(--fog);
+  --muted-foreground: #6f7168;
+  --accent: var(--linen);
+  --accent-foreground: var(--forest);
+  --destructive: #cb272f;
+  --destructive-foreground: #ffffff;
+  --border: #e2dfd2;
+  --input: #d8d5c8;
+  --ring: var(--forest);
 }
 
 @theme inline {
@@ -222,42 +222,43 @@ h3 {
   letter-spacing: -0.02em;
 }
 
+/* Landing page follows the light, editorial typography of the reference. */
+.landing-page h1 {
+  font-weight: 300 !important;
+  letter-spacing: -0.055em !important;
+}
+
+.landing-page h2 {
+  font-weight: 300 !important;
+  letter-spacing: -0.045em !important;
+}
+
+.landing-page h3 {
+  font-weight: 500 !important;
+  letter-spacing: -0.03em !important;
+}
+
 /* Lime is a fill, never body copy on light surfaces */
 .text-primary {
   color: var(--forest);
 }
 
-/* Dark theme: forest-on-near-black is unreadable, so brand ink flips to lime */
-.dark .text-primary {
-  color: var(--lime);
-}
-
-.dark .border-forest {
-  border-color: color-mix(in srgb, var(--lime) 45%, transparent);
-}
-
-/* Dark theme: forest ink flips to lime wherever it sat on a dark surface */
+/* Cream theme: forest ink stays forest in both appearance modes. */
+.dark .text-primary,
 .dark .text-forest {
-  color: var(--lime);
+  color: var(--forest);
 }
 
 .dark .hover\:text-forest:hover {
-  color: var(--lime);
+  color: var(--forest);
+}
+
+.dark .border-forest {
+  border-color: var(--forest);
 }
 
 .dark .fill-forest {
-  fill: var(--lime);
-}
-
-/* ...except when forest ink sits on a lime fill, where it must stay forest */
-.dark .bg-lime.text-forest,
-.dark .bg-lime .text-forest {
-  color: var(--forest);
-}
-
-.dark .bg-primary.text-forest,
-.dark .bg-primary .text-forest {
-  color: var(--forest);
+  fill: var(--forest);
 }
 
 /* Entrance motion shared by hero + section openers */
@@ -330,9 +331,9 @@ h3 {
   animation: button-pulse 1.5s ease-in-out infinite;
 }
 
-/* Profile dropdown: grows from the trigger with a soft fade — no top slide. */
+/* Profile dropdown: same motion language as the modals — soft scale + fade. */
 @keyframes dropdown-open {
-  from { opacity: 0; transform: translateY(6px) scale(0.97); }
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
@@ -344,14 +345,15 @@ h3 {
 .profile-menu {
   transform-origin: var(--radix-dropdown-menu-content-transform-origin);
   will-change: transform, opacity;
+  transition: none !important;
 }
 
 .profile-menu[data-state="open"] {
-  animation: dropdown-open 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: dropdown-open 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .profile-menu[data-state="closed"] {
-  animation: dropdown-close 140ms cubic-bezier(0.4, 0, 1, 1) both;
+  animation: dropdown-close 160ms cubic-bezier(0.4, 0, 1, 1) both;
 }
 
 /* Smooth transitions for all interactive elements */
