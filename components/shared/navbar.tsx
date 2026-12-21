@@ -139,12 +139,14 @@ export default function Navbar({ user, k }: NavbarProps) {
             value={pathname}
             onChange={(href) => router.push(href)}
             size="sm"
+            height={44}
+            fontSize={14}
+            padding={16}
+            fontWeight={500}
+            letterSpacing="normal"
+            hoverOpacity={1}
             radius={999}
             inset={4}
-            trackColor="#f2f0e4"
-            thumbColor="#d8f26a"
-            textColor="#52603d"
-            activeTextColor="#163300"
             equalSlots={false}
             stretch={65}
             squash={1.5}

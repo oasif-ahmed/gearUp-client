@@ -55,6 +55,15 @@ export type RubberSegmentProps = {
   textColor?: string;
   activeTextColor?: string;
   size?: 'sm' | 'md' | 'lg';
+  height?: number;
+  fontSize?: number;
+  padding?: number;
+  minWidth?: number;
+  idleOpacity?: number;
+  hoverOpacity?: number;
+  fontWeight?: number | string;
+  letterSpacing?: string;
+  textTransform?: 'none' | 'uppercase' | 'lowercase' | 'capitalize';
   radius?: number;
   inset?: number;
   equalSlots?: boolean;
@@ -73,11 +82,20 @@ export default function RubberSegment({
   value,
   defaultValue,
   onChange,
-  trackColor = '#1c1c1e',
-  thumbColor = '#fafafa',
-  textColor = '#fafafa',
-  activeTextColor = '#18181b',
+  trackColor = 'var(--fog)',
+  thumbColor = 'var(--primary)',
+  textColor = 'var(--foreground)',
+  activeTextColor = 'var(--primary-foreground)',
   size = 'md',
+  height,
+  fontSize,
+  padding,
+  minWidth,
+  idleOpacity = 0.7,
+  hoverOpacity = 1,
+  fontWeight = 500,
+  letterSpacing = '-0.015em',
+  textTransform = 'none',
   radius = 13,
   inset = 4,
   equalSlots = true,
@@ -361,10 +379,15 @@ export default function RubberSegment({
         '--rs-radius': `${radius}px`,
         '--rs-inset': `${inset}px`,
         '--rs-thumb-radius': `${thumbRadius}px`,
-        '--rs-h': `${preset.height}px`,
-        '--rs-font': `${preset.font}px`,
-        '--rs-pad': `${preset.pad}px`,
-        '--rs-min': `${preset.min}px`,
+        '--rs-h': `${height ?? preset.height}px`,
+        '--rs-font': `${fontSize ?? preset.font}px`,
+        '--rs-pad': `${padding ?? preset.pad}px`,
+        '--rs-min': `${minWidth ?? preset.min}px`,
+        '--rs-idle': idleOpacity,
+        '--rs-hover': hoverOpacity,
+        '--rs-weight': fontWeight,
+        '--rs-tracking': letterSpacing,
+        '--rs-transform': textTransform,
       } as CSSProperties}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}

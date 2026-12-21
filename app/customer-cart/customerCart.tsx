@@ -609,6 +609,12 @@ export default function CustomerCart({
               setActiveTab(next as "orders" | "cart" | "reviews")
             }
             size="sm"
+            height={40}
+            fontSize={12}
+            padding={16}
+            fontWeight={600}
+            letterSpacing="normal"
+            hoverOpacity={1}
             radius={999}
             inset={4}
             equalSlots={false}

@@ -588,7 +588,16 @@ export default function ProviderDashboard({
               value={activeTab}
               onChange={(next) => setActiveTab(next as "gear" | "orders")}
               size="sm"
-              radius={4}
+              height={40}
+              fontSize={12}
+              padding={16}
+              fontWeight={400}
+              letterSpacing="0.05em"
+              textTransform="uppercase"
+              idleOpacity={1}
+              hoverOpacity={1}
+              trackColor="var(--card)"
+              radius={0}
               inset={4}
               equalSlots={false}
               stretch={70}
