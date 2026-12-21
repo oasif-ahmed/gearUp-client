@@ -2,7 +2,7 @@
 
 import { AnimatePresence } from "framer-motion";
 import AnimatedModal from "@/components/shared/animated-modal";
-import SlidingPill from "@/components/shared/sliding-pill";
+import RubberSegment from "@/components/react-bits/RubberSegment";
 import WakeSlider from "@/components/shared/WakeSlider";
 
 const getFulfillmentProgress = (status?: string) => {
@@ -76,7 +76,6 @@ export default function AdminDashboard({
   const [activeTab, setActiveTab] = useState<
     "users" | "gear" | "rentals" | "categories"
   >("users");
-  const tabContainerRef = useRef<HTMLDivElement>(null);
 
   // Animate list items on tab change
   useEffect(() => {
@@ -185,6 +184,19 @@ export default function AdminDashboard({
   const [newCategoryDesc, setNewCategoryDesc] = useState("");
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [isSubmittingCat, setIsSubmittingCat] = useState(false);
+
+  const suggestedCategories = [
+    { name: "Cameras", description: "Mirrorless, DSLR, and cinema cameras for photo and video production." },
+    { name: "Lenses", description: "Prime, zoom, and specialty lenses for every mount and shoot." },
+    { name: "Audio", description: "Microphones, recorders, mixers, and monitoring for clean sound." },
+    { name: "Lighting & Grip", description: "Lights, stands, modifiers, and grip essentials for shaping scenes." },
+    { name: "Drones", description: "Aerial camera drones and accessories for cinematic overhead shots." },
+    { name: "Tents", description: "Outdoor and event tents for camping, shelter, and on-location setups." },
+    { name: "Camping Gear", description: "Sleeping bags, packs, stoves, and essentials for outdoor adventures." },
+    { name: "Tripods & Supports", description: "Tripods, monopods, gimbals, and rigging support systems." },
+    { name: "Backdrops", description: "Studio backdrops, stands, and surfaces for portraits and product shoots." },
+    { name: "Strength & Training", description: "Dumbbells, benches, and training equipment for fitness sessions." },
+  ];
 
   const handleCreateCategorySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -308,62 +320,46 @@ export default function AdminDashboard({
               </Button>
             )}
 
-            <div
-              ref={tabContainerRef}
-              className="relative flex flex-wrap items-center gap-1.5 rounded-full bg-fog p-1"
-            >
-              <SlidingPill
-                containerRef={tabContainerRef}
-                activeKey={activeTab}
-                className="rounded-full bg-primary"
-              />
-              <button
-                onClick={() => setActiveTab("users")}
-                data-active={activeTab === "users"}
-                className={`relative z-10 rounded-full px-3.5 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
-                  activeTab === "users"
-                    ? "text-primary-foreground font-semibold"
-                    : "text-foreground/70 hover:bg-linen hover:text-forest"
-                }`}
-              >
-                <Users className="h-3.5 w-3.5" /> Users ({userList.length})
-              </button>
-              <button
-                onClick={() => setActiveTab("gear")}
-                data-active={activeTab === "gear"}
-                className={`relative z-10 rounded-full px-3.5 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
-                  activeTab === "gear"
-                    ? "text-primary-foreground font-semibold"
-                    : "text-foreground/70 hover:bg-linen hover:text-forest"
-                }`}
-              >
-                <Package className="h-3.5 w-3.5" /> Gear Directory (
-                {gearList.length})
-              </button>
-              <button
-                onClick={() => setActiveTab("rentals")}
-                data-active={activeTab === "rentals"}
-                className={`relative z-10 rounded-full px-3.5 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
-                  activeTab === "rentals"
-                    ? "text-primary-foreground font-semibold"
-                    : "text-foreground/70 hover:bg-linen hover:text-forest"
-                }`}
-              >
-                <Receipt className="h-3.5 w-3.5" /> Rentals ({rentalList.length})
-              </button>
-              <button
-                onClick={() => setActiveTab("categories")}
-                data-active={activeTab === "categories"}
-                className={`relative z-10 rounded-full px-3.5 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
-                  activeTab === "categories"
-                    ? "text-primary-foreground font-semibold"
-                    : "text-foreground/70 hover:bg-linen hover:text-forest"
-                }`}
-              >
-                <Layers className="h-3.5 w-3.5" /> Categories (
-                {categoryList.length})
-              </button>
-            </div>
+            <RubberSegment
+              aria-label="Admin dashboard sections"
+              className="dashboard-rubber-segment"
+              items={[
+                {
+                  value: "users",
+                  label: `Users (${userList.length})`,
+                  icon: <Users className="h-3.5 w-3.5" />,
+                },
+                {
+                  value: "gear",
+                  label: `Gear Directory (${gearList.length})`,
+                  icon: <Package className="h-3.5 w-3.5" />,
+                },
+                {
+                  value: "rentals",
+                  label: `Rentals (${rentalList.length})`,
+                  icon: <Receipt className="h-3.5 w-3.5" />,
+                },
+                {
+                  value: "categories",
+                  label: `Categories (${categoryList.length})`,
+                  icon: <Layers className="h-3.5 w-3.5" />,
+                },
+              ]}
+              value={activeTab}
+              onChange={(next) =>
+                setActiveTab(
+                  next as "users" | "gear" | "rentals" | "categories",
+                )
+              }
+              size="sm"
+              radius={999}
+              inset={4}
+              equalSlots={false}
+              stretch={70}
+              squash={1.5}
+              speed={0.85}
+              draggable={false}
+            />
           </div>
         </div>
 
@@ -606,6 +602,40 @@ export default function AdminDashboard({
                   onSubmit={handleCreateCategorySubmit}
                   className="space-y-4"
                 >
+                  <div className="space-y-2">
+                    <label className="text-[10px] uppercase text-muted-foreground">
+                      Quick add
+                    </label>
+                    <div className="flex flex-wrap gap-1.5">
+                      {suggestedCategories.map((cat) => {
+                        const exists = categoryList.some(
+                          (c: any) =>
+                            String(c.name || "").toLowerCase() === cat.name.toLowerCase(),
+                        );
+                        return (
+                          <button
+                            key={cat.name}
+                            type="button"
+                            disabled={exists}
+                            onClick={() => {
+                              setNewCategoryName(cat.name);
+                              setNewCategoryDesc(cat.description);
+                            }}
+                            className={`rounded-full border px-2.5 py-1 text-[10px] font-medium transition-colors ${
+                              exists
+                                ? "cursor-not-allowed border-border bg-muted text-muted-foreground opacity-60"
+                                : "border-border bg-background text-foreground hover:border-forest hover:text-forest"
+                            }`}
+                            title={exists ? "Already exists" : `Use ${cat.name}`}
+                          >
+                            {exists ? "✓ " : "+ "}
+                            {cat.name}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
                   <div className="space-y-1">
                     <label className="text-[10px] uppercase text-muted-foreground">
                       Category Name
@@ -975,9 +1005,9 @@ export default function AdminDashboard({
                   height={32}
                   restHeight={8}
                   gap={3}
-                  fillColor="#4d7a2d"
-                  trackColor="#d6dccb"
-                  crestColor="#9fe870"
+                  fillColor="#9fe870"
+                  trackColor="#e3e8da"
+                  crestColor="#b8f28f"
                   showValue
                   formatValue={(v) => `${v}%`}
                   disabled

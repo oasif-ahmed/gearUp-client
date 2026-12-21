@@ -2,6 +2,7 @@
 
 import { AnimatePresence } from "framer-motion";
 import AnimatedModal from "@/components/shared/animated-modal";
+import RubberSegment from "@/components/react-bits/RubberSegment";
 
 import React, {
   useState,
@@ -593,45 +594,36 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
           </h1>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1 rounded-full bg-fog p-1">
-          <button
-            onClick={() => {
+        <div className="flex flex-wrap items-center gap-3">
+          <RubberSegment
+            aria-label="Provider dashboard sections"
+            className="dashboard-rubber-segment"
+            items={[
+              { value: "gear:add", label: "Add Equipment" },
+              {
+                value: "gear:inventory",
+                label: `Active Inventory (${inventory.length})`,
+              },
+              { value: "orders", label: "Rental Invoices & Orders" },
+            ]}
+            value={activeTab === "gear" ? `gear:${gearView}` : "orders"}
+            onChange={(next) => {
+              if (next === "orders") {
+                setActiveTab("orders");
+                return;
+              }
               setActiveTab("gear");
-              setGearView("add");
+              setGearView(next === "gear:add" ? "add" : "inventory");
             }}
-            className={`rounded-full px-3.5 py-2 text-xs font-semibold transition-colors flex items-center gap-1.5 ${
-              activeTab === "gear" && gearView === "add"
-                ? "bg-primary text-primary-foreground font-semibold"
-                : "text-foreground/70 hover:bg-linen hover:text-forest"
-            }`}
-          >
-            Add Equipment
-          </button>
-
-          <button
-            onClick={() => {
-              setActiveTab("gear");
-              setGearView("inventory");
-            }}
-            className={`rounded-full px-3.5 py-2 text-xs font-semibold transition-colors flex items-center gap-1.5 ${
-              activeTab === "gear" && gearView === "inventory"
-                ? "bg-primary text-primary-foreground font-semibold"
-                : "text-foreground/70 hover:bg-linen hover:text-forest"
-            }`}
-          >
-            Active Inventory ({inventory.length})
-          </button>
-
-          <button
-            onClick={() => setActiveTab("orders")}
-            className={`rounded-full px-3.5 py-2 text-xs font-semibold transition-colors flex items-center gap-1.5 ${
-              activeTab === "orders"
-                ? "bg-primary text-primary-foreground font-semibold"
-                : "text-foreground/70 hover:bg-linen hover:text-forest"
-            }`}
-          >
-            Rental Invoices & Orders
-          </button>
+            size="sm"
+            radius={999}
+            inset={4}
+            equalSlots={false}
+            stretch={70}
+            squash={1.5}
+            speed={0.85}
+            draggable={false}
+          />
 
           {/* Hidden link for direct URL navigation */}
           <a href={`/dashboard/provider?id=${currentUserId}`} className="sr-only">

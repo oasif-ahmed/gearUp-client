@@ -2,7 +2,7 @@
 
 import { AnimatePresence } from "framer-motion";
 import AnimatedModal from "@/components/shared/animated-modal";
-import SlidingPill from "@/components/shared/sliding-pill";
+import RubberSegment from "@/components/react-bits/RubberSegment";
 import WakeSlider from "@/components/shared/WakeSlider";
 
 const getFulfillmentProgress = (status?: string) => {
@@ -133,7 +133,6 @@ export default function ProviderDashboard({
   const router = useRouter();
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeTab, setActiveTab] = useState<"gear" | "orders">("gear");
-  const tabContainerRef = useRef<HTMLDivElement>(null);
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -579,39 +578,24 @@ export default function ProviderDashboard({
               </Button>
             )}
 
-            <div
-              ref={tabContainerRef}
-              className="relative flex items-center gap-1 border border-border bg-card p-1"
-            >
-              <SlidingPill
-                containerRef={tabContainerRef}
-                activeKey={activeTab}
-                className="rounded-none bg-primary"
-              />
-              <button
-                onClick={() => setActiveTab("gear")}
-                data-active={activeTab === "gear"}
-                className={`relative z-10 px-4 py-2 text-xs font-mono uppercase tracking-wider rounded-none transition-colors ${
-                  activeTab === "gear"
-                    ? "text-primary-foreground"
-                    : "text-foreground hover:bg-accent"
-                }`}
-              >
-                Gear Inventory
-              </button>
-
-              <button
-                onClick={() => setActiveTab("orders")}
-                data-active={activeTab === "orders"}
-                className={`relative z-10 px-4 py-2 text-xs font-mono uppercase tracking-wider rounded-none transition-colors ${
-                  activeTab === "orders"
-                    ? "text-primary-foreground"
-                    : "text-foreground hover:bg-accent"
-                }`}
-              >
-                Rental Invoices & Orders
-              </button>
-            </div>
+            <RubberSegment
+              aria-label="Provider dashboard sections"
+              className="dashboard-rubber-segment dashboard-rubber-segment--square"
+              items={[
+                { value: "gear", label: "Gear Inventory" },
+                { value: "orders", label: "Rental Invoices & Orders" },
+              ]}
+              value={activeTab}
+              onChange={(next) => setActiveTab(next as "gear" | "orders")}
+              size="sm"
+              radius={4}
+              inset={4}
+              equalSlots={false}
+              stretch={70}
+              squash={1.5}
+              speed={0.85}
+              draggable={false}
+            />
         </div>
       </div>
 
@@ -1373,9 +1357,9 @@ export default function ProviderDashboard({
                   height={32}
                   restHeight={8}
                   gap={3}
-                  fillColor="#4d7a2d"
-                  trackColor="#d6dccb"
-                  crestColor="#9fe870"
+                  fillColor="#9fe870"
+                  trackColor="#e3e8da"
+                  crestColor="#b8f28f"
                   showValue
                   formatValue={(v) => `${v}%`}
                   disabled

@@ -13,6 +13,19 @@ export const getAllGearItems = async () => {
   return res.json();
 }
 
+export const getGearCategories = async () => {
+  const res = await fetch(`${process.env.BACKEND_API_URL}/api/categories`, {
+    cache: "no-store"
+  });
+
+  if(!res.ok) {
+    throw new Error("Failed to fetch gear categories.");
+  }
+
+  const result = await res.json();
+  return result?.data?.categories || result?.data || [];
+}
+
 export const getGearItemById = async (id: string) => {
   const res = await fetch(`${process.env.BACKEND_API_URL}/api/gear/${id}`, {
     cache: "no-store"

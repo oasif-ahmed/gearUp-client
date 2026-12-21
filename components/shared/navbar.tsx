@@ -1,10 +1,10 @@
 
 "use client";
 
-import React, { useState, useEffect, useTransition, useRef } from "react";
+import React, { useState, useEffect, useTransition } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { motion, useReducedMotion } from "framer-motion";
+import { usePathname, useRouter } from "next/navigation";
+import RubberSegment from "@/components/react-bits/RubberSegment";
 import {
   Menu,
   X,
@@ -47,20 +47,7 @@ interface NavbarProps {
 
 export default function Navbar({ user, k }: NavbarProps) {
   const pathname = usePathname();
-  const reduceMotion = useReducedMotion();
-  const navPillRef = useRef<HTMLDivElement>(null);
-  const [pillStyle, setPillStyle] = useState<{ left: number; width: number } | null>(null);
-
-  useEffect(() => {
-    const container = navPillRef.current;
-    if (!container) return;
-    const activeEl = container.querySelector<HTMLElement>('[data-active="true"]');
-    if (activeEl) {
-      setPillStyle({ left: activeEl.offsetLeft, width: activeEl.offsetWidth });
-    } else {
-      setPillStyle(null);
-    }
-  }, [pathname]);
+  const router = useRouter();
 
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -141,47 +128,29 @@ export default function Navbar({ user, k }: NavbarProps) {
         </Link>
 
         {/* Segmented pill navigation */}
-        <div
-          ref={navPillRef}
-          className="relative hidden items-center justify-self-center gap-1 rounded-full bg-fog p-1 md:flex"
-        >
-          {pillStyle && (
-            <motion.span
-              data-modal-animate
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-1 left-0 rounded-full bg-lime"
-              initial={false}
-              animate={{ x: pillStyle.left, width: pillStyle.width }}
-              transition={
-                reduceMotion
-                  ? { duration: 0 }
-                  : {
-                      type: "spring",
-                      stiffness: 320,
-                      damping: 28,
-                      mass: 0.9,
-                    }
-              }
-            />
-          )}
-          {navLinks.map((link) => {
-            const active = isActive(link.href);
-
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                data-active={active}
-                className={`relative z-10 rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                  active
-                    ? "text-forest"
-                    : "text-foreground/70 hover:bg-linen hover:text-forest dark:hover:text-lime"
-                }`}
-              >
-                {link.name}
-              </Link>
-            );
-          })}
+        <div className="hidden justify-self-center md:block">
+          <RubberSegment
+            aria-label="Primary navigation"
+            className="navbar-rubber-segment"
+            items={navLinks.map((link) => ({
+              value: link.href,
+              label: link.name,
+            }))}
+            value={pathname}
+            onChange={(href) => router.push(href)}
+            size="sm"
+            radius={999}
+            inset={4}
+            trackColor="#f2f0e4"
+            thumbColor="#d8f26a"
+            textColor="#52603d"
+            activeTextColor="#163300"
+            equalSlots={false}
+            stretch={65}
+            squash={1.5}
+            speed={0.85}
+            draggable={false}
+          />
         </div>
 
         {/* Actions */}

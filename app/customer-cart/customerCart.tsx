@@ -1,10 +1,10 @@
 "use client";
 
-import { useRef } from "react";
 import { AnimatePresence } from "framer-motion";
 import AnimatedModal from "@/components/shared/animated-modal";
-import SlidingPill from "@/components/shared/sliding-pill";
+import RubberSegment from "@/components/react-bits/RubberSegment";
 import DateWheel from "@/components/shared/DateWheel";
+import WakeSlider from "@/components/shared/WakeSlider";
 
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -71,7 +71,6 @@ export default function CustomerCart({
   const [selectedInvoice, setSelectedInvoice] = useState<any | null>(null);
   const [selectedReview, setSelectedReview] = useState<any | null>(null);
   const [activeTab, setActiveTab] = useState<"orders" | "cart" | "reviews">("orders");
-  const tabContainerRef = useRef<HTMLDivElement>(null);
 
   const [cartItems, setCartItems] = useState<any[]>([]);
 
@@ -582,62 +581,42 @@ export default function CustomerCart({
             </h1>
           </div>
 
-          <div
-            ref={tabContainerRef}
-            className="relative flex items-center gap-2 rounded-full bg-fog p-1"
-          >
-            <SlidingPill
-              containerRef={tabContainerRef}
-              activeKey={activeTab}
-              className="rounded-full bg-primary"
-            />
-            <button
-              onClick={() => setActiveTab("orders")}
-              data-active={activeTab === "orders"}
-              className={`relative z-10 rounded-full px-4 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
-                activeTab === "orders"
-                  ? "text-primary-foreground font-semibold"
-                  : "text-foreground/70 hover:bg-linen hover:text-forest"
-              }`}
-            >
-              <LayoutDashboard className="h-3.5 w-3.5" />
-              Rental Orders ({rentalOrders.length})
-            </button>
-
-            <button
-              onClick={() => setActiveTab("cart")}
-              data-active={activeTab === "cart"}
-              className={`relative z-10 rounded-full px-4 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
-                activeTab === "cart"
-                  ? "text-primary-foreground font-semibold"
-                  : "text-foreground/70 hover:bg-linen hover:text-forest"
-              }`}
-            >
-              <ShoppingCart className="h-3.5 w-3.5" />
-              Cart
-              {cartItems.length > 0 && (
-                <span className="ml-1 px-1.5 py-0.5 bg-lime text-forest text-[10px] font-semibold rounded-full">
-                  {cartItems.reduce(
-                    (sum, item) => sum + Number(item.quantity),
-                    0,
-                  )}
-                </span>
-              )}
-            </button>
-
-            <button
-              onClick={() => setActiveTab("reviews")}
-              data-active={activeTab === "reviews"}
-              className={`relative z-10 rounded-full px-4 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
-                activeTab === "reviews"
-                  ? "text-primary-foreground font-semibold"
-                  : "text-foreground/70 hover:bg-linen hover:text-forest"
-              }`}
-            >
-              <MessageSquare className="h-3.5 w-3.5" />
-              My Reviews ({myReviews.length})
-            </button>
-          </div>
+          <RubberSegment
+            aria-label="Rental portal sections"
+            className="dashboard-rubber-segment"
+            items={[
+              {
+                value: "orders",
+                label: `Rental Orders (${rentalOrders.length})`,
+                icon: <LayoutDashboard className="h-3.5 w-3.5" />,
+              },
+              {
+                value: "cart",
+                label:
+                  cartItems.length > 0
+                    ? `Cart (${cartItems.reduce((sum, item) => sum + Number(item.quantity), 0)})`
+                    : "Cart",
+                icon: <ShoppingCart className="h-3.5 w-3.5" />,
+              },
+              {
+                value: "reviews",
+                label: `My Reviews (${myReviews.length})`,
+                icon: <MessageSquare className="h-3.5 w-3.5" />,
+              },
+            ]}
+            value={activeTab}
+            onChange={(next) =>
+              setActiveTab(next as "orders" | "cart" | "reviews")
+            }
+            size="sm"
+            radius={999}
+            inset={4}
+            equalSlots={false}
+            stretch={70}
+            squash={1.5}
+            speed={0.85}
+            draggable={false}
+          />
         </div>
 
         {/* ====================================== */}
@@ -829,9 +808,21 @@ export default function CustomerCart({
                         </span>
                       </div>
 
-                      <Progress
+                      <WakeSlider
                         value={getStatusStep(order.status)}
-                        className="h-1 rounded-none bg-muted"
+                        min={0}
+                        max={100}
+                        bars={24}
+                        height={28}
+                        restHeight={7}
+                        gap={3}
+                        fillColor="#9fe870"
+                        trackColor="#e3e8da"
+                        crestColor="#b8f28f"
+                        showValue
+                        formatValue={(v) => `${v}%`}
+                        disabled
+                        ariaLabel="Fulfillment Status Progress"
                       />
                     </div>
 
