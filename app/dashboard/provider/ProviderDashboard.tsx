@@ -3,6 +3,16 @@
 import { AnimatePresence } from "framer-motion";
 import AnimatedModal from "@/components/shared/animated-modal";
 import SlidingPill from "@/components/shared/sliding-pill";
+import WakeSlider from "@/components/shared/WakeSlider";
+
+const getFulfillmentProgress = (status?: string) => {
+  const s = (status || "").toUpperCase();
+  if (s === "COMPLETED" || s === "RETURNED") return 100;
+  if (s === "ACTIVE" || s === "SHIPPED" || s === "PICKED_UP") return 75;
+  if (s === "CONFIRMED" || s === "APPROVED") return 45;
+  if (s === "PENDING") return 20;
+  return 0;
+};
 
 import React, {
   useState,
@@ -1326,18 +1336,19 @@ export default function ProviderDashboard({
               </table>
             </div>
 
-            <div className="border-t border-border pt-4 flex justify-between items-center font-mono text-xs">
-              <div className="space-y-0.5">
-                <span className="text-muted-foreground block text-[10px]">
-                  Fulfillment Status:
-                </span>
+            <div className="border-t border-border pt-4 space-y-3 font-mono text-xs">
+              <div className="flex justify-between items-center">
+                <div className="space-y-0.5">
+                  <span className="text-muted-foreground block text-[10px]">
+                    Fulfillment Status:
+                  </span>
 
-                <span className="font-semibold text-foreground uppercase">
-                  {selectedInvoice.status}
-                </span>
-              </div>
+                  <span className="font-semibold text-foreground uppercase">
+                    {selectedInvoice.status}
+                  </span>
+                </div>
 
-              <div className="text-right space-y-1">
+                <div className="text-right space-y-1">
                 <div className="text-muted-foreground">
                   Subtotal: ৳
                   {selectedInvoice.dailyRate * selectedInvoice.totalDays}
@@ -1350,6 +1361,26 @@ export default function ProviderDashboard({
                   ).toLocaleString()}{" "}
                   BDT
                 </div>
+              </div>
+              </div>
+
+              <div className="space-y-1 border border-border bg-fog/40 p-2.5">
+                <WakeSlider
+                  value={getFulfillmentProgress(selectedInvoice.status)}
+                  min={0}
+                  max={100}
+                  bars={24}
+                  height={32}
+                  restHeight={8}
+                  gap={3}
+                  fillColor="#4d7a2d"
+                  trackColor="#d6dccb"
+                  crestColor="#9fe870"
+                  showValue
+                  formatValue={(v) => `${v}%`}
+                  disabled
+                  ariaLabel="Fulfillment Status Progress"
+                />
               </div>
             </div>
 

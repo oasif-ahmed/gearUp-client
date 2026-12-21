@@ -3,6 +3,16 @@
 import { AnimatePresence } from "framer-motion";
 import AnimatedModal from "@/components/shared/animated-modal";
 import SlidingPill from "@/components/shared/sliding-pill";
+import WakeSlider from "@/components/shared/WakeSlider";
+
+const getFulfillmentProgress = (status?: string) => {
+  const s = (status || "").toUpperCase();
+  if (s === "COMPLETED" || s === "RETURNED") return 100;
+  if (s === "ACTIVE" || s === "SHIPPED" || s === "PICKED_UP") return 75;
+  if (s === "CONFIRMED" || s === "APPROVED") return 45;
+  if (s === "PENDING") return 20;
+  return 0;
+};
 
 import React, { useState, useEffect, useRef } from "react";
 import * as animeModule from "animejs";
@@ -950,6 +960,29 @@ export default function AdminDashboard({
                     {selectedRental.status}
                   </Badge>
                 </div>
+              </div>
+
+              <div className="space-y-1.5 border border-border bg-fog/40 p-3">
+                <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                  <span>Fulfillment Progress</span>
+                  <span>{selectedRental.status}</span>
+                </div>
+                <WakeSlider
+                  value={getFulfillmentProgress(selectedRental.status)}
+                  min={0}
+                  max={100}
+                  bars={24}
+                  height={32}
+                  restHeight={8}
+                  gap={3}
+                  fillColor="#4d7a2d"
+                  trackColor="#d6dccb"
+                  crestColor="#9fe870"
+                  showValue
+                  formatValue={(v) => `${v}%`}
+                  disabled
+                  ariaLabel="Fulfillment Status Progress"
+                />
               </div>
 
               {/* Itemized Manifest */}
