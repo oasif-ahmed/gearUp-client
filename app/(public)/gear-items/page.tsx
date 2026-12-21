@@ -4,7 +4,6 @@ import GearFilters from "@/components/gear/gear-filters";
 import Link from "next/link";
 import { Package, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -28,12 +27,9 @@ export default async function GearItemsPage({
 }) {
   const resolvedSearchParams = await searchParams;
 
-  const searchQuery = paramValue(resolvedSearchParams, "search").toLowerCase();
+  const searchParam = paramValue(resolvedSearchParams, "search");
+  const searchQuery = searchParam.toLowerCase();
   const categoryFilter = paramValue(resolvedSearchParams, "category");
-  const brandFilter = paramValue(resolvedSearchParams, "brand");
-  const conditionFilter = paramValue(resolvedSearchParams, "condition");
-  const statusFilter = paramValue(resolvedSearchParams, "status") || "ALL";
-  const sortBy = paramValue(resolvedSearchParams, "sort") || "default";
 
   let gearItems = [];
   let categories: any[] = [];
@@ -62,23 +58,8 @@ export default async function GearItemsPage({
     ),
   ).sort((a: any, b: any) => String(a).localeCompare(String(b)));
 
-  const brandNames = Array.from(
-    new Set(gearItems.map((item: any) => item.brand).filter(Boolean)),
-  ).sort((a: any, b: any) => String(a).localeCompare(String(b)));
-
-  const conditionNames = Array.from(
-    new Set(
-      gearItems
-        .map((item: any) => item.condition)
-        .filter(Boolean)
-        .map((condition: string) =>
-          condition.charAt(0).toUpperCase() + condition.slice(1).toLowerCase(),
-        ),
-    ),
-  ).sort((a: any, b: any) => String(a).localeCompare(String(b)));
-
-  // Filtering Logic
-  let filteredItems = gearItems.filter((item: any) => {
+  // Simple, URL-backed filtering: keyword + category.
+  const filteredItems = gearItems.filter((item: any) => {
     const itemCategory =
       typeof item.category === "object" ? item.category?.name : item.category;
 
@@ -87,66 +68,14 @@ export default async function GearItemsPage({
       item.name?.toLowerCase().includes(searchQuery) ||
       item.description?.toLowerCase().includes(searchQuery) ||
       String(itemCategory || "").toLowerCase().includes(searchQuery) ||
-      String(item.brand || "").toLowerCase().includes(searchQuery) ||
-      item.location?.toLowerCase().includes(searchQuery);
+      String(item.brand || "").toLowerCase().includes(searchQuery);
 
     const matchesCategory =
       !categoryFilter ||
       String(itemCategory || "").toLowerCase() === categoryFilter.toLowerCase();
 
-    const matchesBrand =
-      !brandFilter ||
-      String(item.brand || "").toLowerCase() === brandFilter.toLowerCase();
-
-    const matchesCondition =
-      !conditionFilter ||
-      String(item.condition || "").toLowerCase() === conditionFilter.toLowerCase();
-
-    const matchesStatus =
-      statusFilter === "ALL" ||
-      (statusFilter === "AVAILABLE" && item.isAvailable) ||
-      (statusFilter === "RENTED" && !item.isAvailable);
-
-    return (
-      matchesSearch &&
-      matchesCategory &&
-      matchesBrand &&
-      matchesCondition &&
-      matchesStatus
-    );
+    return matchesSearch && matchesCategory;
   });
-
-  // Sorting Logic
-  if (sortBy === "price-low") {
-    filteredItems.sort(
-      (a: any, b: any) =>
-        Number(a.pricePerDay || 0) - Number(b.pricePerDay || 0),
-    );
-  } else if (sortBy === "price-high") {
-    filteredItems.sort(
-      (a: any, b: any) =>
-        Number(b.pricePerDay || 0) - Number(a.pricePerDay || 0),
-    );
-  } else if (sortBy === "newest") {
-    filteredItems.sort(
-      (a: any, b: any) =>
-        new Date(b.createdAt || 0).getTime() -
-        new Date(a.createdAt || 0).getTime(),
-    );
-  } else if (sortBy === "name") {
-    filteredItems.sort((a: any, b: any) =>
-      String(a.name || "").localeCompare(String(b.name || "")),
-    );
-  }
-
-  const activeLabels = [
-    searchQuery ? `Keyword: “${searchQuery}”` : "",
-    categoryFilter ? `Category: ${categoryFilter}` : "",
-    brandFilter ? `Brand: ${brandFilter}` : "",
-    conditionFilter ? `Condition: ${conditionFilter}` : "",
-    statusFilter !== "ALL" ? `Status: ${statusFilter}` : "",
-    sortBy !== "default" ? `Sort: ${sortBy}` : "",
-  ].filter(Boolean);
 
   return (
     <div className="min-h-screen w-full bg-background text-foreground selection:bg-lime selection:text-forest">
@@ -186,44 +115,13 @@ export default async function GearItemsPage({
         </div>
 
         <GearFilters
+          key={`${searchParam}-${categoryFilter}`}
           categories={categoryNames as string[]}
-          brands={brandNames as string[]}
-          conditions={conditionNames as string[]}
           initial={{
-            search: searchQuery,
+            search: searchParam,
             category: categoryFilter,
-            brand: brandFilter,
-            condition: conditionFilter,
-            status: statusFilter,
-            sort: sortBy,
           }}
         />
-
-        {/* Active Filter Badges */}
-        {activeLabels.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-muted-foreground">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.12em]">
-              Active
-            </span>
-
-            {activeLabels.map((label) => (
-              <Badge
-                key={label}
-                variant="outline"
-                className="bg-card text-[10px] font-medium"
-              >
-                {label}
-              </Badge>
-            ))}
-
-            <Link
-              href="/gear-items"
-              className="ml-1 text-[11px] font-medium text-forest underline underline-offset-4"
-            >
-              Clear filters
-            </Link>
-          </div>
-        )}
 
         {/* Gear Grid Results */}
         {filteredItems.length > 0 ? (
@@ -248,13 +146,13 @@ export default async function GearItemsPage({
             <h3 className="text-lg text-foreground">No equipment found</h3>
 
             <p className="mx-auto max-w-sm text-sm leading-relaxed text-muted-foreground">
-              We couldn&apos;t find any items matching your search. Try
-              adjusting your keywords or filters.
+              We couldn&apos;t find any items matching your search. Try another
+              keyword or category.
             </p>
 
             <div className="pt-2">
               <Button asChild className="h-10 px-5 text-sm font-semibold">
-                <Link href="/gear-items">Reset all filters</Link>
+                <Link href="/gear-items">Clear search</Link>
               </Button>
             </div>
           </div>

@@ -20,6 +20,7 @@ import LandingFaq from "@/components/landing/landing-faq";
 import AnimatedStat from "@/components/landing/animated-stat";
 import AgentRelay from "@/components/landing/AgentRelay";
 import SourceStack from "@/components/landing/SourceStack";
+import HeroActions from "@/components/landing/hero-actions";
 
 export const dynamic = "force-dynamic";
 
@@ -232,15 +233,7 @@ export default function PublicHome() {
               </p>
             </Reveal>
             <Reveal delay={0.14}>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <Link href="/gear-items" className={primaryButton}>
-                  Browse the catalog
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link href="#services" className={secondaryButton}>
-                  Explore our services
-                </Link>
-              </div>
+              <HeroActions />
             </Reveal>
             <Reveal delay={0.2}>
               <div className="pt-1">
