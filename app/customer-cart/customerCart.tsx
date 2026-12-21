@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { AnimatePresence } from "framer-motion";
 import AnimatedModal from "@/components/shared/animated-modal";
 import SlidingPill from "@/components/shared/sliding-pill";
+import TimeWheel from "@/components/shared/TimeWheel";
 
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -1048,6 +1049,26 @@ export default function CustomerCart({
                           onChange={(e) => setGlobalEndDate(e.target.value)}
                           className="h-9 text-xs rounded-none border-border bg-card"
                         />
+                      </div>
+
+                      <div className="space-y-1.5 pt-1">
+                        <label className="text-[10px] uppercase text-muted-foreground block">
+                          Preferred Pickup Time
+                        </label>
+                        <div className="flex justify-center">
+                          <TimeWheel
+                            defaultValue="09:41"
+                            format="12h"
+                            minuteStep={5}
+                            visibleRows={3}
+                            rowHeight={34}
+                            fontSize={18}
+                            surfaceColor="var(--fog)"
+                            selectionColor="var(--card)"
+                            inkColor="var(--foreground)"
+                            ariaLabel="Preferred Pickup Time"
+                          />
+                        </div>
                       </div>
                     </div>
 
