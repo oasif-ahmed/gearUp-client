@@ -1,7 +1,9 @@
 "use client";
 
+import { useRef } from "react";
 import { AnimatePresence } from "framer-motion";
 import AnimatedModal from "@/components/shared/animated-modal";
+import SlidingPill from "@/components/shared/sliding-pill";
 
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -68,6 +70,7 @@ export default function CustomerCart({
   const [selectedInvoice, setSelectedInvoice] = useState<any | null>(null);
   const [selectedReview, setSelectedReview] = useState<any | null>(null);
   const [activeTab, setActiveTab] = useState<"orders" | "cart" | "reviews">("orders");
+  const tabContainerRef = useRef<HTMLDivElement>(null);
 
   const [cartItems, setCartItems] = useState<any[]>([]);
 
@@ -578,12 +581,21 @@ export default function CustomerCart({
             </h1>
           </div>
 
-          <div className="flex items-center gap-2 rounded-full bg-fog p-1">
+          <div
+            ref={tabContainerRef}
+            className="relative flex items-center gap-2 rounded-full bg-fog p-1"
+          >
+            <SlidingPill
+              containerRef={tabContainerRef}
+              activeKey={activeTab}
+              className="rounded-full bg-primary"
+            />
             <button
               onClick={() => setActiveTab("orders")}
-              className={`rounded-full px-4 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
+              data-active={activeTab === "orders"}
+              className={`relative z-10 rounded-full px-4 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
                 activeTab === "orders"
-                  ? "bg-primary text-primary-foreground font-semibold"
+                  ? "text-primary-foreground font-semibold"
                   : "text-foreground/70 hover:bg-linen hover:text-forest"
               }`}
             >
@@ -593,9 +605,10 @@ export default function CustomerCart({
 
             <button
               onClick={() => setActiveTab("cart")}
-              className={`rounded-full px-4 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
+              data-active={activeTab === "cart"}
+              className={`relative z-10 rounded-full px-4 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
                 activeTab === "cart"
-                  ? "bg-primary text-primary-foreground font-semibold"
+                  ? "text-primary-foreground font-semibold"
                   : "text-foreground/70 hover:bg-linen hover:text-forest"
               }`}
             >
@@ -613,9 +626,10 @@ export default function CustomerCart({
 
             <button
               onClick={() => setActiveTab("reviews")}
-              className={`rounded-full px-4 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
+              data-active={activeTab === "reviews"}
+              className={`relative z-10 rounded-full px-4 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
                 activeTab === "reviews"
-                  ? "bg-primary text-primary-foreground font-semibold"
+                  ? "text-primary-foreground font-semibold"
                   : "text-foreground/70 hover:bg-linen hover:text-forest"
               }`}
             >

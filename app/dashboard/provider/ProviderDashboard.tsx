@@ -1,7 +1,9 @@
 "use client";
 
+import { useRef } from "react";
 import { AnimatePresence } from "framer-motion";
 import AnimatedModal from "@/components/shared/animated-modal";
+import SlidingPill from "@/components/shared/sliding-pill";
 
 import React, {
   useState,
@@ -122,6 +124,7 @@ export default function ProviderDashboard({
   const router = useRouter();
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeTab, setActiveTab] = useState<"gear" | "orders">("gear");
+  const tabContainerRef = useRef<HTMLDivElement>(null);
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -567,27 +570,39 @@ export default function ProviderDashboard({
               </Button>
             )}
 
-            <button
-              onClick={() => setActiveTab("gear")}
-            className={`px-4 py-2 text-xs font-mono uppercase tracking-wider rounded-none border transition-colors ${
-              activeTab === "gear"
-                ? "bg-primary text-primary-foreground border-primary"
-                : "bg-card text-foreground border-border hover:bg-accent"
-            }`}
-          >
-            Gear Inventory
-          </button>
+            <div
+              ref={tabContainerRef}
+              className="relative flex items-center gap-1 border border-border bg-card p-1"
+            >
+              <SlidingPill
+                containerRef={tabContainerRef}
+                activeKey={activeTab}
+                className="rounded-none bg-primary"
+              />
+              <button
+                onClick={() => setActiveTab("gear")}
+                data-active={activeTab === "gear"}
+                className={`relative z-10 px-4 py-2 text-xs font-mono uppercase tracking-wider rounded-none transition-colors ${
+                  activeTab === "gear"
+                    ? "text-primary-foreground"
+                    : "text-foreground hover:bg-accent"
+                }`}
+              >
+                Gear Inventory
+              </button>
 
-          <button
-            onClick={() => setActiveTab("orders")}
-            className={`px-4 py-2 text-xs font-mono uppercase tracking-wider rounded-none border transition-colors ${
-              activeTab === "orders"
-                ? "bg-primary text-primary-foreground border-primary"
-                : "bg-card text-foreground border-border hover:bg-accent"
-            }`}
-          >
-            Rental Invoices & Orders
-          </button>
+              <button
+                onClick={() => setActiveTab("orders")}
+                data-active={activeTab === "orders"}
+                className={`relative z-10 px-4 py-2 text-xs font-mono uppercase tracking-wider rounded-none transition-colors ${
+                  activeTab === "orders"
+                    ? "text-primary-foreground"
+                    : "text-foreground hover:bg-accent"
+                }`}
+              >
+                Rental Invoices & Orders
+              </button>
+            </div>
         </div>
       </div>
 

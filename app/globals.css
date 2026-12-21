@@ -222,21 +222,7 @@ h3 {
   letter-spacing: -0.02em;
 }
 
-/* Landing page follows the light, editorial typography of the reference. */
-.landing-page h1 {
-  font-weight: 300 !important;
-  letter-spacing: -0.055em !important;
-}
 
-.landing-page h2 {
-  font-weight: 300 !important;
-  letter-spacing: -0.045em !important;
-}
-
-.landing-page h3 {
-  font-weight: 500 !important;
-  letter-spacing: -0.03em !important;
-}
 
 
 /* Lime is a fill, never body copy on light surfaces */

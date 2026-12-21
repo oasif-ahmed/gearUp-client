@@ -1,7 +1,9 @@
 "use client";
 
+import { useRef } from "react";
 import { AnimatePresence } from "framer-motion";
 import AnimatedModal from "@/components/shared/animated-modal";
+import SlidingPill from "@/components/shared/sliding-pill";
 
 import React, { useState, useEffect, useRef } from "react";
 import * as animeModule from "animejs";
@@ -65,6 +67,7 @@ export default function AdminDashboard({
   const [activeTab, setActiveTab] = useState<
     "users" | "gear" | "rentals" | "categories"
   >("users");
+  const tabContainerRef = useRef<HTMLDivElement>(null);
 
   // Animate list items on tab change
   useEffect(() => {
@@ -296,48 +299,62 @@ export default function AdminDashboard({
               </Button>
             )}
 
-            <button
-              onClick={() => setActiveTab("users")}
-              className={`rounded-full px-3.5 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
-                activeTab === "users"
-                  ? "bg-primary text-primary-foreground font-semibold"
-                  : "text-foreground/70 hover:bg-linen hover:text-forest"
-              }`}
+            <div
+              ref={tabContainerRef}
+              className="relative flex flex-wrap items-center gap-1.5 rounded-full bg-fog p-1"
             >
-              <Users className="h-3.5 w-3.5" /> Users ({userList.length})
-            </button>
-            <button
-              onClick={() => setActiveTab("gear")}
-              className={`rounded-full px-3.5 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
-                activeTab === "gear"
-                  ? "bg-primary text-primary-foreground font-semibold"
-                  : "text-foreground/70 hover:bg-linen hover:text-forest"
-              }`}
-            >
-              <Package className="h-3.5 w-3.5" /> Gear Directory (
-              {gearList.length})
-            </button>
-            <button
-              onClick={() => setActiveTab("rentals")}
-              className={`rounded-full px-3.5 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
-                activeTab === "rentals"
-                  ? "bg-primary text-primary-foreground font-semibold"
-                  : "text-foreground/70 hover:bg-linen hover:text-forest"
-              }`}
-            >
-              <Receipt className="h-3.5 w-3.5" /> Rentals ({rentalList.length})
-            </button>
-            <button
-              onClick={() => setActiveTab("categories")}
-              className={`rounded-full px-3.5 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
-                activeTab === "categories"
-                  ? "bg-primary text-primary-foreground font-semibold"
-                  : "text-foreground/70 hover:bg-linen hover:text-forest"
-              }`}
-            >
-              <Layers className="h-3.5 w-3.5" /> Categories (
-              {categoryList.length})
-            </button>
+              <SlidingPill
+                containerRef={tabContainerRef}
+                activeKey={activeTab}
+                className="rounded-full bg-primary"
+              />
+              <button
+                onClick={() => setActiveTab("users")}
+                data-active={activeTab === "users"}
+                className={`relative z-10 rounded-full px-3.5 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
+                  activeTab === "users"
+                    ? "text-primary-foreground font-semibold"
+                    : "text-foreground/70 hover:bg-linen hover:text-forest"
+                }`}
+              >
+                <Users className="h-3.5 w-3.5" /> Users ({userList.length})
+              </button>
+              <button
+                onClick={() => setActiveTab("gear")}
+                data-active={activeTab === "gear"}
+                className={`relative z-10 rounded-full px-3.5 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
+                  activeTab === "gear"
+                    ? "text-primary-foreground font-semibold"
+                    : "text-foreground/70 hover:bg-linen hover:text-forest"
+                }`}
+              >
+                <Package className="h-3.5 w-3.5" /> Gear Directory (
+                {gearList.length})
+              </button>
+              <button
+                onClick={() => setActiveTab("rentals")}
+                data-active={activeTab === "rentals"}
+                className={`relative z-10 rounded-full px-3.5 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
+                  activeTab === "rentals"
+                    ? "text-primary-foreground font-semibold"
+                    : "text-foreground/70 hover:bg-linen hover:text-forest"
+                }`}
+              >
+                <Receipt className="h-3.5 w-3.5" /> Rentals ({rentalList.length})
+              </button>
+              <button
+                onClick={() => setActiveTab("categories")}
+                data-active={activeTab === "categories"}
+                className={`relative z-10 rounded-full px-3.5 py-2 text-xs font-semibold tracking-normal transition-colors flex items-center gap-1.5 ${
+                  activeTab === "categories"
+                    ? "text-primary-foreground font-semibold"
+                    : "text-foreground/70 hover:bg-linen hover:text-forest"
+                }`}
+              >
+                <Layers className="h-3.5 w-3.5" /> Categories (
+                {categoryList.length})
+              </button>
+            </div>
           </div>
         </div>
 

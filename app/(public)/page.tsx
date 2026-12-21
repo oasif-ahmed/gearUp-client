@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import Reveal from "@/components/shared/reveal";
 import LandingFaq from "@/components/landing/landing-faq";
+import AnimatedStat from "@/components/landing/animated-stat";
 
 export const dynamic = "force-dynamic";
 
@@ -27,7 +28,7 @@ const secondaryButton =
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#141615]/55">
+    <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
       {children}
     </p>
   );
@@ -52,12 +53,12 @@ function SectionTitle({
         }`}
       >
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h2 className="text-[clamp(2.1rem,4vw,3.25rem)] font-light leading-[1.08] tracking-[-0.045em] text-[#141615]">
+        <h2 className="text-3xl font-bold leading-[0.98] tracking-tight text-foreground sm:text-5xl">
           {title}
         </h2>
         {sub && (
           <p
-            className={`text-base leading-relaxed text-[#141615]/60 ${
+            className={`text-base leading-relaxed text-muted-foreground sm:text-lg ${
               align === "center" ? "mx-auto max-w-xl" : "max-w-xl"
             }`}
           >
@@ -217,13 +218,12 @@ export default function PublicHome() {
         <div className="mx-auto grid max-w-[1200px] items-center gap-14 px-6 pb-20 pt-14 sm:px-8 lg:grid-cols-2 lg:pb-28 lg:pt-20">
           <div className="space-y-8">
             <Reveal>
-              <Eyebrow>Professional gear rental, made human</Eyebrow>
-              <h1 className="max-w-[13ch] text-[clamp(2.9rem,5.4vw,4.6rem)] font-light leading-[1.02] tracking-[-0.055em] text-[#141615]">
+              <h1 className="max-w-3xl text-4xl leading-[0.98] text-foreground sm:text-6xl">
                 Feel ready for every shoot.
               </h1>
             </Reveal>
             <Reveal delay={0.08}>
-              <p className="max-w-lg text-lg leading-relaxed text-[#141615]/60">
+              <p className="max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
                 Professional equipment with clear pricing, verified providers,
                 and a calmer rental from browse to wrap. Built for creators,
                 studios, and teams who cannot afford downtime.
@@ -241,15 +241,38 @@ export default function PublicHome() {
               </div>
             </Reveal>
             <Reveal delay={0.2}>
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#141615]/55">
-                <span className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[#4d7a2d]" />
-                  Inspected before every rental
-                </span>
-                <span className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[#4d7a2d]" />
-                  Published day rates
-                </span>
+              <div className="space-y-3 pt-1">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                  Working with top brands
+                </p>
+                <div className="flex flex-wrap items-center gap-7 text-muted-foreground/60">
+                  {/* Nike */}
+                  <svg
+                    aria-label="Nike"
+                    viewBox="0 0 64 24"
+                    className="h-5 w-auto fill-current"
+                  >
+                    <path d="M16.4 20.6c-4.2 1.8-8.1 1.7-10.7-.5-2.9-2.4-2.8-6.9.2-11.5C7.6 6 9.8 3.6 12 1.5c-1.4 2.8-2.3 5.5-2.1 7.8.3 3.1 2.7 4.6 6.8 4.1 2.4-.3 5.3-1.1 8.5-2L61 1.8 16.4 20.6z" />
+                  </svg>
+                  {/* Adidas */}
+                  <svg
+                    aria-label="Adidas"
+                    viewBox="0 0 48 32"
+                    className="h-5 w-auto fill-current"
+                  >
+                    <polygon points="10,28 16,28 10,17 4,20" />
+                    <polygon points="20,28 26,28 17,11 11,14" />
+                    <polygon points="30,28 36,28 24,5 18,8" />
+                  </svg>
+                  {/* Puma */}
+                  <svg
+                    aria-label="Puma"
+                    viewBox="0 0 72 24"
+                    className="h-5 w-auto fill-current"
+                  >
+                    <path d="M51.5 5.2c1.2-1.4 2.8-2.2 4.3-2.1.7 0 1.3.3 1.7.8.8.1 1.8-.3 2.7-.9-.2.8-.8 1.5-1.6 1.8.6.5.9 1.3.8 2.2-.2 1.5-1.3 2.8-2.7 3.3l-1.4.5c-1.4.5-2.4 1.6-2.7 3l-.7 3.4c-.2.9-1 1.5-1.9 1.5h-1.8c.4-1.2.9-2.8 1.2-4.3l-5.7 1.3c-2.6.6-5.2.9-7.9.9-2.2 0-4.3-.3-6.4-.8l-5.2 3.2c-.8.5-1.8.4-2.5-.2l3.8-3.8c-2.8-1-5.5-1.7-8.4-1.8-2.1-.1-4.2.3-6.2 1.1L7 16.3c-.7.3-1.5-.2-1.5-1 0-.5.3-.9.8-1.1l3.6-1.4c2.8-1.1 5.9-1.4 8.9-.9l7.7 1.3c3.5.6 7 .3 10.4-.8l6.8-2.3c2.8-1 5.3-2.6 7.8-4.9z" />
+                  </svg>
+                </div>
               </div>
             </Reveal>
           </div>
@@ -307,15 +330,19 @@ export default function PublicHome() {
       <section className="border-y border-[#141615]/10 bg-[#fbfaf3]">
         <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-y-8 px-6 py-8 sm:px-8 md:grid-cols-4">
           {[
-            { value: "4.9/5", label: "Average gear rating" },
-            { value: "500+", label: "Creators served" },
-            { value: "98%", label: "On-time returns" },
-            { value: "24 hrs", label: "Emergency dispatch" },
+            { target: 4.9, decimals: 1, suffix: "/5", label: "Average gear rating" },
+            { target: 500, decimals: 0, suffix: "+", label: "Creators served" },
+            { target: 98, decimals: 0, suffix: "%", label: "On-time returns" },
+            { target: 24, decimals: 0, suffix: " hrs", label: "Emergency dispatch" },
           ].map((stat, i) => (
             <Reveal key={stat.label} delay={i * 0.06}>
               <div className="text-center md:text-left">
                 <p className="text-2xl font-medium tracking-[-0.04em] text-[#141615] sm:text-3xl">
-                  {stat.value}
+                  <AnimatedStat
+                    target={stat.target}
+                    decimals={stat.decimals}
+                    suffix={stat.suffix}
+                  />
                 </p>
                 <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#141615]/45">
                   {stat.label}
@@ -462,7 +489,7 @@ export default function PublicHome() {
       <section className="bg-[#fbfaf3] pb-28 pt-4">
         <div className="mx-auto max-w-[1200px] px-6 sm:px-8">
           <Reveal>
-            <blockquote className="max-w-4xl text-[clamp(1.7rem,3.6vw,3rem)] font-light leading-[1.18] tracking-[-0.04em] text-[#141615]">
+            <blockquote className="max-w-4xl text-2xl leading-[1.15] text-foreground sm:text-4xl">
               “Rental gear should feel clear, reliable, and never rushed.”
             </blockquote>
           </Reveal>
@@ -554,7 +581,7 @@ export default function PublicHome() {
                   <Star key={i} className="h-4 w-4 fill-current" />
                 ))}
               </div>
-              <blockquote className="mt-6 max-w-3xl text-[clamp(1.35rem,2.6vw,2rem)] font-light leading-[1.3] tracking-[-0.035em]">
+              <blockquote className="mt-6 max-w-3xl text-xl leading-[1.25] text-foreground sm:text-3xl">
                 “I had not rented production gear in years and was bracing for a
                 complicated process. Instead I got every inclusion explained,
                 the full cost before anything started, and a kit that worked
@@ -735,7 +762,7 @@ export default function PublicHome() {
               <Sparkles className="h-4 w-4" />
               Ready when you are
             </p>
-            <h2 className="mx-auto max-w-2xl text-[clamp(2rem,4vw,3.2rem)] font-light leading-[1.08] tracking-[-0.045em]">
+            <h2 className="mx-auto max-w-2xl text-3xl font-bold leading-[0.98] tracking-tight sm:text-5xl">
               Your next project starts with one easy rental.
             </h2>
             <p className="mx-auto mt-5 max-w-lg text-sm leading-relaxed text-white/55">
