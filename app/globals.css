@@ -343,10 +343,14 @@ h3 {
   to { opacity: 0; transform: translateY(4px) scale(0.98); }
 }
 
+[data-radix-popper-content-wrapper],
+.profile-menu {
+  transition: none !important;
+}
+
 .profile-menu {
   transform-origin: var(--radix-dropdown-menu-content-transform-origin);
   will-change: transform, opacity;
-  transition: none !important;
 }
 
 .profile-menu[data-state="open"] {
