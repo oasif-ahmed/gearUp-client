@@ -1,6 +1,5 @@
 "use client";
 
-import { useRef } from "react";
 import { AnimatePresence } from "framer-motion";
 import AnimatedModal from "@/components/shared/animated-modal";
 import SlidingPill from "@/components/shared/sliding-pill";
