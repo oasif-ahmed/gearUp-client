@@ -224,6 +224,7 @@ export default function AgentRelay({
               className="agent-relay__option"
               style={{ ...styleFor(a), height }}
               onClick={() => choose(a)}
+              onMouseEnter={() => choose(a)}
               onKeyDown={(e) => {
                 const keys = ['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft', 'Home', 'End'];
                 if (!keys.includes(e.key)) return;
