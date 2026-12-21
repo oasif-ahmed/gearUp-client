@@ -31,6 +31,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { toast } from "sonner";
+import PeekRating from "@/components/react-bits/PeekRating";
 
 export default function GearDetailsClient({
   gearItem,
@@ -482,21 +483,28 @@ export default function GearDetailsClient({
           <form onSubmit={handleReviewSubmit} className="space-y-4 rounded-[10px] bg-fog p-5 sm:p-6">
             <h3 className="text-base font-semibold text-foreground">Write an equipment review</h3>
 
-            <div className="flex items-center gap-3 text-sm">
-              <span className="text-xs font-medium uppercase tracking-[0.1em] text-muted-foreground">
+            <div className="flex items-end gap-3 text-sm">
+              <span className="pb-1 text-xs font-medium uppercase tracking-[0.1em] text-muted-foreground">
                 Rating
               </span>
-              <select
+              <PeekRating
                 value={rating}
-                onChange={(e) => setRating(Number(e.target.value))}
-                className="rounded-lg border border-border bg-card px-3 py-2 text-sm"
-              >
-                <option value={5}>5 Stars (Exceptional)</option>
-                <option value={4}>4 Stars (Very Good)</option>
-                <option value={3}>3 Stars (Average)</option>
-                <option value={2}>2 Stars (Subpar)</option>
-                <option value={1}>1 Star (Poor)</option>
-              </select>
+                onChange={setRating}
+                count={5}
+                shape="star"
+                labels={["Poor", "Fair", "Good", "Great", "Superb"]}
+                activeColor="#163300"
+                idleColor="#868685"
+                tipColor="#163300"
+                tipTextColor="#fbfaf3"
+                size={28}
+                lift={7}
+                magnify={1.15}
+                popScale={1.3}
+                showTip
+                allowClear={false}
+                ariaLabel="Your rating"
+              />
             </div>
 
             <div className="space-y-1">
@@ -575,21 +583,28 @@ export default function GearDetailsClient({
                     {/* Inline Edit Mode Form */}
                     {isEditing ? (
                       <div className="mt-2 space-y-3 rounded-lg border border-border bg-fog p-4">
-                        <div className="flex items-center gap-2">
-                          <span className="text-[10px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                        <div className="flex items-end gap-2">
+                          <span className="pb-1 text-[10px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
                             Rating
                           </span>
-                          <select
+                          <PeekRating
                             value={editRating}
-                            onChange={(e) => setEditRating(Number(e.target.value))}
-                            className="rounded-lg border border-border bg-card px-2 py-1.5 text-sm"
-                          >
-                            <option value={5}>5 Stars</option>
-                            <option value={4}>4 Stars</option>
-                            <option value={3}>3 Stars</option>
-                            <option value={2}>2 Stars</option>
-                            <option value={1}>1 Star</option>
-                          </select>
+                            onChange={setEditRating}
+                            count={5}
+                            shape="star"
+                            labels={["Poor", "Fair", "Good", "Great", "Superb"]}
+                            activeColor="#163300"
+                            idleColor="#868685"
+                            tipColor="#163300"
+                            tipTextColor="#fbfaf3"
+                            size={24}
+                            lift={6}
+                            magnify={1.15}
+                            popScale={1.3}
+                            showTip
+                            allowClear={false}
+                            ariaLabel="Edit rating"
+                          />
                         </div>
 
                         <textarea
