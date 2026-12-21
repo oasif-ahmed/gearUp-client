@@ -181,7 +181,7 @@ export default function Navbar({ user, k }: NavbarProps) {
               </Button>
             </>
           ) : (
-            <DropdownMenu>
+            <DropdownMenu modal={false}>
               <DropdownMenuTrigger asChild>
                 <Button
                   variant="ghost"
