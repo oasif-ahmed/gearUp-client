@@ -1,15 +1,8 @@
 import Link from "next/link";
-import Image from "next/image";
 import {
   ArrowRight,
-  ArrowUpRight,
-  Camera,
   Check,
   CheckCircle2,
-  Clock,
-  Dumbbell,
-  Lightbulb,
-  Mic2,
   ShieldCheck,
   Sparkles,
   Star,
@@ -21,6 +14,7 @@ import AnimatedStat from "@/components/landing/animated-stat";
 import AgentRelay from "@/components/landing/AgentRelay";
 import SourceStack from "@/components/landing/SourceStack";
 import HeroActions from "@/components/landing/hero-actions";
+import GearBento from "@/components/landing/gear-bento";
 
 export const dynamic = "force-dynamic";
 
@@ -74,61 +68,6 @@ function SectionTitle({
 }
 
 export default function PublicHome() {
-  const services = [
-    {
-      n: "01",
-      Icon: Camera,
-      title: "Cameras & cinema",
-      body: "Mirrorless bodies, cinema cameras, and complete production kits with lenses and media included.",
-      popular: [
-        "Sony FX6 cinema kit",
-        "Canon C70 body",
-        "24–70mm f/2.8 lens",
-        "DJI RS4 gimbal",
-        "Atomos Ninja monitor",
-      ],
-    },
-    {
-      n: "02",
-      Icon: Mic2,
-      title: "Audio & studio",
-      body: "Field recorders, microphones, monitors, and interfaces for clean sound in any environment.",
-      popular: [
-        "Sennheiser MKH 416",
-        "Rode Wireless GO II",
-        "Zoom F6 recorder",
-        "Shure SM7B",
-        "Genelec studio monitors",
-      ],
-    },
-    {
-      n: "03",
-      Icon: Lightbulb,
-      title: "Lighting & grip",
-      body: "LED panels, strobes, stands, and modifiers to shape the light exactly how you need it.",
-      popular: [
-        "Aputure 600d Pro",
-        "Nanlite Forza 300",
-        "C-stand kit",
-        "Softbox & diffusion set",
-        "Slider & dolly",
-      ],
-    },
-    {
-      n: "04",
-      Icon: Dumbbell,
-      title: "Strength & training",
-      body: "Adjustable dumbbells, benches, and training equipment for shoots, events, and studios.",
-      popular: [
-        "Adjustable dumbbell set",
-        "Flat / incline bench",
-        "Kettlebell rack",
-        "Resistance band kit",
-        "Mobility & recovery kit",
-      ],
-    },
-  ];
-
   const inventory = [
     {
       title: "Camera",
@@ -377,7 +316,7 @@ export default function PublicHome() {
             <div className="mb-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-xs text-[#141615]/55">
               <span className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#4d7a2d]" />
-                4 curated categories
+                6 curated categories
               </span>
               <span className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#4d7a2d]" />
@@ -390,54 +329,10 @@ export default function PublicHome() {
             </div>
           </Reveal>
 
-          <div className="grid gap-5 md:grid-cols-2">
-            {services.map((service, i) => (
-              <Reveal key={service.n} delay={i * 0.06}>
-                <Link
-                  href="/gear-items"
-                  className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-[#141615]/10 bg-white transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(22,51,0,0.10)]"
-                >
-                  <div className="relative flex h-32 items-center justify-between overflow-hidden bg-[#f4f4f1] px-7">
-                    <span className="text-sm font-medium text-[#141615]/40">{service.n}</span>
-                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-forest shadow-sm transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105">
-                      <service.Icon className="h-6 w-6" />
-                    </span>
-                    <span className="pointer-events-none absolute -right-12 -top-20 h-48 w-48 rounded-full bg-linen/80 blur-2xl" />
-                  </div>
+          <Reveal delay={0.04}>
+            <GearBento />
+          </Reveal>
 
-                  <div className="flex flex-1 flex-col p-7">
-                    <h3 className="text-xl font-medium tracking-[-0.03em]">
-                      {service.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#141615]/60">
-                      {service.body}
-                    </p>
-
-                    <div className="mt-7">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#141615]/45">
-                        Popular right now
-                      </p>
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {service.popular.slice(0, 3).map((item) => (
-                          <span
-                            key={item}
-                            className="rounded-full border border-[#141615]/10 bg-[#fbfaf3] px-3 py-1.5 text-xs text-[#141615]/65"
-                          >
-                            {item}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <span className="mt-auto flex items-center gap-1.5 pt-8 text-sm font-medium text-forest">
-                      Explore category
-                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
           <Reveal delay={0.2}>
             <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
               <Link href="/gear-items" className={primaryButton}>

@@ -868,6 +868,7 @@ const MagicBento = ({
       const index = cardIndex(event.target);
       const card = cardRefs.current[index];
       if (!card) return;
+      if (event.defaultPrevented) return;
       if (event.detail === 0) {
         const rect = card.getBoundingClientRect();
         activate(index, rect.left + rect.width / 2, rect.top + rect.height / 2);
