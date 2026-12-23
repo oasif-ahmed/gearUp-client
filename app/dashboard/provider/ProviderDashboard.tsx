@@ -1366,7 +1366,7 @@ export default function ProviderDashboard({
                   height={32}
                   restHeight={8}
                   gap={3}
-                  fillColor="#9fe870"
+                  fillColor="var(--lime)"
                   trackColor="#e3e8da"
                   crestColor="#b8f28f"
                   showValue

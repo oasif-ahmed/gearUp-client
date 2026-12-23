@@ -32,27 +32,27 @@ const gearItems: Array<{
           {["4K bodies", "Prime lenses", "Gimbals"].map((tag) => (
             <span
               key={tag}
-              className="rounded-full border border-[#163300]/10 bg-[#fbfaf3]/80 px-2 py-1 text-center text-[10px] font-medium text-[#163300]/70"
+              className="rounded-full border border-[var(--forest)]/10 bg-[var(--background)]/80 px-2 py-1 text-center text-[10px] font-medium text-[var(--forest)]/70"
             >
               {tag}
             </span>
           ))}
         </div>
-        <div className="rounded-2xl border border-[#163300]/8 bg-[#f6f5ec] p-3">
-          <div className="flex items-center justify-between text-[11px] text-[#163300]/55">
+        <div className="rounded-2xl border border-[var(--forest)]/8 bg-[var(--fog)] p-3">
+          <div className="flex items-center justify-between text-[11px] text-[var(--forest)]/55">
             <span>Popular kit</span>
-            <span className="rounded-full bg-[#9fe870]/60 px-2 py-0.5 font-medium text-[#163300]">Ready</span>
+            <span className="rounded-full bg-[var(--lime)]/60 px-2 py-0.5 font-medium text-[var(--forest)]">Ready</span>
           </div>
-          <p className="mt-2 text-sm font-semibold tracking-[-0.02em] text-[#163300]">Sony FX6 cinema package</p>
+          <p className="mt-2 text-sm font-semibold tracking-[-0.02em] text-[var(--forest)]">Sony FX6 cinema package</p>
           <div className="mt-3 flex gap-1.5">
             {[72, 54, 88, 46, 64].map((h, i) => (
               <span
                 key={i}
-                className="flex-1 self-end rounded-t-sm bg-[#163300]/12"
+                className="flex-1 self-end rounded-t-sm bg-[var(--forest)]/12"
                 style={{ height: `${h * 0.45}px` }}
               >
                 <span
-                  className="block w-full rounded-t-sm bg-[#4d7a2d]"
+                  className="block w-full rounded-t-sm bg-[var(--forest)]"
                   style={{ height: `${h * 0.22}px`, marginTop: `${h * 0.23}px` }}
                 />
               </span>
@@ -77,7 +77,7 @@ const gearItems: Array<{
             className="flex-1 rounded-full"
             style={{
               height: `${h}%`,
-              background: i === 5 ? "#4d7a2d" : "rgba(22,51,0,0.14)",
+              background: i === 5 ? "var(--forest)" : "rgba(22,51,0,0.14)",
             }}
           />
         ))}
@@ -93,15 +93,15 @@ const gearItems: Array<{
     icon: <Lightbulb size={15} strokeWidth={1.8} />,
     visual: (
       <div className="relative flex h-full items-center justify-center">
-        <div className="absolute h-20 w-20 rounded-full bg-[#9fe870]/35 blur-2xl" />
+        <div className="absolute h-20 w-20 rounded-full bg-[var(--lime)]/35 blur-2xl" />
         <div className="grid grid-cols-2 gap-2">
           {["Aputure", "Nanlite", "C-stands", "Softbox"].map((item, i) => (
             <span
               key={item}
               className={`rounded-xl border px-2.5 py-2 text-[10px] font-medium ${
                 i === 0
-                  ? "border-[#4d7a2d]/20 bg-[#e9f2d6] text-[#163300]"
-                  : "border-[#163300]/8 bg-white/70 text-[#163300]/60"
+                  ? "border-[var(--forest)]/20 bg-[var(--linen)] text-[var(--forest)]"
+                  : "border-[var(--forest)]/8 bg-white/70 text-[var(--forest)]/60"
               }`}
             >
               {item}
@@ -122,25 +122,25 @@ const gearItems: Array<{
     icon: <Dumbbell size={15} strokeWidth={1.8} />,
     visual: (
       <div className="flex h-full min-h-0 flex-1 flex-col justify-end gap-3">
-        <div className="space-y-2 rounded-2xl border border-[#163300]/8 bg-[#f6f5ec] p-3">
+        <div className="space-y-2 rounded-2xl border border-[var(--forest)]/8 bg-[var(--fog)] p-3">
           {[
             { name: "Adjustable dumbbell set", status: "Available" },
             { name: "Flat / incline bench", status: "Available" },
             { name: "Recovery & mobility kit", status: "Popular" },
           ].map((row) => (
             <div key={row.name} className="flex items-center justify-between gap-3 text-[11px]">
-              <div className="flex items-center gap-2 text-[#163300]/75">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#4d7a2d]" />
+              <div className="flex items-center gap-2 text-[var(--forest)]/75">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--forest)]" />
                 <span className="truncate">{row.name}</span>
               </div>
-              <span className={row.status === "Popular" ? "font-medium text-[#4d7a2d]" : "text-[#163300]/45"}>
+              <span className={row.status === "Popular" ? "font-medium text-[var(--forest)]" : "text-[var(--forest)]/45"}>
                 {row.status}
               </span>
             </div>
           ))}
         </div>
-        <div className="flex items-center gap-2 text-[10px] text-[#163300]/50">
-          <span className="rounded-full bg-[#9fe870]/50 px-2 py-1 font-medium text-[#163300]">Condition checked</span>
+        <div className="flex items-center gap-2 text-[10px] text-[var(--forest)]/50">
+          <span className="rounded-full bg-[var(--lime)]/50 px-2 py-1 font-medium text-[var(--forest)]">Condition checked</span>
           <span>Transparent day rates</span>
         </div>
       </div>
@@ -156,10 +156,10 @@ const gearItems: Array<{
     visual: (
       <div className="flex h-full items-end justify-between gap-3">
         <div className="space-y-1.5">
-          <p className="text-[22px] font-semibold leading-none tracking-[-0.04em] text-[#163300]">24h</p>
-          <p className="text-[11px] leading-snug text-[#163300]/55">pickup or<br />delivery window</p>
+          <p className="text-[22px] font-semibold leading-none tracking-[-0.04em] text-[var(--forest)]">24h</p>
+          <p className="text-[11px] leading-snug text-[var(--forest)]/55">pickup or<br />delivery window</p>
         </div>
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e9f2d6] text-[#163300]">
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--linen)] text-[var(--forest)]">
           <Tent size={24} strokeWidth={1.5} />
         </div>
       </div>
@@ -175,10 +175,10 @@ const gearItems: Array<{
     visual: (
       <div className="flex h-full flex-col justify-end gap-2">
         {["Doorstep delivery", "Extra batteries", "On-set support"].map((item, i) => (
-          <div key={item} className="flex items-center gap-2 text-[11px] text-[#163300]/70">
+          <div key={item} className="flex items-center gap-2 text-[11px] text-[var(--forest)]/70">
             <span
               className={`flex h-4 w-4 items-center justify-center rounded-full ${
-                i < 2 ? "bg-[#4d7a2d] text-white" : "border border-[#163300]/15 bg-white text-transparent"
+                i < 2 ? "bg-[var(--forest)] text-white" : "border border-[var(--forest)]/15 bg-white text-transparent"
               }`}
             >
               <svg viewBox="0 0 10 8" className="h-2 w-2 fill-none stroke-current" strokeWidth="1.6">
@@ -199,7 +199,7 @@ export default function GearBento() {
       <Bento
         items={gearItems}
         theme="light"
-        glowColor="#4d7a2d"
+        glowColor="var(--forest)"
         enableSpotlight
         enableBorderGlow
         enableTilt={false}
@@ -226,10 +226,10 @@ export default function GearBento() {
           "--mb-muted": "rgba(20, 22, 21, 0.62)",
           "--mb-faint": "rgba(20, 22, 21, 0.28)",
           "--mb-line": "rgba(22, 51, 0, 0.10)",
-          "--mb-secondary": "#4d7a2d",
-          "--mb-secondary-ink": "#fbfaf3",
-          "--mb-cursor-stroke": "#fbfaf3",
-          "--mb-ring": "#fbfaf3",
+          "--mb-secondary": "var(--forest)",
+          "--mb-secondary-ink": "var(--background)",
+          "--mb-cursor-stroke": "var(--background)",
+          "--mb-ring": "var(--background)",
           "--mb-focus": "rgba(22, 51, 0, 0.35)",
           "--mb-glow-alpha": "0.45",
           "--mb-spot-alpha": "0.04",
@@ -237,7 +237,7 @@ export default function GearBento() {
       />
       <p className="mt-5 text-center text-xs text-[#141615]/45">
         Tap a category to browse live listings.{" "}
-        <Link href="/gear-items" className="font-medium text-forest underline decoration-[#4d7a2d]/30 underline-offset-4 hover:decoration-[#4d7a2d]">
+        <Link href="/gear-items" className="font-medium text-forest underline decoration-[var(--forest)]/30 underline-offset-4 hover:decoration-[var(--forest)]">
           View full catalog
         </Link>
       </p>

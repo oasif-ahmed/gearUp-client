@@ -493,9 +493,9 @@ export default function GearDetailsClient({
                 count={5}
                 shape="star"
                 labels={["Poor", "Fair", "Good", "Great", "Superb"]}
-                activeColor="#163300"
+                activeColor="var(--forest)"
                 idleColor="#868685"
-                tipColor="#163300"
+                tipColor="var(--forest)"
                 tipTextColor="#fbfaf3"
                 size={28}
                 lift={7}
@@ -593,9 +593,9 @@ export default function GearDetailsClient({
                             count={5}
                             shape="star"
                             labels={["Poor", "Fair", "Good", "Great", "Superb"]}
-                            activeColor="#163300"
+                            activeColor="var(--forest)"
                             idleColor="#868685"
-                            tipColor="#163300"
+                            tipColor="var(--forest)"
                             tipTextColor="#fbfaf3"
                             size={24}
                             lift={6}

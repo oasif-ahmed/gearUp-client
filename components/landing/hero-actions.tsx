@@ -16,11 +16,11 @@ export default function HeroActions() {
       <SpecularButton
         size="md"
         radius={999}
-        tint="#163300"
+        tint="var(--forest)"
         tintOpacity={0.94}
-        textColor="#fbfaf3"
-        lineColor="#9fe870"
-        baseColor="#163300"
+        textColor="var(--background)"
+        lineColor="var(--lime)"
+        baseColor="var(--forest)"
         intensity={1}
         idleIntensity={0.4}
         shineSize={12}

@@ -18,6 +18,23 @@ interface User {
 
 const HIDE_CHROME_ROUTES = ["/login", "/register"];
 
+const toasterProps = {
+  position: "top-center" as const,
+  closeButton: true,
+  gap: 12,
+  toastOptions: {
+    duration: 3800,
+    classNames: {
+      toast: "app-toast",
+      title: "app-toast-title",
+      description: "app-toast-description",
+      closeButton: "app-toast-close",
+      actionButton: "app-toast-action",
+      cancelButton: "app-toast-cancel",
+    },
+  },
+};
+
 export default function AppShell({
   children,
   user,
@@ -32,7 +49,7 @@ export default function AppShell({
     return (
       <main className="min-h-screen">
         <PageTransition>{children}</PageTransition>
-        <Toaster richColors position="top-center" />
+        <Toaster {...toasterProps} />
       </main>
     );
   }
@@ -42,7 +59,7 @@ export default function AppShell({
       <Navbar user={user} />
       <main className="min-h-screen pb-16 md:pb-0">
         <PageTransition>{children}</PageTransition>
-        <Toaster richColors position="top-center" />
+        <Toaster {...toasterProps} />
       </main>
       <Footer />
     </>

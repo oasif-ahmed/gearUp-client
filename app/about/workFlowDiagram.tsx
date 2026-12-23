@@ -33,7 +33,7 @@ const initialNodes = [
     type: "default",
     data: { label: "3. Pay via Stripe / SSLCommerz" },
     position: { x: 50, y: 250 },
-    style: { background: "#163300", color: "#9fe870", border: "1px solid #163300", padding: "12px", fontFamily: "inherit", fontSize: "12px", fontWeight: 600, borderRadius: "10px" },
+    style: { background: "var(--forest)", color: "var(--lime)", border: "1px solid var(--forest)", padding: "12px", fontFamily: "inherit", fontSize: "12px", fontWeight: 600, borderRadius: "10px" },
   },
 
   // PROVIDER LANE
@@ -65,21 +65,21 @@ const initialNodes = [
     type: "default",
     data: { label: "Admin: Moderate Users & Suspend" },
     position: { x: 710, y: 100 },
-    style: { background: "#e2f6d5", border: "1px solid #163300", color: "#163300", padding: "12px", fontFamily: "inherit", fontSize: "12px", fontWeight: 500, borderRadius: "10px" },
+    style: { background: "var(--linen)", border: "1px solid var(--forest)", color: "var(--forest)", padding: "12px", fontFamily: "inherit", fontSize: "12px", fontWeight: 500, borderRadius: "10px" },
   },
   {
     id: "admin-2",
     type: "default",
     data: { label: "Admin: Audit Global Rentals & Categories" },
     position: { x: 710, y: 200 },
-    style: { background: "#e2f6d5", border: "1px solid #163300", color: "#163300", padding: "12px", fontFamily: "inherit", fontSize: "12px", fontWeight: 500, borderRadius: "10px" },
+    style: { background: "var(--linen)", border: "1px solid var(--forest)", color: "var(--forest)", padding: "12px", fontFamily: "inherit", fontSize: "12px", fontWeight: 500, borderRadius: "10px" },
   },
 ];
 
 const initialEdges = [
   { id: "e1-2", source: "cust-1", target: "cust-2", animated: true },
   { id: "e2-3", source: "cust-2", target: "cust-3", animated: true },
-  { id: "e3-p2", source: "cust-3", target: "prov-2", label: "Trigger Payment", style: { stroke: "#163300" } },
+  { id: "e3-p2", source: "cust-3", target: "prov-2", label: "Trigger Payment", style: { stroke: "var(--forest)" } },
   { id: "ep1-p2", source: "prov-1", target: "prov-2", animated: true },
   { id: "ep2-p3", source: "prov-2", target: "prov-3", animated: true },
   { id: "ea1-a2", source: "admin-1", target: "admin-2", animated: false },

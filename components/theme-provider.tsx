@@ -23,16 +23,18 @@ function getSystemTheme(): "light" | "dark" {
     : "light";
 }
 
-function applyTheme() {
+function applyTheme(resolved: "light" | "dark") {
   if (typeof window === "undefined") return;
   const root = document.documentElement;
-  root.classList.remove("dark");
+  root.classList.toggle("dark", resolved === "dark");
+  // Keep the same light color-scheme for form controls; the "dark" class here
+  // is used as the orange accent toggle, not a dark UI mode.
   root.style.colorScheme = "light";
 }
 
 export function ThemeProvider({
   children,
-  defaultTheme = "system",
+  defaultTheme = "light",
   storageKey = "theme",
 }: {
   children: React.ReactNode;
@@ -62,24 +64,24 @@ export function ThemeProvider({
     return () => media.removeEventListener("change", update);
   }, []);
 
-  React.useEffect(() => {
-    applyTheme();
-  }, []);
+  const resolvedTheme: "light" | "dark" =
+    theme === "system" ? systemTheme : theme;
 
-  // Dark appearance is disabled: the app always uses the cream theme.
+  React.useEffect(() => {
+    applyTheme(resolvedTheme);
+  }, [resolvedTheme]);
+
   const setTheme = React.useCallback(
-    (_next: Theme) => {
-      setThemeState("light");
+    (next: Theme) => {
+      setThemeState(next);
       try {
-        window.localStorage.setItem(storageKey, "light");
+        window.localStorage.setItem(storageKey, next);
       } catch {
         // ignore storage failures
       }
     },
     [storageKey],
   );
-
-  const resolvedTheme = "light" as const;
 
   const value = React.useMemo(
     () => ({

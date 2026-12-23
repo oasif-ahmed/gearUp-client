@@ -40,32 +40,36 @@
   --radius: 0.625rem;
 }
 
-/* No dark appearance: the dark class keeps the same warm cream palette. */
+/* Dark/toggled appearance: swap the green accent to brand orange. */
 .dark {
-  --obsidian: #141615;
-  --fog: #f4f1e6;
-  --linen: #e9f2d6;
-  --pebble: #868685;
+  /* Warm copper accent mode — rich, muted, easy on the eyes */
+  --lime: #D8956A;
+  --forest: #6B3A24;
+
+  --obsidian: #1f1a17;
+  --fog: #faf5f1;
+  --linen: #f5eae3;
+  --pebble: #8a827d;
 
   --background: #fbfaf3;
-  --foreground: var(--obsidian);
-  --card: #fffdf7;
-  --card-foreground: var(--obsidian);
-  --popover: #fffdf7;
-  --popover-foreground: var(--obsidian);
-  --primary: var(--lime);
-  --primary-foreground: var(--forest);
-  --secondary: var(--linen);
-  --secondary-foreground: var(--forest);
-  --muted: var(--fog);
-  --muted-foreground: #6f7168;
-  --accent: var(--linen);
-  --accent-foreground: var(--forest);
+  --foreground: #1f1a17;
+  --card: #fffdf8;
+  --card-foreground: #1f1a17;
+  --popover: #fffdf8;
+  --popover-foreground: #1f1a17;
+  --primary: #D8956A;
+  --primary-foreground: #3d1f12;
+  --secondary: #f5eae3;
+  --secondary-foreground: #6B3A24;
+  --muted: #faf5f1;
+  --muted-foreground: #6f6a66;
+  --accent: #f5eae3;
+  --accent-foreground: #6B3A24;
   --destructive: #cb272f;
   --destructive-foreground: #ffffff;
-  --border: #e2dfd2;
-  --input: #d8d5c8;
-  --ring: var(--forest);
+  --border: #e8ddd6;
+  --input: #ddd0c8;
+  --ring: #D8956A;
 }
 
 @theme inline {
@@ -230,22 +234,43 @@ h3 {
   color: var(--forest);
 }
 
-/* Cream theme: forest ink stays forest in both appearance modes. */
-.dark .text-primary,
+/* Toggled theme: warm copper accent (rich, eye-soothing). */
 .dark .text-forest {
-  color: var(--forest);
+  color: #8C4A2F;
 }
 
 .dark .hover\:text-forest:hover {
-  color: var(--forest);
+  color: #8C4A2F;
 }
 
 .dark .border-forest {
-  border-color: var(--forest);
+  border-color: #C98963;
 }
 
 .dark .fill-forest {
-  fill: var(--forest);
+  fill: #8C4A2F;
+}
+
+.dark .bg-forest {
+  background-color: #5C3323;
+}
+
+.dark .bg-lime {
+  background-color: #D8956A;
+}
+
+.dark .text-lime {
+  color: #F2DCCF;
+}
+
+.dark .decoration-lime {
+  text-decoration-color: #D8956A;
+}
+
+.dark .selection\:bg-lime ::selection,
+.dark .selection\:bg-lime::selection {
+  background-color: #D8956A;
+  color: #3d1f12;
 }
 
 /* Entrance motion shared by hero + section openers */
@@ -354,9 +379,14 @@ h3 {
   transition-duration: 150ms;
 }
 
-/* Framer Motion drives these directly; CSS transitions would double-animate them. */
-[data-modal-animate] {
+/* Framer Motion / Sonner drive these directly; global CSS transitions would double-animate them. */
+[data-modal-animate],
+[data-sonner-toast] {
   transition: none !important;
+}
+[data-sonner-toast] [data-close-button] {
+  transition: opacity 160ms ease, background-color 160ms ease, color 160ms ease,
+    border-color 160ms ease, transform 160ms ease !important;
 }
 
 /* Every button: quick dip on press, soft spring back on release. */
@@ -413,4 +443,184 @@ html {
   .marquee-track {
     animation: none;
   }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Toasts (Sonner) — branded to match the GearUp surface system
+   ───────────────────────────────────────────────────────────── */
+[data-sonner-toaster] {
+  --normal-bg: var(--card);
+  --normal-border: var(--border);
+  --normal-text: var(--foreground);
+  --success-bg: #f3faea;
+  --success-border: #cbe6a8;
+  --success-text: var(--forest);
+  --error-bg: #fdf4f4;
+  --error-border: #f2caca;
+  --error-text: #8f1d22;
+  --warning-bg: #fffaf0;
+  --warning-border: #f0ddb0;
+  --warning-text: #7a5608;
+  --info-bg: #f4f8f1;
+  --info-border: #d6e3c8;
+  --info-text: var(--forest);
+  font-family: var(--font-sans);
+}
+
+[data-sonner-toaster] [data-sonner-toast].app-toast {
+  --toast-accent: var(--forest);
+  background: var(--normal-bg);
+  color: var(--normal-text);
+  border: 1px solid var(--normal-border);
+  border-radius: 14px;
+  padding: 14px 16px 14px 14px;
+  box-shadow: 0 10px 30px -12px rgba(20, 22, 21, 0.18),
+    0 2px 8px -3px rgba(20, 22, 21, 0.08);
+  gap: 12px;
+  align-items: flex-start;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Accent rail */
+[data-sonner-toaster] [data-sonner-toast].app-toast::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 4px;
+  border-radius: 999px;
+  background: var(--toast-accent);
+}
+
+[data-sonner-toaster] [data-sonner-toast].app-toast[data-type="success"] {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success-text);
+  --toast-accent: #5a9a2a;
+}
+[data-sonner-toaster] [data-sonner-toast].app-toast[data-type="error"] {
+  background: var(--error-bg);
+  border-color: var(--error-border);
+  color: var(--error-text);
+  --toast-accent: #cb272f;
+}
+[data-sonner-toaster] [data-sonner-toast].app-toast[data-type="warning"] {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+  color: var(--warning-text);
+  --toast-accent: #d89a1a;
+}
+[data-sonner-toaster] [data-sonner-toast].app-toast[data-type="info"] {
+  background: var(--info-bg);
+  border-color: var(--info-border);
+  color: var(--info-text);
+  --toast-accent: var(--forest);
+}
+[data-sonner-toaster] [data-sonner-toast].app-toast[data-type="loading"] {
+  --toast-accent: var(--spruce);
+}
+
+/* Icon */
+[data-sonner-toaster] [data-sonner-toast].app-toast [data-icon] {
+  margin-left: 6px;
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+[data-sonner-toaster] [data-sonner-toast].app-toast[data-type="success"] [data-icon] {
+  color: #4f8f22;
+}
+[data-sonner-toaster] [data-sonner-toast].app-toast[data-type="error"] [data-icon] {
+  color: #cb272f;
+}
+[data-sonner-toaster] [data-sonner-toast].app-toast[data-type="warning"] [data-icon] {
+  color: #c98a12;
+}
+[data-sonner-toaster] [data-sonner-toast].app-toast[data-type="info"] [data-icon] {
+  color: var(--forest);
+}
+[data-sonner-toaster] [data-sonner-toast].app-toast[data-type="loading"] [data-icon] {
+  color: var(--spruce);
+}
+
+/* Content */
+[data-sonner-toaster] [data-sonner-toast].app-toast [data-content] {
+  gap: 2px;
+}
+[data-sonner-toaster] [data-sonner-toast].app-toast [data-title] {
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: inherit;
+}
+[data-sonner-toaster] [data-sonner-toast].app-toast [data-description] {
+  font-size: 13px;
+  line-height: 1.45;
+  color: inherit;
+  opacity: 0.78;
+  font-weight: 450;
+}
+
+/* Close button */
+[data-sonner-toaster] [data-sonner-toast].app-toast [data-close-button] {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  left: auto;
+  transform: none;
+  height: 26px;
+  width: 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(20, 22, 21, 0.1);
+  background: rgba(255, 253, 247, 0.85);
+  color: #6f7168;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  opacity: 0.72;
+  transition: opacity 160ms ease, background-color 160ms ease, color 160ms ease,
+    border-color 160ms ease, transform 160ms ease;
+}
+[data-sonner-toaster] [data-sonner-toast].app-toast:hover [data-close-button],
+[data-sonner-toaster] [data-sonner-toast].app-toast:focus-within [data-close-button],
+[data-sonner-toaster] [data-sonner-toast].app-toast [data-close-button]:hover {
+  opacity: 1;
+}
+[data-sonner-toaster] [data-sonner-toast].app-toast [data-close-button]:hover {
+  background: #ffffff;
+  color: var(--forest);
+  border-color: rgba(20, 22, 21, 0.18);
+}
+[data-sonner-toaster] [data-sonner-toast].app-toast [data-close-button] svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Action / cancel buttons */
+[data-sonner-toaster] [data-sonner-toast].app-toast [data-button] {
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  height: 30px;
+  padding: 0 12px;
+}
+[data-sonner-toaster] [data-sonner-toast].app-toast [data-button].app-toast-action {
+  background: var(--forest);
+  color: #f6f8ef;
+}
+[data-sonner-toaster] [data-sonner-toast].app-toast [data-button].app-toast-action:hover {
+  background: #1f4502;
+}
+[data-sonner-toaster] [data-sonner-toast].app-toast [data-button].app-toast-cancel {
+  background: var(--linen);
+  color: var(--forest);
+}
+
+/* Make room for the close button when present */
+[data-sonner-toaster] [data-sonner-toast].app-toast[data-close-button="true"] [data-content],
+[data-sonner-toaster] [data-sonner-toast].app-toast[data-close-button] [data-content] {
+  padding-right: 22px;
 }
