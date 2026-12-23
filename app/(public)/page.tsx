@@ -11,10 +11,10 @@ import {
 import Reveal from "@/components/shared/reveal";
 import LandingFaq from "@/components/landing/landing-faq";
 import AnimatedStat from "@/components/landing/animated-stat";
-import AgentRelay from "@/components/landing/AgentRelay";
-import SourceStack from "@/components/landing/SourceStack";
 import HeroActions from "@/components/landing/hero-actions";
 import GearBento from "@/components/landing/gear-bento";
+import Hero19Rental from "@/components/landing/hero-19-rental";
+import PickupPinCluster from "@/components/landing/pickup-pin-cluster";
 
 export const dynamic = "force-dynamic";
 
@@ -143,133 +143,14 @@ export default function PublicHome() {
     },
   ];
 
-  const providers = [
-    { initials: "AM", name: "Alex Morgan", role: "Owner · Camera & cinema", detail: "Verified provider since 2022" },
-    { initials: "KS", name: "Kenji Sato", role: "Owner · Audio & studio", detail: "Verified provider since 2021" },
-    { initials: "PR", name: "Priya Raman", role: "Owner · Lighting & grip", detail: "Verified provider since 2023" },
-    { initials: "JL", name: "Jordan Lee", role: "Owner · Training equipment", detail: "Verified provider since 2022" },
-  ];
 
   return (
     <div
       style={{ fontFamily: "var(--font-dm-sans), sans-serif" }}
       className="landing-page bg-[var(--background)] text-[#141615] antialiased"
     >
-      {/* ── Hero ───────────────────────────────────────────── */}
-      <section className="bg-[var(--background)]">
-        <div className="mx-auto grid max-w-[1200px] items-center gap-14 px-6 pb-20 pt-14 sm:px-8 lg:grid-cols-2 lg:pb-28 lg:pt-20">
-          <div className="space-y-8">
-            <Reveal>
-              <h1 className="max-w-3xl text-4xl leading-[0.98] text-foreground sm:text-6xl">
-                Feel ready for every shoot.
-              </h1>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <p className="max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Professional equipment with clear pricing, verified providers,
-                and a calmer rental from browse to wrap. Built for creators,
-                studios, and teams who cannot afford downtime.
-              </p>
-            </Reveal>
-            <Reveal delay={0.14}>
-              <HeroActions />
-            </Reveal>
-            <Reveal delay={0.2}>
-              <div className="pt-1">
-                <SourceStack
-                  label="Top Brands"
-                  newTab={false}
-                  surfaceColor="#f2f4ec"
-                  color="var(--forest)"
-                  width={360}
-                  sources={[
-                    {
-                      publisher: "Nike",
-                      title: "Performance & Training Gear",
-                      href: "/gear-items?search=nike",
-                      excerpt:
-                        "Verified athletic, training, and recovery equipment ready for studio or field rental.",
-                      color: "#141615",
-                      icon: (
-                        <svg viewBox="0 0 64 24" className="h-3.5 w-auto fill-current" aria-hidden="true">
-                          <path d="M16.4 20.6c-4.2 1.8-8.1 1.7-10.7-.5-2.9-2.4-2.8-6.9.2-11.5C7.6 6 9.8 3.6 12 1.5c-1.4 2.8-2.3 5.5-2.1 7.8.3 3.1 2.7 4.6 6.8 4.1 2.4-.3 5.3-1.1 8.5-2L61 1.8 16.4 20.6z" />
-                        </svg>
-                      ),
-                    },
-                    {
-                      publisher: "Adidas",
-                      title: "Pro Sports & Studio Kits",
-                      href: "/gear-items?search=adidas",
-                      excerpt:
-                        "Durable training kits and team equipment inspected before every rental.",
-                      color: "var(--forest)",
-                      icon: (
-                        <svg viewBox="0 0 48 32" className="h-3.5 w-auto fill-current" aria-hidden="true">
-                          <polygon points="10,28 16,28 10,17 4,20" />
-                          <polygon points="20,28 26,28 17,11 11,14" />
-                          <polygon points="30,28 36,28 24,5 18,8" />
-                        </svg>
-                      ),
-                    },
-                    {
-                      publisher: "Puma",
-                      title: "Field & Track Essentials",
-                      href: "/gear-items?search=puma",
-                      excerpt:
-                        "Lightweight conditioning and field gear with transparent day rates.",
-                      color: "var(--forest)",
-                      icon: (
-                        <svg viewBox="0 0 72 24" className="h-3.5 w-auto fill-current" aria-hidden="true">
-                          <path d="M51.5 5.2c1.2-1.4 2.8-2.2 4.3-2.1.7 0 1.3.3 1.7.8.8.1 1.8-.3 2.7-.9-.2.8-.8 1.5-1.6 1.8.6.5.9 1.3.8 2.2-.2 1.5-1.3 2.8-2.7 3.3l-1.4.5c-1.4.5-2.4 1.6-2.7 3l-.7 3.4c-.2.9-1 1.5-1.9 1.5h-1.8c.4-1.2.9-2.8 1.2-4.3l-5.7 1.3c-2.6.6-5.2.9-7.9.9-2.2 0-4.3-.3-6.4-.8l-5.2 3.2c-.8.5-1.8.4-2.5-.2l3.8-3.8c-2.8-1-5.5-1.7-8.4-1.8-2.1-.1-4.2.3-6.2 1.1L7 16.3c-.7.3-1.5-.2-1.5-1 0-.5.3-.9.8-1.1l3.6-1.4c2.8-1.1 5.9-1.4 8.9-.9l7.7 1.3c3.5.6 7 .3 10.4-.8l6.8-2.3c2.8-1 5.3-2.6 7.8-4.9z" />
-                        </svg>
-                      ),
-                    },
-                  ]}
-                />
-              </div>
-            </Reveal>
-          </div>
-
-          <Reveal delay={0.1} className="relative mx-auto w-full max-w-[520px]">
-            <div className="relative flex flex-col items-center justify-center">
-              <AgentRelay
-                label="GearUp"
-                width={420}
-                spacing={12}
-                agents={[
-                  {
-                    id: "cameras",
-                    name: "Cameras & Cinema",
-                    task: "Bodies, lenses & media",
-                    color: "var(--forest)",
-                  },
-                  {
-                    id: "lighting",
-                    name: "Lighting & Grip",
-                    task: "LED panels, modifiers & stands",
-                    color: "var(--forest)",
-                  },
-                  {
-                    id: "audio",
-                    name: "Audio & Wireless",
-                    task: "Shotgun mics & lavalier kits",
-                    color: "#46bfa6",
-                  },
-                  {
-                    id: "fitness",
-                    name: "Fitness & Recovery",
-                    task: "Adjustable weights & studio gear",
-                    color: "#fc995c",
-                  },
-                ]}
-              />
-              <p className="mt-6 text-center text-[10px] font-medium uppercase tracking-[0.22em] text-[#141615]/40">
-                Select a category to route your rental
-              </p>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      {/* ── Hero (Hero 19-inspired, GearUp rental billing) ── */}
+      <Hero19Rental />
 
       {/* ── Stats ──────────────────────────────────────────── */}
       <section className="border-y border-[#141615]/10 bg-[var(--background)]">
@@ -455,7 +336,7 @@ export default function PublicHome() {
                 <div className="flex h-full flex-col rounded-[24px] border border-[#141615]/10 bg-white p-8">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-medium text-[#141615]/40">{step.n}</span>
-                    <span className="rounded-full bg-[var(--linen)] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#2f4a1a]">
+                    <span className="rounded-full bg-[var(--linen)] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--forest)]">
                       {step.label}
                     </span>
                   </div>
@@ -476,7 +357,7 @@ export default function PublicHome() {
       <section className="bg-[var(--background)] pb-24">
         <div className="mx-auto max-w-[1200px] px-6 sm:px-8">
           <Reveal>
-            <div className="rounded-[28px] bg-[#f4f4f1] p-8 sm:p-14">
+            <div className="rounded-[28px] bg-[var(--fog)] p-8 sm:p-14">
               <div className="flex gap-1 text-[var(--forest)]">
                 {[0, 1, 2, 3, 4].map((i) => (
                   <Star key={i} className="h-4 w-4 fill-current" />
@@ -503,86 +384,67 @@ export default function PublicHome() {
       {/* ── First rental ───────────────────────────────────── */}
       <section className="bg-[var(--background)] py-24 sm:py-28">
         <div className="mx-auto max-w-[1200px] px-6 sm:px-8">
-          <SectionTitle
-            eyebrow="Your first rental"
-            title={
-              <>
-                A few minutes, and nothing
-                <br />
-                you did not agree to.
-              </>
-            }
-            sub="Here is exactly how a first booking goes, and what you can expect from start to finish."
-          />
-          <div className="grid gap-5 sm:grid-cols-2">
-            {firstRental.map((step, i) => (
-              <Reveal key={step.n} delay={i * 0.06}>
-                <div className="h-full rounded-[24px] bg-white p-8">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#141615]/40">
-                      Step {step.n}
-                    </span>
-                    <span className="text-xs font-medium text-[#141615]/45">{step.time}</span>
-                  </div>
-                  <h3 className="mt-6 text-xl font-medium tracking-[-0.03em]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#141615]/60">
-                    {step.body}
-                  </p>
+          <div className="grid gap-12 lg:grid-cols-[1fr_0.9fr] lg:items-start">
+            <div>
+              <SectionTitle
+                eyebrow="Your first rental"
+                title={
+                  <>
+                    A few minutes, and nothing
+                    <br />
+                    you did not agree to.
+                  </>
+                }
+                sub="Here is exactly how a first booking goes, and what you can expect from start to finish."
+              />
+              <div className="grid gap-5 sm:grid-cols-2">
+                {firstRental.map((step, i) => (
+                  <Reveal key={step.n} delay={i * 0.06}>
+                    <div className="h-full rounded-[24px] bg-white p-8">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#141615]/40">
+                          Step {step.n}
+                        </span>
+                        <span className="text-xs font-medium text-[#141615]/45">{step.time}</span>
+                      </div>
+                      <h3 className="mt-6 text-xl font-medium tracking-[-0.03em]">
+                        {step.title}
+                      </h3>
+                      <p className="mt-3 text-sm leading-relaxed text-[#141615]/60">
+                        {step.body}
+                      </p>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+              <Reveal delay={0.2}>
+                <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+                  <Link href="/gear-items" className={primaryButton}>
+                    Start your first rental
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <Link href="/customer-cart" className={secondaryButton}>
+                    Open customer portal
+                  </Link>
                 </div>
               </Reveal>
-            ))}
-          </div>
-          <Reveal delay={0.2}>
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-              <Link href="/gear-items" className={primaryButton}>
-                Start your first rental
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link href="/customer-cart" className={secondaryButton}>
-                Open customer portal
-              </Link>
             </div>
-          </Reveal>
+
+            <Reveal delay={0.12}>
+              <div className="lg:sticky lg:top-24">
+                <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  Pickup & delivery, mapped
+                </p>
+                <PickupPinCluster />
+                <p className="mt-4 max-w-[354px] text-sm leading-relaxed text-[#141615]/60">
+                  Pick up in person or choose doorstep delivery. Tap a point to see how your gear gets to you.
+                </p>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* ── Providers ──────────────────────────────────────── */}
-      <section className="bg-[var(--background)] pb-28">
-        <div className="mx-auto max-w-[1200px] px-6 sm:px-8">
-          <SectionTitle
-            eyebrow="Verified providers"
-            title={
-              <>
-                The people who will
-                <br />
-                actually be in the room.
-              </>
-            }
-            sub="You work with the same provider each time. Every verification below is public and checked before a listing goes live."
-          />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {providers.map((person, i) => (
-              <Reveal key={person.name} delay={i * 0.06}>
-                <div className="h-full rounded-[24px] bg-white p-7">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--linen)] text-sm font-semibold text-[#2f4a1a]">
-                    {person.initials}
-                  </div>
-                  <h3 className="mt-7 text-lg font-medium tracking-[-0.03em]">
-                    {person.name}
-                  </h3>
-                  <p className="mt-1 text-sm text-[#141615]/55">{person.role}</p>
-                  <p className="mt-6 flex items-center gap-2 text-xs text-[#141615]/45">
-                    <ShieldCheck className="h-4 w-4 text-[var(--forest)]" />
-                    {person.detail}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ── Pricing & payments ─────────────────────────────── */}
       <section className="bg-[var(--background)] py-24 sm:py-28">
@@ -600,7 +462,7 @@ export default function PublicHome() {
           />
           <Reveal delay={0.1}>
             <div className="space-y-6">
-              <div className="rounded-[24px] bg-[#f4f4f1] p-8">
+              <div className="rounded-[24px] bg-[var(--fog)] p-8">
                 <h3 className="text-lg font-medium tracking-[-0.03em]">
                   Published daily rates
                 </h3>
@@ -691,7 +553,7 @@ export default function PublicHome() {
 
       {/* ── Delivery note ──────────────────────────────────── */}
       <section className="border-t border-[#141615]/10 bg-[var(--background)] py-6">
-        <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-center gap-3 px-6 text-center text-sm text-[#2f4a1a] sm:flex-row sm:px-8 sm:text-left">
+        <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-center gap-3 px-6 text-center text-sm text-[var(--forest)] sm:flex-row sm:px-8 sm:text-left">
           <Truck className="h-5 w-5 shrink-0" />
           <p>
             Doorstep delivery available on most listings — select it at checkout
