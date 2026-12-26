@@ -108,7 +108,7 @@ export default function Navbar({ user, k }: NavbarProps) {
     <header
       className={`sticky top-0 z-50 w-full border-b transition-all duration-300 ease-out ${
         isScrolled
-          ? "border-border bg-background shadow-[0_4px_20px_rgba(22,51,0,0.06)]"
+          ? "border-border/80 bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/70 shadow-[0_4px_20px_rgba(22,51,0,0.06)]"
           : "border-transparent bg-background"
       }`}
     >

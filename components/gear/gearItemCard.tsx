@@ -75,6 +75,7 @@ const GearItemCard: React.FC<GearItemCardProps> = ({
   category,
 }) => {
   const imageUrl = images?.[0] || "/placeholder-gear.jpg";
+  const secondaryImageUrl = images?.[1];
   const cardRef = useRef<HTMLDivElement>(null);
 
   const isAvailable = status === "AVAILABLE";
@@ -123,8 +124,17 @@ const GearItemCard: React.FC<GearItemCardProps> = ({
         <img
           src={imageUrl}
           alt={name}
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+          className={`h-full w-full object-cover transition-all duration-700 group-hover:scale-[1.04] ${
+            secondaryImageUrl ? "group-hover:opacity-0" : ""
+          }`}
         />
+        {secondaryImageUrl && (
+          <img
+            src={secondaryImageUrl}
+            alt={`${name} alternate view`}
+            className="absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-700 group-hover:scale-[1.04] group-hover:opacity-100"
+          />
+        )}
 
         <div className="absolute left-3 top-3 z-10 flex flex-wrap items-center gap-1.5">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-lime px-2.5 py-1 text-[10px] font-semibold text-forest">
