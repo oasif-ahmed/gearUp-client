@@ -354,10 +354,34 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
     setEditForm((prev) => ({ ...prev, [field]: value }) as typeof editForm);
   };
 
-  const handleEditImageSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleEditImageSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = Array.from(e.target.files ?? []);
-    setEditImageFiles((prev) => [...prev, ...selected]);
     e.target.value = "";
+    if (selected.length === 0) return;
+
+    if (!autoRemoveBg) {
+      setEditImageFiles((prev) => [...prev, ...selected]);
+      return;
+    }
+
+    setIsRemovingBg(true);
+    try {
+      const { removeImageBackground } = await import("@/lib/remove-background");
+      const processed = await Promise.all(
+        selected.map(async (file) => {
+          try {
+            return await removeImageBackground(file);
+          } catch (err) {
+            console.error("Background removal failed:", err);
+            toast.error(`Could not remove background for ${file.name}; using original.`);
+            return file;
+          }
+        })
+      );
+      setEditImageFiles((prev) => [...prev, ...processed]);
+    } finally {
+      setIsRemovingBg(false);
+    }
   };
 
   const handleAddEditSpec = () => {
@@ -1756,14 +1780,31 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                     ))}
                   </div>
                 )}
-                <Label htmlFor="edit-images">Add New Images</Label>
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+                  <Label htmlFor="edit-images">Add New Images</Label>
+                  <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={autoRemoveBg}
+                      onChange={(e) => setAutoRemoveBg(e.target.checked)}
+                      className="h-3.5 w-3.5 accent-forest"
+                    />
+                    Auto-remove background
+                  </label>
+                </div>
                 <Input
                   id="edit-images"
                   type="file"
                   accept="image/*"
                   multiple
+                  disabled={isRemovingBg}
                   onChange={handleEditImageSelect}
                 />
+                {isRemovingBg && (
+                  <p className="text-xs text-muted-foreground">
+                    Removing background...
+                  </p>
+                )}
                 {editImageFiles.length > 0 && (
                   <ul className="space-y-1">
                     {editImageFiles.map((file, index) => (
