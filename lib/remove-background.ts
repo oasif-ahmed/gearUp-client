@@ -1,7 +1,11 @@
 /**
  * Resizes an image Blob/File to fit within maxDimension while preserving transparency.
  */
-async function resizePngBlob(blob: Blob, maxDimension = 1200): Promise<Blob> {
+async function resizeImageBlob(
+  blob: Blob,
+  maxDimension = 800,
+  outputType: "image/png" | "image/jpeg" = "image/png",
+): Promise<Blob> {
   const bitmap = await createImageBitmap(blob);
   const { width, height } = bitmap;
 
@@ -28,18 +32,23 @@ async function resizePngBlob(blob: Blob, maxDimension = 1200): Promise<Blob> {
   bitmap.close();
 
   return new Promise((resolve) => {
-    canvas.toBlob((resized) => resolve(resized ?? blob), "image/png");
+    canvas.toBlob(
+      (resized) => resolve(resized ?? blob),
+      outputType,
+      outputType === "image/jpeg" ? 0.9 : undefined,
+    );
   });
 }
 
 /**
  * Removes the background from an image File in the browser using @imgly/background-removal
  * and returns a resized transparent PNG File.
+ * Resizes the input before running the AI model so processing is ~10-20x faster.
  */
 export async function removeImageBackground(file: File): Promise<File> {
   const { removeBackground } = await import("@imgly/background-removal");
-  const blob = await removeBackground(file);
-  const resizedBlob = await resizePngBlob(blob, 800);
+  const downscaledInput = await resizeImageBlob(file, 800, "image/jpeg");
+  const blob = await removeBackground(downscaledInput);
   const baseName = file.name.replace(/\.[^/.]+$/, "");
-  return new File([resizedBlob], `${baseName}.png`, { type: "image/png" });
+  return new File([blob], `${baseName}.png`, { type: "image/png" });
 }
