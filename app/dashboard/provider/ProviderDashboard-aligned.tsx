@@ -168,6 +168,8 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
 
   // Image files
   const [imageFiles, setImageFiles] = useState<File[]>([]);
+  const [autoRemoveBg, setAutoRemoveBg] = useState(true);
+  const [isRemovingBg, setIsRemovingBg] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Append selected files to FormData before dispatching Server Action.
@@ -282,12 +284,32 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
   };
 
   // Image Handlers
-  const handleFilesSelected = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFilesSelected = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = Array.from(e.target.files ?? []);
-
-    setImageFiles((prev) => [...prev, ...selected]);
-
     e.target.value = "";
+    if (selected.length === 0) return;
+
+    if (!autoRemoveBg) {
+      setImageFiles((prev) => [...prev, ...selected]);
+      return;
+    }
+
+    setIsRemovingBg(true);
+    try {
+      const { removeImageBackground } = await import("@/lib/remove-background");
+      const processed = await Promise.all(
+        selected.map(async (file) => {
+          try {
+            return await removeImageBackground(file);
+          } catch {
+            return file;
+          }
+        })
+      );
+      setImageFiles((prev) => [...prev, ...processed]);
+    } finally {
+      setIsRemovingBg(false);
+    }
   };
 
   const handleRemoveImage = (index: number) => {
@@ -924,10 +946,21 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
 
               {/* Image Upload */}
               <div className="space-y-3 border-t border-border pt-4">
-                <Label className="text-xs uppercase text-foreground flex items-center gap-1.5">
-                  <ImageIcon className="h-3.5 w-3.5" />
-                  Gear Images
-                </Label>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <Label className="text-xs uppercase text-foreground flex items-center gap-1.5">
+                    <ImageIcon className="h-3.5 w-3.5" />
+                    Gear Images
+                  </Label>
+                  <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={autoRemoveBg}
+                      onChange={(e) => setAutoRemoveBg(e.target.checked)}
+                      className="h-3.5 w-3.5 accent-forest"
+                    />
+                    Auto-remove background
+                  </label>
+                </div>
 
                 <input
                   ref={fileInputRef}
@@ -941,23 +974,24 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                 <Button
                   type="button"
                   variant="outline"
+                  disabled={isRemovingBg}
                   onClick={() => fileInputRef.current?.click()}
                   className="rounded-none text-xs border-border h-9 px-4 gap-1.5"
                 >
                   <Upload className="h-3.5 w-3.5" />
-                  Choose Images
+                  {isRemovingBg ? "Removing background..." : "Choose Images"}
                 </Button>
 
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2 pt-1">
                   {previews.map((src, idx) => (
                     <div
                       key={idx}
-                      className="relative border border-border bg-muted"
+                      className="relative border border-border bg-muted/40"
                     >
                       <img
                         src={src}
                         alt={imageFiles[idx].name}
-                        className="h-28 w-full object-cover"
+                        className="h-28 w-full object-contain p-2"
                       />
 
                       <button
