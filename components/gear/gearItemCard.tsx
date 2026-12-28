@@ -124,7 +124,7 @@ const GearItemCard: React.FC<GearItemCardProps> = ({
         <img
           src={imageUrl}
           alt={name}
-          className={`h-full w-full object-contain p-4 transition-all duration-700 group-hover:scale-[1.04] ${
+          className={`h-full w-full object-cover transition-all duration-700 group-hover:scale-[1.04] ${
             secondaryImageUrl ? "group-hover:opacity-0" : ""
           }`}
         />
@@ -132,7 +132,7 @@ const GearItemCard: React.FC<GearItemCardProps> = ({
           <img
             src={secondaryImageUrl}
             alt={`${name} alternate view`}
-            className="absolute inset-0 h-full w-full object-contain p-4 opacity-0 transition-all duration-700 group-hover:scale-[1.04] group-hover:opacity-100"
+            className="absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-700 group-hover:scale-[1.04] group-hover:opacity-100"
           />
         )}
 

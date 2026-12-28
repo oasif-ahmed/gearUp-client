@@ -311,7 +311,7 @@ export default function GearDetailsClient({
                 <img
                   src={selectedImage}
                   alt={gearItem.name || "Equipment Image"}
-                  className="absolute inset-0 h-full w-full object-cover"
+                  className="absolute inset-0 h-full w-full object-contain p-2"
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center text-muted-foreground">

@@ -301,7 +301,9 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
         selected.map(async (file) => {
           try {
             return await removeImageBackground(file);
-          } catch {
+          } catch (err) {
+            console.error("Background removal failed:", err);
+            toast.error(`Could not remove background for ${file.name}; using original.`);
             return file;
           }
         })
