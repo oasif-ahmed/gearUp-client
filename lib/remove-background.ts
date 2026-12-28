@@ -39,7 +39,7 @@ async function resizePngBlob(blob: Blob, maxDimension = 1200): Promise<Blob> {
 export async function removeImageBackground(file: File): Promise<File> {
   const { removeBackground } = await import("@imgly/background-removal");
   const blob = await removeBackground(file);
-  const resizedBlob = await resizePngBlob(blob, 1200);
+  const resizedBlob = await resizePngBlob(blob, 800);
   const baseName = file.name.replace(/\.[^/.]+$/, "");
   return new File([resizedBlob], `${baseName}.png`, { type: "image/png" });
 }
