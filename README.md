@@ -1,14 +1,14 @@
-# 🏋️ GearUp - Sports & Outdoor Gear Rental Frontend
+# RentGrid — B2B White-Label Rental Platform (Frontend)
 
-> **"Rent Sports & Outdoor Gear Instantly"** — A modern, blazing-fast, and responsive **Next.js App Router** application built for a premier sports and outdoor equipment rental service.
+> **"Launch your rental business. Brand it your way."** — A **B2B white-label rental platform** built with **Next.js App Router** that lets any rental business (cars, cameras, equipment, etc.) launch their own branded rental storefront.
 
 ---
 
 ## 📋 Project Overview
 
-**GearUp** is a feature-rich frontend application designed for customers, vendors (providers), and platform administrators. Customers can browse available gear, select rental delivery and return dates, and complete secure payments. Providers manage their inventory, equipment pricing, and incoming orders through an intuitive vendor dashboard. Admins oversee overall platform health, user access, and content moderation.
+**RentGrid** is a customizable B2B rental platform designed for rental business owners, providers, and customers. Each business gets its own isolated instance and database, and can customize its **platform name, tagline, terminology, and homepage copy** directly from the **Admin Dashboard → Platform Settings**—no code changes required.
 
-> 💡 *Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS, and Radix UI components.*
+> 💡 *Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS, and shadcn/ui.*
 
 ---
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { rentalConfig, type RentalHomepageConfig } from '@/lib/rental.config';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
@@ -62,7 +63,11 @@ const STATUS_META: Record<OrderStatus, { badge: string; tint: string; bar: strin
 
 const money = (n: number) => `$${n.toFixed(2)}`;
 
-export default function Hero19Rental() {
+export default function Hero19Rental({
+  homepage = rentalConfig.homepage,
+}: {
+  homepage?: RentalHomepageConfig;
+}) {
   const [stepIndex, setStepIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const reduced = useReducedMotion();
@@ -95,19 +100,17 @@ export default function Hero19Rental() {
         {/* Left: serif billing/rental hero */}
         <div className="max-w-xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-            The GearUp rental kit
+            {homepage.heroEyebrow}
           </p>
 
           <h1 className="mt-6 max-w-3xl text-4xl leading-[0.98] text-foreground sm:text-6xl">
-            Build the right kit.
+            {homepage.heroTitle}
             <br />
-            <span className="text-foreground/55">Rent it by the day.</span>
+            <span className="text-foreground/55">{homepage.heroSubtitle}</span>
           </h1>
 
           <p className="mt-7 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Pick your setup, explore the equipment you need, and rent verified gear from
-            trusted providers. Enjoy transparent pricing, real-time availability, and
-            convenient doorstep delivery.
+            {homepage.heroDescription}
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -115,7 +118,7 @@ export default function Hero19Rental() {
               href="/gear-items"
               className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-forest px-7 text-sm font-semibold text-white transition-all duration-300 hover:bg-forest/90 hover:shadow-lg active:scale-[0.97]"
             >
-              Browse gear
+              {homepage.heroCtaLabel}
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link

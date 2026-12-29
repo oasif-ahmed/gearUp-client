@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { getMe } from "@/services/getMe";
+import { getActivePlatformConfig } from "@/lib/get-platform-config";
 import {
   ArrowRight,
   Check,
@@ -67,7 +69,9 @@ function SectionTitle({
   );
 }
 
-export default function PublicHome() {
+export default async function PublicHome() {
+  const user = await getMe();
+  const activeConfig = await getActivePlatformConfig(user?.email, user?.role, user?.id);
   const inventory = [
     {
       title: "Camera",
@@ -150,7 +154,7 @@ export default function PublicHome() {
       className="landing-page bg-[var(--background)] text-[#141615] antialiased"
     >
       {/* ── Hero (Hero 19-inspired, GearUp rental billing) ── */}
-      <Hero19Rental />
+      <Hero19Rental homepage={activeConfig.homepage} />
 
       {/* ── Stats ──────────────────────────────────────────── */}
       <section className="border-y border-[#141615]/10 bg-[var(--background)]">
@@ -183,7 +187,7 @@ export default function PublicHome() {
       <section id="services" className="bg-[var(--background)] py-24 sm:py-28">
         <div className="mx-auto max-w-[1200px] px-6 sm:px-8">
           <SectionTitle
-            eyebrow="Our services"
+            eyebrow={activeConfig.homepage.servicesEyebrow}
             title={
               <>
                 Everything your shoot needs,
@@ -191,7 +195,7 @@ export default function PublicHome() {
                 all in one calm place.
               </>
             }
-            sub="From camera bodies to training equipment, rent it under one roof from providers who already know the kit."
+            sub={activeConfig.homepage.servicesSub}
           />
           <Reveal>
             <div className="mb-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-xs text-[#141615]/55">
@@ -232,7 +236,7 @@ export default function PublicHome() {
       <section className="bg-[var(--background)] py-24 sm:py-28">
         <div className="mx-auto max-w-[1200px] px-6 sm:px-8">
           <SectionTitle
-            eyebrow="Full inventory"
+            eyebrow={activeConfig.homepage.inventoryEyebrow}
             title={
               <>
                 Every piece of gear you need,
@@ -240,7 +244,7 @@ export default function PublicHome() {
                 in plain English.
               </>
             }
-            sub="No jargon, no mystery codes. If we do not stock something, we will point you to a trusted specialist who does."
+            sub={activeConfig.homepage.inventorySub}
           />
           <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {inventory.map((group, i) => (
@@ -277,7 +281,7 @@ export default function PublicHome() {
           </Reveal>
           <div className="mt-20 grid gap-12 lg:grid-cols-2 lg:items-end">
             <SectionTitle
-              eyebrow="A different kind of rental"
+              eyebrow={activeConfig.homepage.whyEyebrow}
               title={
                 <>
                   Professional grade,
@@ -306,7 +310,7 @@ export default function PublicHome() {
                   ))}
                 </ul>
                 <Link href="/about" className={primaryButton}>
-                  Why GearUp
+                  {activeConfig.homepage.whyCtaLabel}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
@@ -319,7 +323,7 @@ export default function PublicHome() {
       <section className="bg-[var(--background)] py-24 sm:py-28">
         <div className="mx-auto max-w-[1200px] px-6 sm:px-8">
           <SectionTitle
-            eyebrow="How it works"
+            eyebrow={activeConfig.homepage.howItWorksEyebrow}
             title={
               <>
                 Transform your next production
@@ -327,7 +331,7 @@ export default function PublicHome() {
                 and keep it moving.
               </>
             }
-            sub="Three things make the difference between a kit that holds you back and one that just works."
+            sub={activeConfig.homepage.howItWorksSub}
             align="center"
           />
           <div className="grid gap-5 md:grid-cols-3">
@@ -387,7 +391,7 @@ export default function PublicHome() {
           <div className="grid gap-12 lg:grid-cols-[1fr_0.9fr] lg:items-start">
             <div>
               <SectionTitle
-                eyebrow="Your first rental"
+                eyebrow={activeConfig.homepage.firstRentalEyebrow}
                 title={
                   <>
                     A few minutes, and nothing
@@ -395,7 +399,7 @@ export default function PublicHome() {
                     you did not agree to.
                   </>
                 }
-                sub="Here is exactly how a first booking goes, and what you can expect from start to finish."
+                sub={activeConfig.homepage.firstRentalSub}
               />
               <div className="grid gap-5 sm:grid-cols-2">
                 {firstRental.map((step, i) => (
@@ -450,7 +454,7 @@ export default function PublicHome() {
       <section className="bg-[var(--background)] py-24 sm:py-28">
         <div className="mx-auto grid max-w-[1200px] gap-14 px-6 sm:px-8 lg:grid-cols-2">
           <SectionTitle
-            eyebrow="Pricing & payments"
+            eyebrow={activeConfig.homepage.pricingEyebrow}
             title={
               <>
                 Know what you owe
@@ -458,7 +462,7 @@ export default function PublicHome() {
                 before you start.
               </>
             }
-            sub="Every rate, deposit, and add-on is shown on the listing. You will never get a surprise bill after the wrap."
+            sub={activeConfig.homepage.pricingSub}
           />
           <Reveal delay={0.1}>
             <div className="space-y-6">
@@ -507,9 +511,9 @@ export default function PublicHome() {
       <section className="bg-[var(--background)] py-24 sm:py-28">
         <div className="mx-auto grid max-w-[1200px] gap-12 px-6 sm:px-8 lg:grid-cols-[0.8fr_1.2fr]">
           <SectionTitle
-            eyebrow="Good to know"
+            eyebrow={activeConfig.homepage.faqEyebrow}
             title={<>Get to know your options.</>}
-            sub="Still unsure about something? Email hello@gearup.app — a team member answers, not an automated loop."
+            sub={activeConfig.homepage.faqSubtext}
           />
           <Reveal delay={0.1}>
             <LandingFaq />

@@ -1,0 +1,64 @@
+{
+  "providers": {
+    "13f43e03-08ea-47a8-ac7e-6c275229973e": {
+      "preset": "equipment",
+      "brand": {
+        "name": "CurHub",
+        "tagline": "Find Reliable Car At Your Door.",
+        "supportEmail": "support@gearup.local",
+        "logoPath": "/logo.png",
+        "currencySymbol": "$"
+      },
+      "terminology": {
+        "itemSingular": "Car",
+        "itemPlural": "Cars",
+        "categoryLabel": "Equipment Type",
+        "unitLabel": "day",
+        "ctaLabel": "Reserve Now"
+      },
+      "theme": {
+        "primaryColor": "#c3e548",
+        "accentColor": "#10b981"
+      },
+      "homepage": {
+        "heroEyebrow": "The GearUp rental kit",
+        "heroTitle": "Looking for a Rental Car.",
+        "heroSubtitle": "We are Here.",
+        "heroDescription": "Pick your setup, explore the equipment you need, and rent verified gear from trusted providers. Enjoy transparent pricing, real-time availability, and convenient doorstep delivery.",
+        "heroCtaLabel": "Browse gear",
+        "whyCtaLabel": "Why CurHub",
+        "faqSubtext": "Still unsure about something? Email hello@gearup.app — a team member answers, not an automated loop."
+      }
+    },
+    "1c9221f9-7847-4cfe-adde-e7724d6b4c01": {
+      "preset": "gear",
+      "brand": {
+        "name": "GearUp",
+        "tagline": "Rent professional camera, audio, and production gear.",
+        "supportEmail": "support@gearup.local",
+        "logoPath": "/logo.png",
+        "currencySymbol": "$"
+      },
+      "terminology": {
+        "itemSingular": "Gear",
+        "itemPlural": "Gear",
+        "categoryLabel": "Category",
+        "unitLabel": "day",
+        "ctaLabel": "Rent Now"
+      },
+      "theme": {
+        "primaryColor": "#2563eb",
+        "accentColor": "#f59e0b"
+      },
+      "homepage": {
+        "heroEyebrow": "White-label rental infrastructure",
+        "heroTitle": "Build the right kit. Rent it by the day.",
+        "heroSubtitle": "Brand it your way.",
+        "heroDescription": "Pick your setup, explore the equipment you need, and rent verified gear from trusted providers. Enjoy transparent pricing, real-time availability, and convenient doorstep delivery.",
+        "heroCtaLabel": "Explore live demo",
+        "whyCtaLabel": "How it works",
+        "faqSubtext": "Want to launch your own rental platform? Email hello@gearup.app — our team will help you set it up."
+      }
+    }
+  }
+}

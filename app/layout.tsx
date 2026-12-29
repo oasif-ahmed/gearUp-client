@@ -3,6 +3,8 @@ import { Inter, DM_Sans } from 'next/font/google'
 import { getMe } from '@/services/getMe'
 import { ThemeProvider } from '@/components/theme-provider'
 import AppShell from '@/components/shared/app-shell'
+import { rentalConfig } from '@/lib/rental.config'
+import { getActivePlatformConfig } from '@/lib/get-platform-config'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -17,9 +19,8 @@ const dmSans = DM_Sans({
 })
 
 export const metadata = {
-  title: 'GearUp — Equipment rental marketplace',
-  description:
-    'Rent professional-grade sports, fitness, and production gear by the day from verified providers. Live availability, secure deposits, and doorstep fulfilment.',
+  title: `${rentalConfig.brand.name} — ${rentalConfig.terminology.itemSingular} rental marketplace`,
+  description: rentalConfig.brand.tagline,
 }
 
 export default async function RootLayout({
@@ -28,6 +29,7 @@ export default async function RootLayout({
   children: React.ReactNode
 }) {
   const user = await getMe();
+  const activeConfig = await getActivePlatformConfig(user?.email, user?.role, user?.id);
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -38,7 +40,7 @@ export default async function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <AppShell user={user}>{children}</AppShell>
+          <AppShell user={user} platformConfig={activeConfig}>{children}</AppShell>
         </ThemeProvider>
       </body>
     </html>

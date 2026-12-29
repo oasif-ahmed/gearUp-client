@@ -1,6 +1,8 @@
 
 "use client";
 
+import { rentalConfig, type RentalConfig } from "@/lib/rental.config";
+
 import React, { useState, useEffect, useTransition } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -43,9 +45,11 @@ interface User {
 interface NavbarProps {
   user?: User | null;
   k?: number;
+  platformConfig?: RentalConfig;
 }
 
-export default function Navbar({ user, k }: NavbarProps) {
+export default function Navbar({ user, k, platformConfig }: NavbarProps) {
+  const config = platformConfig ?? rentalConfig;
   const pathname = usePathname();
   const router = useRouter();
 
@@ -123,7 +127,7 @@ export default function Navbar({ user, k }: NavbarProps) {
             <Zap className="h-5 w-5 fill-current" />
           </span>
           <span className="text-lg font-extrabold tracking-[-0.04em] text-obsidian">
-            GearUp
+            {config.brand.name}
           </span>
         </Link>
 

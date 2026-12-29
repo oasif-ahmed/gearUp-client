@@ -5,6 +5,7 @@ import Navbar from "@/components/shared/navbar";
 import Footer from "@/components/shared/footer";
 import { Toaster } from "sonner";
 import PageTransition from "@/components/shared/page-transition";
+import type { RentalConfig } from "@/lib/rental.config";
 
 interface User {
   id: string;
@@ -38,9 +39,11 @@ const toasterProps = {
 export default function AppShell({
   children,
   user,
+  platformConfig,
 }: {
   children: React.ReactNode;
   user?: User | null;
+  platformConfig?: RentalConfig;
 }) {
   const pathname = usePathname();
   const hideChrome = HIDE_CHROME_ROUTES.includes(pathname);
@@ -56,7 +59,7 @@ export default function AppShell({
 
   return (
     <>
-      <Navbar user={user} />
+      <Navbar user={user} platformConfig={platformConfig} />
       <main className="min-h-screen pb-16 md:pb-0">
         <PageTransition>{children}</PageTransition>
         <Toaster {...toasterProps} />
