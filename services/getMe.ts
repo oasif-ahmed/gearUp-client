@@ -4,29 +4,32 @@ export const getMe = async () => {
   const cookieStore = await cookies();
   const accessToken = cookieStore.get("accessToken")?.value;
 
-  console.log("Server-side accessToken:", !!accessToken);
+  if (!accessToken) return null;
 
-  if (!accessToken) {
-    console.log("SERVER LOG: accessToken not found.");
+  const baseUrl = process.env.BACKEND_API_URL;
+  if (!baseUrl) {
+    console.error("BACKEND_API_URL is not configured.");
     return null;
   }
 
-  const res = await fetch(`${process.env.BACKEND_API_URL}/api/user/me`, {
-    method: "GET",
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-    },
-    cache: "no-store",
-  });
+  try {
+    const res = await fetch(`${baseUrl}/api/user/me`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
+      cache: "no-store",
+    });
 
-  if (!res.ok) {
-    console.log("GetMe failed:", res.status);
+    if (!res.ok) {
+      console.error("GetMe failed:", res.status);
+      return null;
+    }
+
+    const result = await res.json();
+    return result.data.user ?? null;
+  } catch (error) {
+    console.error("Error fetching current user:", error);
     return null;
   }
-
-  const result = await res.json();
-
-  console.log("Logged-in user:", result.data.user);
-
-  return result.data.user;
 };
