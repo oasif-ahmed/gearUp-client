@@ -1,6 +1,9 @@
 import React from "react";
-import { getCategories, getProviderRentalOrders, updateRentalOrderStatusAction } from "@/services/provider.service";
-import { getAllGearItems } from "@/services/gear-item.service";
+import {
+  getCategories,
+  getMyProviderGearItems,
+  getProviderRentalOrders,
+} from "@/services/provider.service";
 import { getMe } from "@/services/getMe";
 import ProviderDashboard from "./ProviderDashboard-aligned";
 
@@ -15,15 +18,13 @@ export interface Category {
 }
 
 const ProviderAsyncPage = async () => {
-  const [categories, gearItemsResponse, currentUser, rentalOrdersResponse] = await Promise.all([
+  const [categories, gearItems, currentUser, rentalOrders] = await Promise.all([
     getCategories(),
-    getAllGearItems(),
+    getMyProviderGearItems(),
     getMe(),
     getProviderRentalOrders(),
   ]);
 
-  const gearItems = gearItemsResponse.data.gearItems;
-  const rentalOrders = rentalOrdersResponse;
   const currentUserId = currentUser?.id;
   if (!currentUserId) {
     return <div>Please log in to access your provider dashboard.</div>;

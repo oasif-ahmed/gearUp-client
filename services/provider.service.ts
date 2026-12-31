@@ -17,6 +17,36 @@ export const getCategories = async () => {
 }
 
 
+// get logged-in provider's own gear items
+export async function getMyProviderGearItems() {
+  const cookieStore = await cookies();
+  const accessToken = cookieStore.get("accessToken")?.value;
+
+  if (!accessToken) {
+    return [];
+  }
+
+  try {
+    const response = await fetch(`${process.env.BACKEND_API_URL}/api/provider/gear`, {
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => null);
+      throw new Error(errorData?.message || `Failed to fetch provider gear items: ${response.statusText}`);
+    }
+
+    const result = await response.json();
+    return result?.data?.gearItems || [];
+  } catch (error) {
+    console.error("Error fetching provider gear items:", error);
+    return [];
+  }
+}
+
 // get Provider rental Order
 
 interface GearItem {
