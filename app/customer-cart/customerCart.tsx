@@ -83,6 +83,10 @@ export default function CustomerCart({
     null,
   );
   const [deletingOrderId, setDeletingOrderId] = useState<string | null>(null);
+  const [confirmDialog, setConfirmDialog] = useState<{
+    type: "cancel" | "delete";
+    orderId: string;
+  } | null>(null);
 
   const [loadingInvoiceId, setLoadingInvoiceId] = useState<string | null>(null);
 
@@ -537,48 +541,55 @@ export default function CustomerCart({
     }
   };
 
-  const handleCancelOrder = async (
+  const handleCancelOrder = (
     e: React.MouseEvent<HTMLButtonElement>,
     orderId: string,
   ) => {
     e.stopPropagation();
-
-    if (!confirm("Cancel this rental order?")) return;
-
-    try {
-      setCancellingOrderId(orderId);
-
-      const result = await cancelRentalOrderAction(orderId);
-
-      if (result.success) {
-        toast.success(result.message || "Rental order cancelled successfully!");
-        router.refresh();
-      } else {
-        toast.error(result.message || "Failed to cancel this rental order.");
-      }
-    } catch (error) {
-      console.error("Failed to cancel order:", error);
-      toast.error("An unexpected error occurred while cancelling.");
-    } finally {
-      setCancellingOrderId(null);
-    }
+    setConfirmDialog({ type: "cancel", orderId });
   };
 
-  const handleDeleteCancelledOrder = async (
+  const handleDeleteCancelledOrder = (
     e: React.MouseEvent<HTMLButtonElement>,
     orderId: string,
   ) => {
     e.stopPropagation();
+    setConfirmDialog({ type: "delete", orderId });
+  };
 
-    if (!confirm("Remove this cancelled rental order from your list?")) return;
+  const handleConfirmDialogAction = async () => {
+    if (!confirmDialog) return;
+
+    const { type, orderId } = confirmDialog;
+
+    if (type === "cancel") {
+      try {
+        setCancellingOrderId(orderId);
+        const result = await cancelRentalOrderAction(orderId);
+
+        if (result.success) {
+          toast.success(result.message || "Rental order cancelled successfully!");
+          setConfirmDialog(null);
+          router.refresh();
+        } else {
+          toast.error(result.message || "Failed to cancel this rental order.");
+        }
+      } catch (error) {
+        console.error("Failed to cancel order:", error);
+        toast.error("An unexpected error occurred while cancelling.");
+      } finally {
+        setCancellingOrderId(null);
+      }
+      return;
+    }
 
     try {
       setDeletingOrderId(orderId);
-
       const result = await deleteCancelledRentalOrderAction(orderId);
 
       if (result.success) {
         toast.success(result.message || "Cancelled rental order removed.");
+        setConfirmDialog(null);
         if (selectedInvoice?.id === orderId) {
           closeInvoice();
         }
@@ -1249,6 +1260,94 @@ export default function CustomerCart({
             )}
           </div>
         )}
+
+        {/* ====================================== */}
+        {/* CONFIRM ACTION MODAL */}
+        {/* ====================================== */}
+
+        <AnimatePresence>
+          {confirmDialog && (
+            <AnimatedModal
+              onClose={() => {
+                if (cancellingOrderId || deletingOrderId) return;
+                setConfirmDialog(null);
+              }}
+              overlayClassName="z-[70]"
+              panelClassName="max-w-md"
+            >
+              <Card className="w-full rounded-none border-border bg-card p-0 shadow-2xl">
+                <CardHeader className="border-b border-border px-6 py-5">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                        {confirmDialog.type === "delete" ? "Remove cancelled order" : "Cancel rental order"}
+                      </span>
+                      <CardTitle className="mt-2 text-xl font-semibold tracking-tight text-foreground">
+                        {confirmDialog.type === "delete"
+                          ? "Delete this cancelled order?"
+                          : "Cancel this rental order?"}
+                      </CardTitle>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (cancellingOrderId || deletingOrderId) return;
+                        setConfirmDialog(null);
+                      }}
+                      className="p-1 text-muted-foreground hover:text-foreground transition-colors disabled:opacity-50"
+                      aria-label="Close confirmation dialog"
+                      disabled={Boolean(cancellingOrderId || deletingOrderId)}
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+                </CardHeader>
+
+                <CardContent className="px-6 py-5 space-y-5">
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {confirmDialog.type === "delete"
+                      ? "This will permanently remove the cancelled rental order from your list. This action cannot be undone."
+                      : "This will cancel the rental order. You can remove it from your list after it is cancelled."}
+                  </p>
+
+                  <div className="rounded-none border border-border bg-background px-3 py-2">
+                    <p className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Order ID</p>
+                    <p className="mt-1 text-xs font-semibold text-foreground">
+                      INV #{confirmDialog.orderId.slice(0, 8).toUpperCase()}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center justify-end gap-2 pt-1">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="rounded-none border-border"
+                      onClick={() => setConfirmDialog(null)}
+                      disabled={Boolean(cancellingOrderId || deletingOrderId)}
+                    >
+                      Keep
+                    </Button>
+                    <Button
+                      type="button"
+                      className="rounded-none bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                      onClick={handleConfirmDialogAction}
+                      disabled={Boolean(cancellingOrderId || deletingOrderId)}
+                    >
+                      {(cancellingOrderId === confirmDialog.orderId || deletingOrderId === confirmDialog.orderId) ? (
+                        <>
+                          <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                          {confirmDialog.type === "delete" ? "Removing..." : "Cancelling..."}
+                        </>
+                      ) : (
+                        confirmDialog.type === "delete" ? "Remove Order" : "Cancel Order"
+                      )}
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </AnimatedModal>
+          )}
+        </AnimatePresence>
 
         {/* ====================================== */}
         {/* INVOICE MODAL */}
