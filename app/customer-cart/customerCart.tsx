@@ -52,6 +52,7 @@ type CustomerCartProps = {
 
   createRentalOrderAction: (payload: any) => Promise<any>;
   cancelRentalOrderAction: (orderId: string) => Promise<any>;
+  deleteCancelledRentalOrderAction: (orderId: string) => Promise<any>;
   getRentalOrderDetailsAction: (orderId: string) => Promise<any>;
   createPaymentAction: (orderId: string) => Promise<any>;
 };
@@ -63,6 +64,7 @@ export default function CustomerCart({
   myReviews = [],
   createRentalOrderAction,
   cancelRentalOrderAction,
+  deleteCancelledRentalOrderAction,
   getRentalOrderDetailsAction,
   createPaymentAction,
 }: CustomerCartProps) {
@@ -80,6 +82,7 @@ export default function CustomerCart({
   const [cancellingOrderId, setCancellingOrderId] = useState<string | null>(
     null,
   );
+  const [deletingOrderId, setDeletingOrderId] = useState<string | null>(null);
 
   const [loadingInvoiceId, setLoadingInvoiceId] = useState<string | null>(null);
 
@@ -561,6 +564,36 @@ export default function CustomerCart({
     }
   };
 
+  const handleDeleteCancelledOrder = async (
+    e: React.MouseEvent<HTMLButtonElement>,
+    orderId: string,
+  ) => {
+    e.stopPropagation();
+
+    if (!confirm("Remove this cancelled rental order from your list?")) return;
+
+    try {
+      setDeletingOrderId(orderId);
+
+      const result = await deleteCancelledRentalOrderAction(orderId);
+
+      if (result.success) {
+        toast.success(result.message || "Cancelled rental order removed.");
+        if (selectedInvoice?.id === orderId) {
+          closeInvoice();
+        }
+        router.refresh();
+      } else {
+        toast.error(result.message || "Failed to remove this cancelled rental order.");
+      }
+    } catch (error) {
+      console.error("Failed to delete cancelled order:", error);
+      toast.error("An unexpected error occurred while removing the order.");
+    } finally {
+      setDeletingOrderId(null);
+    }
+  };
+
   // ============================================
   // UI
   // ============================================
@@ -722,13 +755,35 @@ export default function CustomerCart({
                               type="button"
                               disabled={
                                 cancellingOrderId === order.id ||
-                                loadingInvoiceId === order.id
+                                loadingInvoiceId === order.id ||
+                                deletingOrderId === order.id
                               }
                               onClick={(e) => handleCancelOrder(e, order.id)}
                               className="p-1 text-muted-foreground hover:text-destructive transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                               title="Cancel order"
                             >
                               {cancellingOrderId === order.id ? (
+                                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                              ) : (
+                                <X className="h-4 w-4" />
+                              )}
+                            </button>
+                          )}
+
+                          {order.status === "CANCELLED" && (
+                            <button
+                              type="button"
+                              disabled={
+                                deletingOrderId === order.id ||
+                                cancellingOrderId === order.id ||
+                                loadingInvoiceId === order.id
+                              }
+                              onClick={(e) => handleDeleteCancelledOrder(e, order.id)}
+                              className="p-1 text-muted-foreground hover:text-destructive transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                              title="Remove cancelled order"
+                              aria-label="Remove cancelled order"
+                            >
+                              {deletingOrderId === order.id ? (
                                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
                               ) : (
                                 <X className="h-4 w-4" />

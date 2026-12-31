@@ -2,6 +2,7 @@ import {
   getCustomerRentalOrders,
   createRentalOrder,
   cancelRentalOrder,
+  deleteCancelledRentalOrder,
   getRentalOrderDetailsAction,
 } from "@/services/rental-order.service";
 
@@ -41,6 +42,7 @@ export default async function CustomerCartPage() {
         myReviews={myReviews}
         createRentalOrderAction={createRentalOrder}
         cancelRentalOrderAction={cancelRentalOrder}
+        deleteCancelledRentalOrderAction={deleteCancelledRentalOrder}
         getRentalOrderDetailsAction={getRentalOrderDetailsAction}
         createPaymentAction={createPaymentAction}
       />

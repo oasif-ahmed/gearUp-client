@@ -148,6 +148,45 @@ export async function cancelRentalOrder(orderId: string) {
   }
 }
 
+export async function deleteCancelledRentalOrder(orderId: string) {
+  try {
+    const cookieStore = await cookies();
+    const token = cookieStore.get("accessToken")?.value;
+
+    const response = await fetch(
+      `https://gear-up-ivory-nine.vercel.app/api/rentals/${orderId}`,
+      {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+      }
+    );
+
+    const result = await response.json();
+
+    if (response.ok && result.success) {
+      revalidatePath("/customer-cart");
+      return {
+        success: true,
+        message: result.message || "Cancelled rental order deleted successfully!",
+      };
+    } else {
+      return {
+        success: false,
+        message: result.message || "Failed to delete this cancelled rental order.",
+      };
+    }
+  } catch (error) {
+    console.error("Error deleting cancelled rental order:", error);
+    return {
+      success: false,
+      message: "An unexpected network error occurred while deleting the order.",
+    };
+  }
+}
+
 
 
 
