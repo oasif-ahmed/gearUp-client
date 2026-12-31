@@ -568,15 +568,21 @@ export default function CustomerCart({
         const result = await cancelRentalOrderAction(orderId);
 
         if (result.success) {
-          toast.success(result.message || "Rental order cancelled successfully!");
+          toast.success("Order cancelled", {
+            description: result.message || "Rental order cancelled successfully.",
+          });
           setConfirmDialog(null);
           router.refresh();
         } else {
-          toast.error(result.message || "Failed to cancel this rental order.");
+          toast.error("Cancel failed", {
+            description: result.message || "Failed to cancel this rental order.",
+          });
         }
       } catch (error) {
         console.error("Failed to cancel order:", error);
-        toast.error("An unexpected error occurred while cancelling.");
+        toast.error("Cancel failed", {
+          description: "An unexpected error occurred while cancelling the order.",
+        });
       } finally {
         setCancellingOrderId(null);
       }
@@ -588,18 +594,24 @@ export default function CustomerCart({
       const result = await deleteCancelledRentalOrderAction(orderId);
 
       if (result.success) {
-        toast.success(result.message || "Cancelled rental order removed.");
+        toast.success("Order removed", {
+          description: result.message || "Cancelled rental order removed successfully.",
+        });
         setConfirmDialog(null);
         if (selectedInvoice?.id === orderId) {
           closeInvoice();
         }
         router.refresh();
       } else {
-        toast.error(result.message || "Failed to remove this cancelled rental order.");
+        toast.error("Remove failed", {
+          description: result.message || "Failed to remove this cancelled rental order.",
+        });
       }
     } catch (error) {
       console.error("Failed to delete cancelled order:", error);
-      toast.error("An unexpected error occurred while removing the order.");
+      toast.error("Remove failed", {
+        description: "An unexpected error occurred while removing the order.",
+      });
     } finally {
       setDeletingOrderId(null);
     }
@@ -772,6 +784,7 @@ export default function CustomerCart({
                               onClick={(e) => handleCancelOrder(e, order.id)}
                               className="p-1 text-muted-foreground hover:text-destructive transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                               title="Cancel order"
+                              aria-label="Cancel order"
                             >
                               {cancellingOrderId === order.id ? (
                                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -790,14 +803,14 @@ export default function CustomerCart({
                                 loadingInvoiceId === order.id
                               }
                               onClick={(e) => handleDeleteCancelledOrder(e, order.id)}
-                              className="p-1 text-muted-foreground hover:text-destructive transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                              className="p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                               title="Remove cancelled order"
                               aria-label="Remove cancelled order"
                             >
                               {deletingOrderId === order.id ? (
                                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
                               ) : (
-                                <X className="h-4 w-4" />
+                                <Trash2 className="h-3.5 w-3.5" />
                               )}
                             </button>
                           )}

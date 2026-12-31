@@ -20,6 +20,7 @@ import {
   Upload,
   Layers,
   Image as ImageIcon,
+  Loader2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -247,6 +248,8 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
   const [isUpdating, setIsUpdating] = useState(false);
   const [editMessage, setEditMessage] = useState("");
   const [editSuccess, setEditSuccess] = useState(false);
+  const [deleteGearTarget, setDeleteGearTarget] = useState<GearItem | null>(null);
+  const [isDeletingGearId, setIsDeletingGearId] = useState<string | null>(null);
 
   // Filter gear items belonging to the current provider
   const myGearItems = useMemo(() => {
@@ -505,29 +508,36 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
     }
   };
 
-  const handleDeleteGear = async (gearId: string) => {
-    if (!confirm("Are you sure you want to delete this gear item?")) return;
+  const handleDeleteGear = (item: GearItem) => {
+    setDeleteGearTarget(item);
+  };
 
+  const handleConfirmDeleteGear = async () => {
+    if (!deleteGearTarget) return;
+
+    const gearId = deleteGearTarget.id;
     try {
+      setIsDeletingGearId(gearId);
       const result = await deleteGearItem(gearId);
       if (result.success) {
-        toast.success("Gear Deleted", {
-          description: result.message || "Gear item deleted successfully!",
+        toast.success("Gear deleted", {
+          description: result.message || "Gear item deleted successfully.",
         });
-        
-        // Immediately filter out the deleted item from local inventory state
         setInventory((prev) => prev.filter((item) => item.id !== gearId));
-        
-        // Refresh server components and re-fetch page data
+        setDeleteGearTarget(null);
         router.refresh();
       } else {
-        toast.error("Delete Failed", {
+        toast.error("Delete failed", {
           description: result.message || "Failed to delete gear item.",
         });
       }
     } catch (error) {
       console.error("Delete error:", error);
-      toast.error("An error occurred while deleting the gear item.");
+      toast.error("Delete failed", {
+        description: "An unexpected error occurred while deleting the gear item.",
+      });
+    } finally {
+      setIsDeletingGearId(null);
     }
   };
 
@@ -1210,7 +1220,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                         <Button
                           variant="ghost"
                           size="sm"
-                          onClick={() => handleDeleteGear(item.id)}
+                          onClick={() => handleDeleteGear(item)}
                           className="h-7 text-xs rounded-none text-destructive hover:text-destructive hover:bg-destructive/10"
                         >
                           Delete
@@ -1895,11 +1905,19 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                   variant="outline"
                   onClick={() => setEditingItem(null)}
                   disabled={isUpdating}
+                  className="rounded-none"
                 >
                   Cancel
                 </Button>
-                <Button type="submit" disabled={isUpdating}>
-                  {isUpdating ? "Saving Changes..." : "Save Changes"}
+                <Button type="submit" disabled={isUpdating} className="rounded-none">
+                  {isUpdating ? (
+                    <>
+                      <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                      Saving...
+                    </>
+                  ) : (
+                    "Save Changes"
+                  )}
                 </Button>
               </div>
             </form>
@@ -1909,7 +1927,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
 
       {/* RESTOCK MODAL */}
         {restockItem && (
-        <AnimatedModal key="restock" onClose={() => setRestockItem(null)} overlayClassName="z-50">
+        <AnimatedModal key="restock" onClose={() => !isRestocking && setRestockItem(null)} overlayClassName="z-50">
           <div className="w-full max-w-md border border-border bg-card p-6 rounded-none shadow-lg space-y-4">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div>
@@ -1923,8 +1941,10 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
               </div>
 
               <button
-                onClick={() => setRestockItem(null)}
-                className="text-muted-foreground hover:text-foreground transition-colors"
+                onClick={() => !isRestocking && setRestockItem(null)}
+                className="text-muted-foreground hover:text-foreground transition-colors disabled:opacity-50"
+                disabled={isRestocking}
+                aria-label="Close restock modal"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -1964,6 +1984,7 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                   variant="outline"
                   onClick={() => setRestockItem(null)}
                   className="rounded-none text-xs h-9 border-border"
+                  disabled={isRestocking}
                 >
                   Cancel
                 </Button>
@@ -1973,10 +1994,101 @@ export default function ProviderDashboard(props: ProviderDashboardProps) {
                   disabled={isRestocking}
                   className="rounded-none bg-forest text-white hover:bg-forest/90 text-xs h-9 px-4"
                 >
-                  {isRestocking ? "Updating..." : "Confirm Restock"}
+                  {isRestocking ? (
+                    <>
+                      <Loader2 className="h-3.5 w-3.5 mr-2 animate-spin" />
+                      Updating...
+                    </>
+                  ) : (
+                    "Confirm Restock"
+                  )}
                 </Button>
               </div>
             </form>
+          </div>
+        </AnimatedModal>
+      )}
+
+      {/* DELETE GEAR CONFIRM MODAL */}
+      {deleteGearTarget && (
+        <AnimatedModal
+          key="delete-gear"
+          onClose={() => {
+            if (isDeletingGearId) return;
+            setDeleteGearTarget(null);
+          }}
+          overlayClassName="z-[70]"
+          panelClassName="max-w-md"
+        >
+          <div className="w-full border border-border bg-card p-0 shadow-2xl">
+            <div className="border-b border-border px-6 py-5">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                    Inventory action
+                  </span>
+                  <h3 className="mt-2 text-xl font-semibold tracking-tight text-foreground">
+                    Delete this listing?
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (isDeletingGearId) return;
+                    setDeleteGearTarget(null);
+                  }}
+                  className="p-1 text-muted-foreground hover:text-foreground transition-colors disabled:opacity-50"
+                  aria-label="Close delete confirmation"
+                  disabled={Boolean(isDeletingGearId)}
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="px-6 py-5 space-y-5">
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                This will permanently remove the gear listing from your inventory. If the item has rental history, the server may block deletion.
+              </p>
+
+              <div className="rounded-none border border-border bg-background px-3 py-3">
+                <p className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Listing</p>
+                <p className="mt-1 text-sm font-semibold text-foreground">{deleteGearTarget.name}</p>
+                <p className="mt-1 text-[11px] text-muted-foreground">
+                  {deleteGearTarget.brand ? `${deleteGearTarget.brand} • ` : ""}ID: {deleteGearTarget.id.slice(0, 8).toUpperCase()}
+                </p>
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-1">
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="rounded-none border-border"
+                  onClick={() => setDeleteGearTarget(null)}
+                  disabled={Boolean(isDeletingGearId)}
+                >
+                  Keep Listing
+                </Button>
+                <Button
+                  type="button"
+                  className="rounded-none bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                  onClick={handleConfirmDeleteGear}
+                  disabled={Boolean(isDeletingGearId)}
+                >
+                  {isDeletingGearId === deleteGearTarget.id ? (
+                    <>
+                      <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                      Deleting...
+                    </>
+                  ) : (
+                    <>
+                      <Trash2 className="h-4 w-4 mr-2" />
+                      Delete Listing
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
           </div>
         </AnimatedModal>
       )}
