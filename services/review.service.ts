@@ -1,5 +1,6 @@
 "use server";
 
+import { getBackendUrl } from "@/lib/backend-url";
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 
@@ -20,7 +21,7 @@ export async function createReview(payload: CreateReviewPayload) {
     const cookieStore = await cookies();
     const token = cookieStore.get("accessToken")?.value;
 
-    const res = await fetch("https://gear-up-ivory-nine.vercel.app/api/reviews", {
+    const res = await fetch(`${getBackendUrl()}/api/reviews`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -56,7 +57,7 @@ export async function createReview(payload: CreateReviewPayload) {
 // 2. Get Reviews for a Specific Gear Item
 export async function getReviewsForGear(gearItemId: string) {
   try {
-    const res = await fetch(`https://gear-up-ivory-nine.vercel.app/api/reviews/gear/${gearItemId}`, {
+    const res = await fetch(`${getBackendUrl()}/api/reviews/gear/${gearItemId}`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -78,7 +79,7 @@ export async function getMyReviews() {
     const cookieStore = await cookies();
     const token = cookieStore.get("accessToken")?.value;
 
-    const res = await fetch("https://gear-up-ivory-nine.vercel.app/api/reviews/my-reviews", {
+    const res = await fetch(`${getBackendUrl()}/api/reviews/my-reviews`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -101,7 +102,7 @@ export async function updateReview(reviewId: string, payload: UpdateReviewPayloa
     const cookieStore = await cookies();
     const token = cookieStore.get("accessToken")?.value;
 
-    const res = await fetch(`https://gear-up-ivory-nine.vercel.app/api/reviews/${reviewId}`, {
+    const res = await fetch(`${getBackendUrl()}/api/reviews/${reviewId}`, {
       method: "PATCH", // Using PATCH or PUT depending on your backend routing
       headers: {
         "Content-Type": "application/json",
@@ -140,7 +141,7 @@ export async function deleteReview(reviewId: string) {
     const cookieStore = await cookies();
     const token = cookieStore.get("accessToken")?.value;
 
-    const res = await fetch(`https://gear-up-ivory-nine.vercel.app/api/reviews/${reviewId}`, {
+    const res = await fetch(`${getBackendUrl()}/api/reviews/${reviewId}`, {
       method: "DELETE",
       headers: {
         "Content-Type": "application/json",

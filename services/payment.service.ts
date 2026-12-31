@@ -1,4 +1,5 @@
 
+import { getBackendUrl } from "@/lib/backend-url";
 "use server";
 
 import { cookies } from "next/headers";
@@ -22,7 +23,7 @@ export const createPaymentAction = async (rentalOrderId: string) => {
       };
     }
 
-    const response = await fetch(`${process.env.BACKEND_API_URL}/api/payments/create`, {
+    const response = await fetch(`${getBackendUrl()}/api/payments/create`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -74,7 +75,7 @@ export const getPaymentHistoryAction = async () => {
       };
     }
 
-    const response = await fetch(`${process.env.BACKEND_API_URL}/api/payments`, {
+    const response = await fetch(`${getBackendUrl()}/api/payments`, {
       method: "GET",
       headers: {
         Authorization: `Bearer ${accessToken}`,

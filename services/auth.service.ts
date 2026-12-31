@@ -1,4 +1,5 @@
 "use server";
+import { getBackendUrl } from "@/lib/backend-url";
 import { jwtUtils } from "@/utils/jwt";
 import { JwtPayload } from "jsonwebtoken";
 import { revalidatePath } from "next/cache";
@@ -25,7 +26,7 @@ export const loginUser = async (prevState: any, formData: FormData) => {
   const email = formData.get("email") as string;
   const password = formData.get("password") as string;
 
-  const res = await fetch(`${process.env.BACKEND_API_URL}/api/auth/login`, {
+  const res = await fetch(`${getBackendUrl()}/api/auth/login`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -109,7 +110,7 @@ export const registerUser = async (prevState: any, formData: FormData) => {
 
   try {
     const res = await fetch(
-      `${process.env.BACKEND_API_URL}/api/user/register`,
+      `${getBackendUrl()}/api/user/register`,
       {
         method: "POST",
         headers: {
@@ -180,7 +181,7 @@ export const updateProfile = async (payload: {
     const cookieStore = await cookies();
     const accessToken = cookieStore.get("accessToken")?.value;
 
-    const res = await fetch(`${process.env.BACKEND_API_URL}/api/user/me`, {
+    const res = await fetch(`${getBackendUrl()}/api/user/me`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",

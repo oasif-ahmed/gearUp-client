@@ -1,5 +1,6 @@
 "use server";
 
+import { getBackendUrl } from "@/lib/backend-url";
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 
@@ -8,7 +9,7 @@ export async function getAllUsers() {
     const cookieStore = await cookies();
     const token = cookieStore.get("accessToken")?.value;
 
-    const res = await fetch(`${process.env.BACKEND_API_URL}/api/admin/users`, {
+    const res = await fetch(`${getBackendUrl()}/api/admin/users`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -30,7 +31,7 @@ export async function updateUserStatus(userId: string, activeStatus: string) {
     const cookieStore = await cookies();
     const token = cookieStore.get("accessToken")?.value;
 
-    const res = await fetch(`${process.env.BACKEND_API_URL}/api/admin/users/${userId}`, {
+    const res = await fetch(`${getBackendUrl()}/api/admin/users/${userId}`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
@@ -58,7 +59,7 @@ export async function getAllAdminGear() {
     const cookieStore = await cookies();
     const token = cookieStore.get("accessToken")?.value;
 
-    const res = await fetch(`${process.env.BACKEND_API_URL}/api/admin/gear`, {
+    const res = await fetch(`${getBackendUrl()}/api/admin/gear`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -80,7 +81,7 @@ export async function getAllAdminRentalOrders() {
     const cookieStore = await cookies();
     const token = cookieStore.get("accessToken")?.value;
 
-    const res = await fetch(`${process.env.BACKEND_API_URL}/api/admin/rentals`, {
+    const res = await fetch(`${getBackendUrl()}/api/admin/rentals`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -102,7 +103,7 @@ export async function createCategory(payload: { name: string; description: strin
     const cookieStore = await cookies();
     const token = cookieStore.get("accessToken")?.value;
 
-    const res = await fetch(`${process.env.BACKEND_API_URL}/api/admin/categories`, {
+    const res = await fetch(`${getBackendUrl()}/api/admin/categories`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -130,7 +131,7 @@ export async function getCategoriesWithGear() {
     const cookieStore = await cookies();
     const token = cookieStore.get("accessToken")?.value;
 
-    const res = await fetch(`${process.env.BACKEND_API_URL}/api/admin/categories`, {
+    const res = await fetch(`${getBackendUrl()}/api/admin/categories`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",

@@ -1,3 +1,4 @@
+import { getBackendUrl } from "@/lib/backend-url";
 import { cookies } from "next/headers";
 
 export const getMe = async () => {
@@ -6,14 +7,8 @@ export const getMe = async () => {
 
   if (!accessToken) return null;
 
-  const baseUrl = process.env.BACKEND_API_URL;
-  if (!baseUrl) {
-    console.error("BACKEND_API_URL is not configured.");
-    return null;
-  }
-
   try {
-    const res = await fetch(`${baseUrl}/api/user/me`, {
+    const res = await fetch(`${getBackendUrl()}/api/user/me`, {
       method: "GET",
       headers: {
         Authorization: `Bearer ${accessToken}`,

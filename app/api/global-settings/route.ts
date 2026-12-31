@@ -1,3 +1,4 @@
+import { getBackendUrl } from "@/lib/backend-url";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { rentalConfig, RentalConfig } from "@/lib/rental.config";
@@ -16,7 +17,7 @@ function mergeConfig(saved?: Partial<RentalConfig> | null): RentalConfig {
 
 export async function GET() {
   try {
-    const res = await fetch(`${process.env.BACKEND_API_URL}/api/platform-settings`, {
+    const res = await fetch(`${getBackendUrl()}/api/platform-settings`, {
       cache: "no-store",
     });
     if (!res.ok) return NextResponse.json({ config: rentalConfig });
@@ -35,7 +36,7 @@ export async function POST(request: Request) {
     }
 
     const token = (await cookies()).get("accessToken")?.value;
-    const res = await fetch(`${process.env.BACKEND_API_URL}/api/platform-settings`, {
+    const res = await fetch(`${getBackendUrl()}/api/platform-settings`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",

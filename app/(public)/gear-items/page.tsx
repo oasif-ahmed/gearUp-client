@@ -1,3 +1,4 @@
+import { getBackendUrl } from "@/lib/backend-url";
 import { cookies } from "next/headers";
 import { getGearCategories } from "@/services/gear-item.service";
 import { getMe } from "@/services/getMe";
@@ -26,7 +27,7 @@ async function getProviderGearItems() {
   if (!token) return [];
 
   try {
-    const res = await fetch(`${process.env.BACKEND_API_URL}/api/provider/gear`, {
+    const res = await fetch(`${getBackendUrl()}/api/provider/gear`, {
       headers: { Authorization: `Bearer ${token}` },
       cache: "no-store",
     });
@@ -40,7 +41,7 @@ async function getProviderGearItems() {
 
 async function getAllGearItems() {
   try {
-    const res = await fetch(`${process.env.BACKEND_API_URL}/api/gear`, { cache: "no-store" });
+    const res = await fetch(`${getBackendUrl()}/api/gear`, { cache: "no-store" });
     if (!res.ok) return [];
     const json = await res.json();
     return json?.data?.gearItems || [];

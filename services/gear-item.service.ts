@@ -1,9 +1,10 @@
 "use server";
 
+import { getBackendUrl } from "@/lib/backend-url";
 import { cookies } from "next/headers";
 
 export const getAllGearItems = async () => {
-  const res = await fetch(`${process.env.BACKEND_API_URL}/api/gear`, {
+  const res = await fetch(`${getBackendUrl()}/api/gear`, {
     cache: "no-store"
   });
 
@@ -14,7 +15,7 @@ export const getAllGearItems = async () => {
 }
 
 export const getGearCategories = async () => {
-  const res = await fetch(`${process.env.BACKEND_API_URL}/api/categories`, {
+  const res = await fetch(`${getBackendUrl()}/api/categories`, {
     cache: "no-store"
   });
 
@@ -27,7 +28,7 @@ export const getGearCategories = async () => {
 }
 
 export const getGearItemById = async (id: string) => {
-  const res = await fetch(`${process.env.BACKEND_API_URL}/api/gear/${id}`, {
+  const res = await fetch(`${getBackendUrl()}/api/gear/${id}`, {
     cache: "no-store"
   });
 
@@ -192,10 +193,10 @@ export const addGearItem = async (
       };
     }
 
-    const backendUrl = process.env.BACKEND_API_URL;
+    const backendUrl = getBackendUrl();
 
     if (!backendUrl) {
-      throw new Error("BACKEND_API_URL is not configured.");
+      throw new Error("Failed to reach backend API.");
     }
 
     const response = await fetch(`${backendUrl}/api/provider/gear`, {
@@ -455,10 +456,10 @@ export const updateGearItem = async (
       };
     }
 
-    const backendUrl = process.env.BACKEND_API_URL;
+    const backendUrl = getBackendUrl();
 
     if (!backendUrl) {
-      throw new Error("BACKEND_API_URL is not configured.");
+      throw new Error("Failed to reach backend API.");
     }
 
     // Send PATCH request to your backend.
@@ -516,9 +517,9 @@ export const deleteGearItem = async (gearId: string): Promise<AddGearState> => {
       };
     }
 
-    const backendUrl = process.env.BACKEND_API_URL;
+    const backendUrl = getBackendUrl();
     if (!backendUrl) {
-      throw new Error("BACKEND_API_URL is not configured.");
+      throw new Error("Failed to reach backend API.");
     }
 
     const response = await fetch(
@@ -571,7 +572,7 @@ export const restockGearItem = async (
       return { success: false, message: "Unauthorized: Missing access token." };
     }
 
-    const backendUrl = process.env.BACKEND_API_URL;
+    const backendUrl = getBackendUrl();
     
     const response = await fetch(
       `${backendUrl}/api/provider/gear/${gearId}/stock`,

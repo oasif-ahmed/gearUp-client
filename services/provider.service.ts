@@ -1,10 +1,11 @@
 "use server";
 
+import { getBackendUrl } from "@/lib/backend-url";
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 
 export const getCategories = async () => {
-    const res = await fetch(`${process.env.BACKEND_API_URL}/api/categories`, {
+    const res = await fetch(`${getBackendUrl()}/api/categories`, {
         cache: "no-store"
     });
 
@@ -27,7 +28,7 @@ export async function getMyProviderGearItems() {
   }
 
   try {
-    const response = await fetch(`${process.env.BACKEND_API_URL}/api/provider/gear`, {
+    const response = await fetch(`${getBackendUrl()}/api/provider/gear`, {
       headers: {
         Authorization: `Bearer ${accessToken}`,
       },
@@ -83,7 +84,7 @@ export async function getProviderRentalOrders(): Promise<RentalOrder[]> {
     const cookieStore =  await cookies();
     const accessToken = cookieStore.get("accessToken")?.value;
   try {
-    const response = await fetch(`${process.env.BACKEND_API_URL}/api/provider/orders`, {
+    const response = await fetch(`${getBackendUrl()}/api/provider/orders`, {
       headers: {
       Authorization: `Bearer ${accessToken}`,
     },
@@ -113,7 +114,7 @@ export async function updateRentalOrderStatusAction(orderId: string, status: str
   const accessToken = cookieStore.get("accessToken")?.value;
 
   try {
-    const response = await fetch(`${process.env.BACKEND_API_URL}/api/provider/orders/${orderId}`, {
+    const response = await fetch(`${getBackendUrl()}/api/provider/orders/${orderId}`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
@@ -153,7 +154,7 @@ export async function getMyProviderShop() {
   if (!accessToken) return null;
 
   try {
-    const response = await fetch(`${process.env.BACKEND_API_URL}/api/provider/shop`, {
+    const response = await fetch(`${getBackendUrl()}/api/provider/shop`, {
       headers: { Authorization: `Bearer ${accessToken}` },
       cache: "no-store",
     });

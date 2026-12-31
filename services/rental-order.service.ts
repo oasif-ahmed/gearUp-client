@@ -1,3 +1,4 @@
+import { getBackendUrl } from "@/lib/backend-url";
 // this is API s form Customer
 
 "use server";
@@ -32,7 +33,7 @@ export async function getCustomerRentalOrders(): Promise<CustomerRentalOrder[]> 
   const accessToken = cookieStore.get("accessToken")?.value;
 
   try {
-    const response = await fetch(`${process.env.BACKEND_API_URL}/api/rentals`, {
+    const response = await fetch(`${getBackendUrl()}/api/rentals`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -74,7 +75,7 @@ export async function createRentalOrder(payload: CartCheckoutPayload) {
     const token = cookieStore.get("accessToken")?.value; // Adjust token cookie name if necessary
 
     // 2. Dispatch POST request to your backend rentals endpoint
-    const response = await fetch("https://gear-up-ivory-nine.vercel.app/api/rentals", {
+    const response = await fetch(`${getBackendUrl()}/api/rentals`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -115,7 +116,7 @@ export async function cancelRentalOrder(orderId: string) {
     const token = cookieStore.get("accessToken")?.value;
 
     const response = await fetch(
-      `https://gear-up-ivory-nine.vercel.app/api/rentals/${orderId}/cancel`,
+      `${getBackendUrl()}/api/rentals/${orderId}/cancel`,
       {
         method: "PATCH",
         headers: {
@@ -154,7 +155,7 @@ export async function deleteCancelledRentalOrder(orderId: string) {
     const token = cookieStore.get("accessToken")?.value;
 
     const response = await fetch(
-      `https://gear-up-ivory-nine.vercel.app/api/rentals/${orderId}`,
+      `${getBackendUrl()}/api/rentals/${orderId}`,
       {
         method: "DELETE",
         headers: {
@@ -208,7 +209,7 @@ export const getRentalOrderDetailsAction = async (
     }
 
     const response = await fetch(
-      `${process.env.BACKEND_API_URL}/api/rentals/${rentalOrderId}`,
+      `${getBackendUrl()}/api/rentals/${rentalOrderId}`,
       {
         method: "GET",
         headers: {

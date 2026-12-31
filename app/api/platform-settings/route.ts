@@ -1,3 +1,4 @@
+import { getBackendUrl } from "@/lib/backend-url";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { rentalConfig, RentalConfig } from "@/lib/rental.config";
@@ -29,7 +30,7 @@ export async function GET(request: Request) {
 
   try {
     const res = await fetch(
-      `${process.env.BACKEND_API_URL}/api/admin/providers/${encodeURIComponent(providerId)}/shop`,
+      `${getBackendUrl()}/api/admin/providers/${encodeURIComponent(providerId)}/shop`,
       { headers: await adminHeaders(), cache: "no-store" },
     );
     if (!res.ok) return NextResponse.json({ config: rentalConfig, shop: null });
@@ -57,7 +58,7 @@ export async function POST(request: Request) {
     }
 
     const res = await fetch(
-      `${process.env.BACKEND_API_URL}/api/admin/providers/${encodeURIComponent(body.providerId)}/shop`,
+      `${getBackendUrl()}/api/admin/providers/${encodeURIComponent(body.providerId)}/shop`,
       {
         method: "PUT",
         headers: await adminHeaders(),

@@ -1,3 +1,4 @@
+import { getBackendUrl } from "@/lib/backend-url";
 import { cookies } from "next/headers";
 import { rentalConfig, RentalConfig } from "@/lib/rental.config";
 
@@ -34,7 +35,7 @@ export async function getActivePlatformConfig(
       const token = (await cookies()).get("accessToken")?.value;
       if (!token) return { config: rentalConfig, shop: null };
 
-      const res = await fetch(`${process.env.BACKEND_API_URL}/api/provider/shop`, {
+      const res = await fetch(`${getBackendUrl()}/api/provider/shop`, {
         headers: { Authorization: `Bearer ${token}` },
         cache: "no-store",
       });
@@ -49,7 +50,7 @@ export async function getActivePlatformConfig(
   }
 
   try {
-    const res = await fetch(`${process.env.BACKEND_API_URL}/api/platform-settings`, {
+    const res = await fetch(`${getBackendUrl()}/api/platform-settings`, {
       cache: "no-store",
     });
     if (!res.ok) return { config: rentalConfig, shop: null };
