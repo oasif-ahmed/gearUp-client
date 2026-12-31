@@ -1,4 +1,5 @@
 import { getAllGearItems, getGearCategories } from "@/services/gear-item.service";
+import { getMe } from "@/services/getMe";
 import GearItemCard from "@/components/gear/gearItemCard";
 import GearFilters from "@/components/gear/gear-filters";
 import Link from "next/link";
@@ -33,23 +34,33 @@ export default async function GearItemsPage({
 
   let gearItems = [];
   let categories: any[] = [];
+  let currentUser: any = null;
 
   try {
-    const [response, categoryResponse] = await Promise.all([
+    const [response, categoryResponse, me] = await Promise.all([
       getAllGearItems(),
       getGearCategories(),
+      getMe(),
     ]);
     gearItems = response?.data?.gearItems || [];
     categories = Array.isArray(categoryResponse) ? categoryResponse : [];
+    currentUser = me;
   } catch (err) {
     console.error("Failed to fetch gear items", err);
   }
+
+  const isProvider = currentUser?.role === "PROVIDER";
+  const providerId = currentUser?.id;
+  const visibleGearItems =
+    isProvider && providerId
+      ? gearItems.filter((item: any) => item?.providerId === providerId)
+      : gearItems;
 
   const categoryNames = Array.from(
     new Set(
       [
         ...categories.map((category: any) => category?.name),
-        ...gearItems.map((item: any) =>
+        ...visibleGearItems.map((item: any) =>
           typeof item.category === "object"
             ? item.category?.name
             : item.category,
@@ -59,7 +70,7 @@ export default async function GearItemsPage({
   ).sort((a: any, b: any) => String(a).localeCompare(String(b)));
 
   // Simple, URL-backed filtering: keyword + category.
-  const filteredItems = gearItems.filter((item: any) => {
+  const filteredItems = visibleGearItems.filter((item: any) => {
     const itemCategory =
       typeof item.category === "object" ? item.category?.name : item.category;
 
