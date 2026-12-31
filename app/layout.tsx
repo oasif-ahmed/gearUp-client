@@ -29,7 +29,7 @@ export default async function RootLayout({
   children: React.ReactNode
 }) {
   const user = await getMe();
-  const activeConfig = await getActivePlatformConfig(user?.email, user?.role, user?.id);
+  const { config } = await getActivePlatformConfig();
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -40,7 +40,7 @@ export default async function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <AppShell user={user} platformConfig={activeConfig}>{children}</AppShell>
+          <AppShell user={user} platformConfig={config}>{children}</AppShell>
         </ThemeProvider>
       </body>
     </html>

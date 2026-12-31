@@ -1,5 +1,4 @@
-import { getAllGearItems, getGearCategories } from "@/services/gear-item.service";
-import { getMe } from "@/services/getMe";
+import { getGearCategories } from "@/services/gear-item.service";
 import GearItemCard from "@/components/gear/gearItemCard";
 import GearFilters from "@/components/gear/gear-filters";
 import Link from "next/link";
@@ -19,6 +18,27 @@ const paramValue = (
   key: string,
 ) => (typeof params[key] === "string" ? (params[key] as string) : "");
 
+async function getActiveShopGear() {
+  try {
+    const res = await fetch(`${process.env.BACKEND_API_URL}/api/shops/active/gear`, { cache: "no-store" });
+    if (!res.ok) return { shop: null, gearItems: [] as any[] };
+    const json = await res.json();
+    return { shop: json?.data?.shop ?? null, gearItems: json?.data?.gearItems ?? [] };
+  } catch {
+    return { shop: null, gearItems: [] as any[] };
+  }
+}
+
+async function getAllGearItemsFallback() {
+  try {
+    const res = await fetch(`${process.env.BACKEND_API_URL}/api/gear`, { cache: "no-store" });
+    const json = await res.json();
+    return json?.data || [];
+  } catch {
+    return [];
+  }
+}
+
 export default async function GearItemsPage({
   searchParams,
 }: {
@@ -32,64 +52,42 @@ export default async function GearItemsPage({
   const searchQuery = searchParam.toLowerCase();
   const categoryFilter = paramValue(resolvedSearchParams, "category");
 
-  let gearItems = [];
+  let gearItems: any[] = [];
   let categories: any[] = [];
-  let currentUser: any = null;
+  let activeShop: any = null;
 
   try {
-    const [response, categoryResponse, me] = await Promise.all([
-      getAllGearItems(),
+    const [active, categoryResponse] = await Promise.all([
+      getActiveShopGear(),
       getGearCategories(),
-      getMe(),
     ]);
-    gearItems = response?.data?.gearItems || [];
-    categories = Array.isArray(categoryResponse) ? categoryResponse : [];
-    currentUser = me;
-  } catch (err) {
-    console.error("Failed to fetch gear items", err);
+    activeShop = active.shop;
+    categories = categoryResponse?.data || [];
+
+    // Single-domain mode: if an active provider/shop is configured, show only its listings.
+    if (activeShop) {
+      gearItems = active.gearItems || [];
+    } else {
+      gearItems = await getAllGearItemsFallback();
+    }
+  } catch (error) {
+    console.error("Error fetching gear data:", error);
   }
 
-  const isProvider = currentUser?.role === "PROVIDER";
-  const providerId = currentUser?.id;
-  const visibleGearItems =
-    isProvider && providerId
-      ? gearItems.filter((item: any) => item?.providerId === providerId)
-      : gearItems;
-
-  const categoryNames = Array.from(
-    new Set(
-      [
-        ...categories.map((category: any) => category?.name),
-        ...visibleGearItems.map((item: any) =>
-          typeof item.category === "object"
-            ? item.category?.name
-            : item.category,
-        ),
-      ].filter(Boolean),
-    ),
-  ).sort((a: any, b: any) => String(a).localeCompare(String(b)));
-
-  // Simple, URL-backed filtering: keyword + category.
-  const filteredItems = visibleGearItems.filter((item: any) => {
-    const itemCategory =
-      typeof item.category === "object" ? item.category?.name : item.category;
-
+  const filteredGear = gearItems.filter((item: any) => {
     const matchesSearch =
       !searchQuery ||
       item.name?.toLowerCase().includes(searchQuery) ||
       item.description?.toLowerCase().includes(searchQuery) ||
-      String(itemCategory || "").toLowerCase().includes(searchQuery) ||
-      String(item.brand || "").toLowerCase().includes(searchQuery);
+      item.category?.name?.toLowerCase().includes(searchQuery);
 
-    const matchesCategory =
-      !categoryFilter ||
-      String(itemCategory || "").toLowerCase() === categoryFilter.toLowerCase();
+    const matchesCategory = !categoryFilter || item.categoryId === categoryFilter;
 
     return matchesSearch && matchesCategory;
   });
 
   return (
-    <div className="min-h-screen w-full bg-background text-foreground selection:bg-lime selection:text-forest">
+    <div className="min-h-screen w-full bg-background text-foreground">
       <div className="mx-auto max-w-6xl space-y-8 px-4 py-12 sm:px-6 lg:px-8">
         <Breadcrumb>
           <BreadcrumbList>
@@ -100,50 +98,43 @@ export default async function GearItemsPage({
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage>Gear Items</BreadcrumbPage>
+              <BreadcrumbPage>{activeShop?.name ? `${activeShop.name} Listings` : "All Gear"}</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
 
-        {/* Header Title Section */}
         <div className="flex flex-col justify-between gap-5 border-b border-border pb-8 md:flex-row md:items-end">
           <div className="space-y-4">
             <div className="inline-flex items-center gap-2 rounded-full bg-fog px-3.5 py-1.5 text-xs font-semibold text-forest">
               <Sparkles className="h-3.5 w-3.5" />
-              Inventory directory
+              {activeShop?.name || "Premium rental catalog"}
             </div>
 
-            <h1 className="text-4xl leading-[0.98] sm:text-5xl">
-              Available gear items
-            </h1>
+            <div className="space-y-3">
+              <h1 className="max-w-3xl text-4xl leading-[0.98] sm:text-5xl">
+                {activeShop?.name ? `${activeShop.name} listings` : "Rental gear, curated for confident shoots"}
+              </h1>
+              <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                {activeShop
+                  ? `Browse available rentals from ${activeShop.name}.`
+                  : "Browse cameras, lenses, audio, and lighting with clear pricing and availability."}
+              </p>
+            </div>
           </div>
 
           <div className="flex w-fit items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-xs font-medium text-muted-foreground">
             <Package className="h-3.5 w-3.5 text-primary" />
-            <strong className="text-foreground">{filteredItems.length}</strong>
-            items listed
+            <strong className="text-foreground">{filteredGear.length}</strong>
+            items found
           </div>
         </div>
 
-        <GearFilters
-          key={`${searchParam}-${categoryFilter}`}
-          categories={categoryNames as string[]}
-          initial={{
-            search: searchParam,
-            category: categoryFilter,
-          }}
-        />
+        <GearFilters categories={categories} />
 
-        {/* Gear Grid Results */}
-        {filteredItems.length > 0 ? (
+        {filteredGear.length > 0 ? (
           <div className="grid grid-cols-1 gap-6 pt-2 md:grid-cols-2 lg:grid-cols-3">
-            {filteredItems.map((item: any) => (
-              <Link
-                href={`/gear-items/${item.id}`}
-                key={item.id}
-                className="group block h-full"
-              >
-                {/* Only the GearItemCard - no extra white wrapper */}
+            {filteredGear.map((item: any) => (
+              <Link href={`/gear-items/${item.id}`} key={item.id} className="group block h-full">
                 <GearItemCard {...item} />
               </Link>
             ))}
@@ -153,19 +144,19 @@ export default async function GearItemsPage({
             <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-fog">
               <Package className="h-6 w-6 text-forest" />
             </span>
-
-            <h3 className="text-lg text-foreground">No equipment found</h3>
-
+            <h3 className="text-lg text-foreground">No gear found</h3>
             <p className="mx-auto max-w-sm text-sm leading-relaxed text-muted-foreground">
-              We couldn&apos;t find any items matching your search. Try another
-              keyword or category.
+              We couldn&apos;t find any gear matching your current search or filters.
             </p>
-
-            <div className="pt-2">
-              <Button asChild className="h-10 px-5 text-sm font-semibold">
-                <Link href="/gear-items">Clear search</Link>
+            {(searchQuery || categoryFilter) && (
+              <Button
+                asChild
+                variant="outline"
+                className="mt-2 rounded-full border-border px-6 text-foreground hover:bg-muted"
+              >
+                <Link href="/gear-items">Clear filters</Link>
               </Button>
-            </div>
+            )}
           </div>
         )}
       </div>
