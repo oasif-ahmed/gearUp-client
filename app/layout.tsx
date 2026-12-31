@@ -29,7 +29,7 @@ export default async function RootLayout({
   children: React.ReactNode
 }) {
   const user = await getMe();
-  const { config } = await getActivePlatformConfig();
+  const { config } = await getActivePlatformConfig(user);
 
   return (
     <html lang="en" suppressHydrationWarning>

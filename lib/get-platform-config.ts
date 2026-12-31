@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { rentalConfig, RentalConfig } from "@/lib/rental.config";
 
 export function mergeRentalConfig(saved?: Partial<RentalConfig> | null): RentalConfig {
@@ -12,7 +13,7 @@ export function mergeRentalConfig(saved?: Partial<RentalConfig> | null): RentalC
   };
 }
 
-export type ActiveShop = {
+export type ProviderShop = {
   id: string;
   providerId: string;
   slug: string;
@@ -21,21 +22,43 @@ export type ActiveShop = {
   isActive: boolean;
 } | null;
 
-export async function getActiveShop(): Promise<ActiveShop> {
-  try {
-    const res = await fetch(`${process.env.BACKEND_API_URL}/api/shops/active`, { cache: "no-store" });
-    if (!res.ok) return null;
-    const json = await res.json();
-    return (json?.data?.shop as ActiveShop) ?? null;
-  } catch {
-    return null;
-  }
-}
+type PlatformUser = { id?: string; role?: string } | null;
 
-export async function getActivePlatformConfig(): Promise<{ config: RentalConfig; shop: ActiveShop }> {
-  const shop = await getActiveShop();
-  return {
-    shop,
-    config: mergeRentalConfig((shop?.settings as Partial<RentalConfig> | null) ?? null),
-  };
+// RentGrid (global) homepage is shown to admins and visitors (non-providers).
+// A provider sees only their own admin-configured name/branding/homepage.
+export async function getActivePlatformConfig(
+  user?: PlatformUser,
+): Promise<{ config: RentalConfig; shop: ProviderShop }> {
+  if (user?.role === "PROVIDER") {
+    try {
+      const token = (await cookies()).get("accessToken")?.value;
+      if (!token) return { config: rentalConfig, shop: null };
+
+      const res = await fetch(`${process.env.BACKEND_API_URL}/api/provider/shop`, {
+        headers: { Authorization: `Bearer ${token}` },
+        cache: "no-store",
+      });
+      if (!res.ok) return { config: rentalConfig, shop: null };
+
+      const json = await res.json();
+      const shop = (json?.data?.shop as ProviderShop) ?? null;
+      return { shop, config: mergeRentalConfig(shop?.settings ?? null) };
+    } catch {
+      return { config: rentalConfig, shop: null };
+    }
+  }
+
+  try {
+    const res = await fetch(`${process.env.BACKEND_API_URL}/api/platform-settings`, {
+      cache: "no-store",
+    });
+    if (!res.ok) return { config: rentalConfig, shop: null };
+    const json = await res.json();
+    return {
+      shop: null,
+      config: mergeRentalConfig(json?.data?.settings ?? null),
+    };
+  } catch {
+    return { config: rentalConfig, shop: null };
+  }
 }

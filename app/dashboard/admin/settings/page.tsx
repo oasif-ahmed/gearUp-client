@@ -31,24 +31,36 @@ const PRESET_DEFAULTS: Record<RentalPresetKey, Partial<RentalConfig>> = {
 interface ProviderOption { id: string; name?: string; email?: string; }
 
 export default function AdminPlatformSettingsPage({ providers = [] }: { providers?: ProviderOption[] }) {
+  const [scope, setScope] = useState<"global" | "provider">("global");
   const [providerId, setProviderId] = useState(providers[0]?.id || "");
   const [shopName, setShopName] = useState("");
-  const [config, setConfig] = useState<RentalConfig>(rentalConfig);
+  const [globalConfig, setGlobalConfig] = useState<RentalConfig>(rentalConfig);
+  const [providerConfig, setProviderConfig] = useState<RentalConfig>(rentalConfig);
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
 
+  const config = scope === "global" ? globalConfig : providerConfig;
+  const setConfig = scope === "global" ? setGlobalConfig : setProviderConfig;
   const selectedProvider = providers.find((p) => p.id === providerId);
 
   useEffect(() => {
+    if (scope === "global") {
+      fetch("/api/global-settings")
+        .then((r) => r.json())
+        .then((data) => { if (data?.config) setGlobalConfig(data.config); })
+        .catch(() => {});
+      return;
+    }
+
     if (!providerId) return;
     fetch(`/api/platform-settings?providerId=${encodeURIComponent(providerId)}`)
       .then((r) => r.json())
       .then((data) => {
-        if (data?.config) setConfig(data.config);
+        if (data?.config) setProviderConfig(data.config);
         setShopName(data?.shop?.name || selectedProvider?.name || "");
       })
       .catch(() => {});
-  }, [providerId]);
+  }, [scope, providerId]);
 
   const applyPreset = (key: RentalPresetKey) => {
     const preset = PRESET_DEFAULTS[key];
@@ -66,19 +78,27 @@ export default function AdminPlatformSettingsPage({ providers = [] }: { provider
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!providerId) { setStatus("Select a provider first."); return; }
+    if (scope === "provider" && !providerId) { setStatus("Select a provider first."); return; }
     setSaving(true);
     setStatus(null);
     try {
-      const res = await fetch("/api/platform-settings", {
+      const res = await fetch(scope === "global" ? "/api/global-settings" : "/api/platform-settings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ providerId, name: shopName, settings: config, isActive: true }),
+        body: JSON.stringify(
+          scope === "global"
+            ? { settings: globalConfig }
+            : { providerId, name: shopName, settings: providerConfig }
+        ),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data?.ok) throw new Error(data?.error || `Failed to save (${res.status})`);
-      setShopName(data?.shop?.name || shopName);
-      setStatus("Saved. This provider's homepage/details are now active on the main site.");
+      if (scope === "provider" && data?.shop?.name) setShopName(data.shop.name);
+      setStatus(
+        scope === "global"
+          ? "Saved RentGrid homepage settings (visible to admin and logged-out visitors)."
+          : "Saved. These details will show only to this provider when they log in."
+      );
     } catch (err) {
       setStatus(err instanceof Error ? err.message : "Error saving settings.");
     } finally {
@@ -90,37 +110,52 @@ export default function AdminPlatformSettingsPage({ providers = [] }: { provider
     <div className="mx-auto max-w-3xl space-y-6 py-4">
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-sm font-semibold">Active Provider Homepage</CardTitle>
+          <CardTitle className="text-sm font-semibold">Platform Settings</CardTitle>
           <CardDescription>
-            Single RentGrid domain, one database. Select a provider to control the main website name and homepage details. The homepage will show only that provider&apos;s listings.
+            Single RentGrid domain, one database. Edit the RentGrid homepage (admin + logged-out visitors) or a selected provider&apos;s homepage (only that provider when logged in).
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <Label>Provider</Label>
-            <select
-              value={providerId}
-              onChange={(e) => { setProviderId(e.target.value); setStatus(null); }}
-              className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm"
-            >
-              <option value="">Select provider</option>
-              {providers.map((p) => (
-                <option key={p.id} value={p.id}>{p.name || p.email} ({p.email})</option>
-              ))}
-            </select>
+          <div className="flex flex-wrap gap-2">
+            <Button type="button" size="sm" variant={scope === "global" ? "default" : "outline"} onClick={() => { setScope("global"); setStatus(null); }}>
+              RentGrid Homepage (Admin / Public)
+            </Button>
+            <Button type="button" size="sm" variant={scope === "provider" ? "default" : "outline"} onClick={() => { setScope("provider"); setStatus(null); }}>
+              Provider Homepage (Provider Only)
+            </Button>
           </div>
-          <div className="space-y-2">
-            <Label htmlFor="shop-name">Shop / Business Name</Label>
-            <Input id="shop-name" value={shopName} onChange={(e) => setShopName(e.target.value)} placeholder="Car Zone Rentals" />
-          </div>
+
+          {scope === "provider" && (
+            <div className="space-y-4 pt-2">
+              <div className="space-y-2">
+                <Label>Provider</Label>
+                <select
+                  value={providerId}
+                  onChange={(e) => { setProviderId(e.target.value); setStatus(null); }}
+                  className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm"
+                >
+                  <option value="">Select provider</option>
+                  {providers.map((p) => (
+                    <option key={p.id} value={p.id}>{p.name || p.email} ({p.email})</option>
+                  ))}
+                </select>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="shop-name">Shop / Business Name</Label>
+                <Input id="shop-name" value={shopName} onChange={(e) => setShopName(e.target.value)} placeholder="Car Zone Rentals" />
+              </div>
+            </div>
+          )}
         </CardContent>
       </Card>
 
       <Card>
         <CardHeader>
-          <CardTitle>Homepage & Branding</CardTitle>
+          <CardTitle>{scope === "global" ? "RentGrid Homepage & Branding" : "Provider Homepage & Branding"}</CardTitle>
           <CardDescription>
-            These changes apply to the main site for the selected provider (name, hero text, homepage sections). Saving makes this provider active.
+            {scope === "global"
+              ? "Shown to admin and when no one is logged in. Providers see their own homepage instead."
+              : "Shown only to the selected provider when they log in, along with only their own listings."}
           </CardDescription>
           <div className="flex flex-wrap items-center gap-2 pt-2">
             <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Quick Presets:</span>
@@ -184,7 +219,7 @@ export default function AdminPlatformSettingsPage({ providers = [] }: { provider
             <div className="space-y-4 border-t pt-5">
               <div>
                 <h3 className="text-sm font-semibold">Terminology</h3>
-                <p className="text-xs text-muted-foreground">Labels used for this provider&apos;s rental business type.</p>
+                <p className="text-xs text-muted-foreground">Labels used for this rental business type.</p>
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2"><Label>Item Singular</Label><Input value={config.terminology.itemSingular} onChange={(e) => setConfig({ ...config, terminology: { ...config.terminology, itemSingular: e.target.value } })} /></div>
@@ -195,9 +230,9 @@ export default function AdminPlatformSettingsPage({ providers = [] }: { provider
             </div>
 
             {status && <p className="rounded-md bg-muted px-3 py-2 text-sm text-foreground">{status}</p>}
-            <div className="flex items-center gap-3">
-              <Button type="submit" disabled={saving || !providerId}>{saving ? "Saving..." : "Save & Make Active"}</Button>
-            </div>
+            <Button type="submit" disabled={saving || (scope === "provider" && !providerId)}>
+              {saving ? "Saving..." : scope === "global" ? "Save RentGrid Homepage" : "Save Provider Homepage"}
+            </Button>
           </form>
         </CardContent>
       </Card>

@@ -1,4 +1,7 @@
+import { cookies } from "next/headers";
 import { getGearCategories } from "@/services/gear-item.service";
+import { getMe } from "@/services/getMe";
+import { getActivePlatformConfig } from "@/lib/get-platform-config";
 import GearItemCard from "@/components/gear/gearItemCard";
 import GearFilters from "@/components/gear/gear-filters";
 import Link from "next/link";
@@ -18,22 +21,29 @@ const paramValue = (
   key: string,
 ) => (typeof params[key] === "string" ? (params[key] as string) : "");
 
-async function getActiveShopGear() {
+async function getProviderGearItems() {
+  const token = (await cookies()).get("accessToken")?.value;
+  if (!token) return [];
+
   try {
-    const res = await fetch(`${process.env.BACKEND_API_URL}/api/shops/active/gear`, { cache: "no-store" });
-    if (!res.ok) return { shop: null, gearItems: [] as any[] };
+    const res = await fetch(`${process.env.BACKEND_API_URL}/api/provider/gear`, {
+      headers: { Authorization: `Bearer ${token}` },
+      cache: "no-store",
+    });
+    if (!res.ok) return [];
     const json = await res.json();
-    return { shop: json?.data?.shop ?? null, gearItems: json?.data?.gearItems ?? [] };
+    return json?.data?.gearItems || [];
   } catch {
-    return { shop: null, gearItems: [] as any[] };
+    return [];
   }
 }
 
-async function getAllGearItemsFallback() {
+async function getAllGearItems() {
   try {
     const res = await fetch(`${process.env.BACKEND_API_URL}/api/gear`, { cache: "no-store" });
+    if (!res.ok) return [];
     const json = await res.json();
-    return json?.data || [];
+    return json?.data?.gearItems || [];
   } catch {
     return [];
   }
@@ -52,24 +62,22 @@ export default async function GearItemsPage({
   const searchQuery = searchParam.toLowerCase();
   const categoryFilter = paramValue(resolvedSearchParams, "category");
 
+  const user = await getMe();
+  const isProvider = user?.role === "PROVIDER";
+
   let gearItems: any[] = [];
   let categories: any[] = [];
-  let activeShop: any = null;
+  let providerShop: any = null;
 
   try {
-    const [active, categoryResponse] = await Promise.all([
-      getActiveShopGear(),
+    const [items, categoryResponse, configResult] = await Promise.all([
+      isProvider ? getProviderGearItems() : getAllGearItems(),
       getGearCategories(),
+      getActivePlatformConfig(user),
     ]);
-    activeShop = active.shop;
-    categories = categoryResponse?.data || [];
-
-    // Single-domain mode: if an active provider/shop is configured, show only its listings.
-    if (activeShop) {
-      gearItems = active.gearItems || [];
-    } else {
-      gearItems = await getAllGearItemsFallback();
-    }
+    gearItems = Array.isArray(items) ? items : [];
+    categories = Array.isArray(categoryResponse) ? categoryResponse : [];
+    providerShop = configResult.shop;
   } catch (error) {
     console.error("Error fetching gear data:", error);
   }
@@ -86,6 +94,10 @@ export default async function GearItemsPage({
     return matchesSearch && matchesCategory;
   });
 
+  const displayName = isProvider
+    ? providerShop?.name || user?.name || "Your shop"
+    : "Premium rental catalog";
+
   return (
     <div className="min-h-screen w-full bg-background text-foreground">
       <div className="mx-auto max-w-6xl space-y-8 px-4 py-12 sm:px-6 lg:px-8">
@@ -98,7 +110,7 @@ export default async function GearItemsPage({
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage>{activeShop?.name ? `${activeShop.name} Listings` : "All Gear"}</BreadcrumbPage>
+              <BreadcrumbPage>{isProvider ? `${displayName} Listings` : "All Gear"}</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -107,16 +119,16 @@ export default async function GearItemsPage({
           <div className="space-y-4">
             <div className="inline-flex items-center gap-2 rounded-full bg-fog px-3.5 py-1.5 text-xs font-semibold text-forest">
               <Sparkles className="h-3.5 w-3.5" />
-              {activeShop?.name || "Premium rental catalog"}
+              {displayName}
             </div>
 
             <div className="space-y-3">
               <h1 className="max-w-3xl text-4xl leading-[0.98] sm:text-5xl">
-                {activeShop?.name ? `${activeShop.name} listings` : "Rental gear, curated for confident shoots"}
+                {isProvider ? `${displayName} listings` : "Rental gear, curated for confident shoots"}
               </h1>
               <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-                {activeShop
-                  ? `Browse available rentals from ${activeShop.name}.`
+                {isProvider
+                  ? `Browse available rentals from ${displayName}.`
                   : "Browse cameras, lenses, audio, and lighting with clear pricing and availability."}
               </p>
             </div>

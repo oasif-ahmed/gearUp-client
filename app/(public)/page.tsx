@@ -33,8 +33,8 @@ function SectionTitle({ eyebrow, title, sub, align = "left" }: { eyebrow: string
 }
 
 export default async function PublicHome() {
-  await getMe(); // keep auth cookie read behavior stable
-  const { config } = await getActivePlatformConfig();
+  const user = await getMe();
+  const { config } = await getActivePlatformConfig(user);
   const homepage = config.homepage;
 
   const steps = [
