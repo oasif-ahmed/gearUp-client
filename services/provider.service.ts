@@ -148,21 +148,3 @@ export async function updateRentalOrderStatusAction(orderId: string, status: str
     };
   }
 }
-export async function getMyProviderShop() {
-  const cookieStore = await cookies();
-  const accessToken = cookieStore.get("accessToken")?.value;
-  if (!accessToken) return null;
-
-  try {
-    const response = await fetch(`${getBackendUrl()}/api/provider/shop`, {
-      headers: { Authorization: `Bearer ${accessToken}` },
-      cache: "no-store",
-    });
-    if (!response.ok) return null;
-    const result = await response.json();
-    return result?.data?.shop || null;
-  } catch (error) {
-    console.error("Error fetching provider shop:", error);
-    return null;
-  }
-}

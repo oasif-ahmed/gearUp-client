@@ -1,5 +1,4 @@
-import { getMe } from "@/services/getMe";
-import { getActivePlatformConfig } from "@/lib/get-platform-config";
+import { rentalConfig } from "@/lib/rental.config";
 import Hero19Rental from "@/components/landing/hero-19-rental";
 import Reveal from "@/components/shared/reveal";
 import LandingFaq from "@/components/landing/landing-faq";
@@ -33,9 +32,7 @@ function SectionTitle({ eyebrow, title, sub, align = "left" }: { eyebrow: string
 }
 
 export default async function PublicHome() {
-  const user = await getMe();
-  const { config } = await getActivePlatformConfig(user);
-  const homepage = config.homepage;
+  const homepage = rentalConfig.homepage;
 
   const steps = [
     { n: "01", label: "Catalog", title: "Digital-first discovery", body: "Browse live availability, compare day rates, and read condition notes before you commit." },

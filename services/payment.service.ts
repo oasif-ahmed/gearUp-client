@@ -1,7 +1,6 @@
-
-import { getBackendUrl } from "@/lib/backend-url";
 "use server";
 
+import { getBackendUrl } from "@/lib/backend-url";
 import { cookies } from "next/headers";
 
 export const createPaymentAction = async (rentalOrderId: string) => {

@@ -5,8 +5,13 @@ import { Search, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
+interface CategoryOption {
+  id: string;
+  name: string;
+}
+
 interface GearFiltersProps {
-  categories: string[];
+  categories: CategoryOption[];
   initial?: {
     search?: string;
     category?: string;
@@ -41,9 +46,9 @@ export default function GearFilters({
           className="h-10 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <option value="">All categories</option>
-          {categories.map((name) => (
-            <option key={name} value={name}>
-              {name}
+          {categories.map((category) => (
+            <option key={category.id} value={category.id}>
+              {category.name}
             </option>
           ))}
         </select>

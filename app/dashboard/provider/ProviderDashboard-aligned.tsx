@@ -97,7 +97,6 @@ interface ProviderDashboardProps {
   gearItems: GearItem[];
   currentUserId: string;
   rentalOrders: RentalOrder[];
-  shop?: { name?: string; slug?: string } | null;
 }
 
 
@@ -108,7 +107,7 @@ interface Specification {
 }
 
 export default function ProviderDashboard(props: ProviderDashboardProps) {
-  const { categories, gearItems, currentUserId, rentalOrders, shop } = props;
+  const { categories, gearItems, currentUserId, rentalOrders } = props;
   const router = useRouter();
   const searchParams = useSearchParams();
   const orderIdFromUrl = searchParams?.get("orderId");

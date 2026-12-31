@@ -2,7 +2,6 @@ import React from "react";
 import {
   getCategories,
   getMyProviderGearItems,
-  getMyProviderShop,
   getProviderRentalOrders,
 } from "@/services/provider.service";
 import { getMe } from "@/services/getMe";
@@ -18,12 +17,11 @@ export interface Category {
 }
 
 const ProviderAsyncPage = async () => {
-  const [categories, gearItems, currentUser, rentalOrders, shop] = await Promise.all([
+  const [categories, gearItems, currentUser, rentalOrders] = await Promise.all([
     getCategories(),
     getMyProviderGearItems(),
     getMe(),
     getProviderRentalOrders(),
-    getMyProviderShop(),
   ]);
 
   const currentUserId = currentUser?.id;
@@ -37,7 +35,6 @@ const ProviderAsyncPage = async () => {
       gearItems={gearItems}
       currentUserId={currentUserId}
       rentalOrders={rentalOrders}
-      shop={shop}
     />
   );
 };

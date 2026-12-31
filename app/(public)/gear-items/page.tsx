@@ -2,7 +2,7 @@ import { getBackendUrl } from "@/lib/backend-url";
 import { cookies } from "next/headers";
 import { getGearCategories } from "@/services/gear-item.service";
 import { getMe } from "@/services/getMe";
-import { getActivePlatformConfig } from "@/lib/get-platform-config";
+import { rentalConfig } from "@/lib/rental.config";
 import GearItemCard from "@/components/gear/gearItemCard";
 import GearFilters from "@/components/gear/gear-filters";
 import Link from "next/link";
@@ -68,17 +68,14 @@ export default async function GearItemsPage({
 
   let gearItems: any[] = [];
   let categories: any[] = [];
-  let providerShop: any = null;
 
   try {
-    const [items, categoryResponse, configResult] = await Promise.all([
+    const [items, categoryResponse] = await Promise.all([
       isProvider ? getProviderGearItems() : getAllGearItems(),
       getGearCategories(),
-      getActivePlatformConfig(user),
     ]);
     gearItems = Array.isArray(items) ? items : [];
     categories = Array.isArray(categoryResponse) ? categoryResponse : [];
-    providerShop = configResult.shop;
   } catch (error) {
     console.error("Error fetching gear data:", error);
   }
@@ -96,7 +93,7 @@ export default async function GearItemsPage({
   });
 
   const displayName = isProvider
-    ? providerShop?.name || user?.name || "Your shop"
+    ? rentalConfig.brand.name
     : "Premium rental catalog";
 
   return (

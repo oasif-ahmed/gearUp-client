@@ -4,7 +4,6 @@ import { getMe } from '@/services/getMe'
 import { ThemeProvider } from '@/components/theme-provider'
 import AppShell from '@/components/shared/app-shell'
 import { rentalConfig } from '@/lib/rental.config'
-import { getActivePlatformConfig } from '@/lib/get-platform-config'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -29,7 +28,6 @@ export default async function RootLayout({
   children: React.ReactNode
 }) {
   const user = await getMe();
-  const { config } = await getActivePlatformConfig(user);
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -40,7 +38,7 @@ export default async function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <AppShell user={user} platformConfig={config}>{children}</AppShell>
+          <AppShell user={user} platformConfig={rentalConfig}>{children}</AppShell>
         </ThemeProvider>
       </body>
     </html>

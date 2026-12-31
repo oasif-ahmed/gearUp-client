@@ -3,7 +3,6 @@
 import { AnimatePresence } from "framer-motion";
 import AnimatedModal from "@/components/shared/animated-modal";
 import RubberSegment from "@/components/react-bits/RubberSegment";
-import AdminPlatformSettingsPage from "./settings/page";
 import WakeSlider from "@/components/shared/WakeSlider";
 
 const getFulfillmentProgress = (status?: string) => {
@@ -23,7 +22,6 @@ import {
   Package,
   Layers,
   Receipt,
-  Settings,
   FolderPlus,
   Tag,
   ChevronDown,
@@ -76,7 +74,7 @@ export default function AdminDashboard({
   }, []);
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeTab, setActiveTab] = useState<
-    "users" | "gear" | "rentals" | "categories" | "settings"
+    "users" | "gear" | "rentals" | "categories"
   >("users");
 
   // Animate list items on tab change
@@ -346,16 +344,11 @@ export default function AdminDashboard({
                   label: `Categories (${categoryList.length})`,
                   icon: <Layers className="h-3.5 w-3.5" />,
                 },
-                {
-                  value: "settings",
-                  label: "Platform Settings",
-                  icon: <Settings className="h-3.5 w-3.5" />,
-                },
               ]}
               value={activeTab}
               onChange={(next) =>
                 setActiveTab(
-                  next as "users" | "gear" | "rentals" | "categories" | "settings",
+                  next as "users" | "gear" | "rentals" | "categories",
                 )
               }
               size="sm"
@@ -599,15 +592,6 @@ export default function AdminDashboard({
               )}
             </div>
           </div>
-        )}
-
-        {/* TAB 5: PLATFORM SETTINGS */}
-        {activeTab === "settings" && (
-          <AdminPlatformSettingsPage
-            providers={userList.filter(
-              (u: any) => String(u.role || "").toUpperCase() === "PROVIDER",
-            )}
-          />
         )}
 
         {/* TAB 4: CATEGORIES */}
